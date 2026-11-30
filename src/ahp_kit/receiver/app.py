@@ -1,0 +1,439 @@
+"""The reference receiver as a FastAPI application.
+
+Request handling follows the conceptual order of section 10:
+
+1. authenticate (401),
+2. check that the credential may assert the client ID and origin (403/422),
+3. validate headers, media type, size, JSON and schema (400/413/415/422),
+4. and 5. take the scoped idempotency key and compare fingerprints (409),
+6. to 10. resolve the thread, store package and resources, commit atomically,
+11. return ``200`` with ``redirect_url``.
+
+Nothing from the request body is ever written to logs or error responses.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import time
+from functools import partial
+from typing import Any
+
+import anyio
+from fastapi import FastAPI, Request
+from pydantic import ValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.responses import HTMLResponse, JSONResponse, Response
+
+from ..wire.fingerprint import request_fingerprint
+from ..wire.headers import (
+    CLIENT_ID_HEADER,
+    CLIENT_ORIGIN_HEADER,
+    IDEMPOTENCY_KEY_HEADER,
+    THREAD_ID_HEADER,
+    HeaderError,
+    parse_client_origin,
+    parse_idempotency_key,
+    validate_client_id,
+    validate_thread_id,
+)
+from ..wire.limits import WELL_KNOWN_PATH
+from ..wire.models import HandoffRequest, LimitExceeded, UnknownTypeError, format_loc, json_pointer
+from .auth import Principal, authenticate, check_client_binding
+from .config import ReceiverConfig
+from .continuation import PAGE_HEADERS, load_continuation, render_continuation
+from .errors import Problem, problem_response
+from .idempotency import IdempotencyBusy, IdempotencyConflict, Scope, run_once
+from .resources import MaterializedResource, check_resource_policy, materialize
+from .store import Store
+from .threads import find_or_create_thread
+
+HANDOFF_PATH = "/api/ahp/v1/handoffs"
+CONTINUE_PATH = "/continue/{continuation_id}"
+INSPECTION_PATH = "/_ahp-test/state"
+
+SUPPORTED_BLOCK_TYPES = frozenset({"text"})
+
+log = logging.getLogger("ahp_kit.receiver")
+
+
+def _short_hash(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()[:12]
+
+
+def _single_header(request: Request, name: str) -> str:
+    values = request.headers.getlist(name)
+    if not values:
+        raise Problem(400, "invalid-header", "Invalid header", f"{name} is required.", extra={"header": name})
+    if len(values) > 1:
+        raise Problem(400, "invalid-header", "Invalid header", f"{name} must appear once.", extra={"header": name})
+    return values[0]
+
+
+def _header_problem(exc: HeaderError) -> Problem:
+    return Problem(400, "invalid-header", "Invalid header", str(exc), extra={"header": exc.header})
+
+
+def _check_content_type(request: Request) -> None:
+    raw = request.headers.get("content-type")
+    if raw is None:
+        raise Problem(415, "unsupported-media-type", "Unsupported media type", "Content-Type must be application/json.")
+    media_type, *params = [p.strip() for p in raw.split(";")]
+    if media_type.lower() != "application/json":
+        raise Problem(415, "unsupported-media-type", "Unsupported media type", "Content-Type must be application/json.")
+    for param in params:
+        name, _, value = param.partition("=")
+        if name.strip().lower() == "charset" and value.strip().strip('"').lower() not in ("utf-8", "utf8"):
+            raise Problem(415, "unsupported-media-type", "Unsupported media type", "JSON must be encoded as UTF-8.")
+
+
+async def _read_body(request: Request, limit: int) -> bytes:
+    too_large = Problem(413, "too-large", "Content too large", f"The request body exceeds {limit} bytes.")
+    declared = request.headers.get("content-length")
+    if declared is not None and declared.isdigit() and int(declared) > limit:
+        raise too_large
+    chunks: list[bytes] = []
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > limit:
+            raise too_large
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def _reject_constant(name: str) -> Any:
+    raise ValueError(f"invalid JSON constant {name}")
+
+
+def _parse_json(body: bytes) -> Any:
+    malformed = Problem(400, "malformed-json", "Malformed JSON", "The body is not valid UTF-8 JSON.")
+    try:
+        text = body.decode("utf-8")
+        if text.startswith("\ufeff"):
+            text = text[1:]
+        document = json.loads(text, parse_constant=_reject_constant)
+        # Lone surrogates ("\ud800") parse in Python but are not valid Unicode text.
+        json.dumps(document, ensure_ascii=False).encode("utf-8")
+    except (UnicodeError, ValueError, RecursionError):
+        raise malformed from None
+    return document
+
+
+def _validation_problem(exc: ValidationError) -> Problem:
+    errors = exc.errors(include_url=False, include_input=False)
+    listed = []
+    status, slug, title = 422, "invalid-request", "Invalid handoff request"
+    for error in errors:
+        cause = (error.get("ctx") or {}).get("error")
+        message = str(error.get("msg", "invalid value")).removeprefix("Value error, ")
+        listed.append({"pointer": json_pointer(error["loc"]), "detail": message, "where": format_loc(error["loc"])})
+        if isinstance(cause, LimitExceeded):
+            status, slug, title = 413, "too-large", "Content too large"
+        elif isinstance(cause, UnknownTypeError) and "conversation" in error["loc"] and status != 413:
+            slug, title = "unsupported-content-block", "Unsupported content block"
+    first = listed[0]
+    detail = f"{first.pop('where') or '(body)'}: {first['detail']}"
+    for item in listed[1:]:
+        item.pop("where")
+    return Problem(status, slug, title, detail, extra={"errors": listed[:20]})
+
+
+def _check_conversation_policy(request_model: HandoffRequest, config: ReceiverConfig) -> None:
+    conversation = request_model.context.conversation
+    if len(conversation) > config.max_messages:
+        raise Problem(413, "too-large", "Content too large", f"More than {config.max_messages} messages.")
+    for m_index, message in enumerate(conversation):
+        for b_index, block in enumerate(message.content):
+            if block.type not in SUPPORTED_BLOCK_TYPES:
+                raise Problem(
+                    422,
+                    "unsupported-content-block",
+                    "Unsupported content block",
+                    f"context.conversation[{m_index}].content[{b_index}] is a '{block.type}' block; "
+                    "this receiver supports text blocks only.",
+                )
+    if len(request_model.context.resources) > config.max_resources:
+        raise Problem(413, "too-large", "Content too large", f"More than {config.max_resources} resources.")
+
+
+def _conversation_json(request_model: HandoffRequest) -> str:
+    messages = []
+    for message in request_model.context.conversation:
+        messages.append(
+            {
+                "role": message.role,
+                "content": [block.model_dump(mode="json", by_alias=True) for block in message.content],
+            }
+        )
+    return json.dumps(messages, ensure_ascii=False)
+
+
+def _store_handoff(
+    conn: Any,
+    prepared: list[MaterializedResource],
+    *,
+    config: ReceiverConfig,
+    principal: Principal,
+    thread_id: str,
+    objective: str,
+    conversation_json: str,
+) -> tuple[dict[str, Any], int]:
+    now = time.time()
+    thread = find_or_create_thread(
+        conn,
+        tenant=principal.tenant,
+        user=principal.user,
+        remote_client_id=principal.client_id,
+        remote_origin=principal.client_origin,
+        thread_id=thread_id,
+        now=now,
+    )
+    cursor = conn.execute(
+        "INSERT INTO handoffs (thread_pk, direction, objective, conversation_json, created_at) "
+        "VALUES (?, 'received', ?, ?, ?)",
+        (thread.pk, objective, conversation_json, now),
+    )
+    handoff_pk = int(cursor.lastrowid)
+    for res in prepared:
+        conn.execute(
+            "INSERT INTO resources (handoff_pk, position, name, display_name, description, blob_mime, "
+            "blob_data, blob_sha256, text_mime, text_data, text_sha256) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                handoff_pk,
+                res.position,
+                res.name,
+                res.display_name,
+                res.description,
+                res.blob_mime,
+                res.blob_data,
+                res.blob_sha256,
+                res.text_mime,
+                res.text_data,
+                res.text_sha256,
+            ),
+        )
+    redirect_url = f"{config.public_origin}/continue/{thread.continuation_id}"
+    return {"redirect_url": redirect_url}, handoff_pk
+
+
+def _inspection_state(store: Store, principal: Principal, thread_id: str | None) -> dict[str, Any]:
+    with store.reader() as conn:
+        totals = {
+            "threads": conn.execute("SELECT count(*) FROM threads").fetchone()[0],
+            "handoffs": conn.execute("SELECT count(*) FROM handoffs WHERE direction = 'received'").fetchone()[0],
+            "resources": conn.execute("SELECT count(*) FROM resources").fetchone()[0],
+            "idempotency_records": conn.execute(
+                "SELECT count(*) FROM idempotency WHERE state = 'succeeded'"
+            ).fetchone()[0],
+        }
+        thread_view = None
+        if thread_id is not None:
+            row = conn.execute(
+                "SELECT pk, continuation_id FROM threads WHERE tenant = ? AND user_id = ? "
+                "AND remote_client_id = ? AND remote_origin = ? AND thread_id = ?",
+                (principal.tenant, principal.user, principal.client_id, principal.client_origin, thread_id),
+            ).fetchone()
+            if row is not None:
+                handoffs = []
+                for h in conn.execute(
+                    "SELECT pk, objective, conversation_json FROM handoffs WHERE thread_pk = ? ORDER BY pk",
+                    (row["pk"],),
+                ):
+                    conversation = json.loads(h["conversation_json"])
+                    resources = [
+                        {
+                            "name": r["name"],
+                            "blob_mime": r["blob_mime"],
+                            "blob_sha256": r["blob_sha256"],
+                            "text_mime": r["text_mime"],
+                            "text_sha256": r["text_sha256"],
+                        }
+                        for r in conn.execute(
+                            "SELECT name, blob_mime, blob_sha256, text_mime, text_sha256 FROM resources "
+                            "WHERE handoff_pk = ? ORDER BY position",
+                            (h["pk"],),
+                        )
+                    ]
+                    handoffs.append(
+                        {
+                            "objective_sha256": hashlib.sha256(h["objective"].encode("utf-8")).hexdigest(),
+                            "messages": [
+                                {
+                                    "role": m["role"],
+                                    "text_sha256": hashlib.sha256(
+                                        "\n".join(b.get("text", "") for b in m["content"]).encode("utf-8")
+                                    ).hexdigest(),
+                                }
+                                for m in conversation
+                            ],
+                            "resources": resources,
+                        }
+                    )
+                thread_view = {"continuation_id": row["continuation_id"], "handoffs": handoffs}
+        return {"totals": totals, "thread": thread_view}
+
+
+def create_app(config: ReceiverConfig) -> FastAPI:
+    store = Store(config.database)
+    store.init()
+
+    app = FastAPI(title="AHP v1 reference receiver", openapi_url=None, docs_url=None, redoc_url=None)
+    app.state.config = config
+    app.state.store = store
+
+    @app.exception_handler(Problem)
+    async def _on_problem(request: Request, exc: Problem) -> Response:
+        return problem_response(exc)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def _on_http_error(request: Request, exc: StarletteHTTPException) -> Response:
+        titles = {404: "Not found", 405: "Method not allowed"}
+        slug = {404: "not-found", 405: "method-not-allowed"}.get(exc.status_code, "http-error")
+        return problem_response(
+            Problem(exc.status_code, slug, titles.get(exc.status_code, "HTTP error"), headers=dict(exc.headers or {}))
+        )
+
+    @app.get(WELL_KNOWN_PATH)
+    async def discovery(request: Request) -> Response:
+        if not config.public_discovery:
+            authenticate(request.headers.get("authorization"), config)
+        document = {"v1": {"handoff_endpoint_url": config.public_origin + HANDOFF_PATH}}
+        return JSONResponse(document, headers={"Cache-Control": "private, no-store"})
+
+    @app.post(HANDOFF_PATH)
+    async def handoff(request: Request) -> Response:
+        started = time.monotonic()
+        thread_id = key = None
+        try:
+            # 1. authentication
+            principal = authenticate(request.headers.get("authorization"), config)
+            # 2. client binding
+            try:
+                client_id = validate_client_id(_single_header(request, CLIENT_ID_HEADER))
+                client_origin = parse_client_origin(_single_header(request, CLIENT_ORIGIN_HEADER)).serialize()
+            except HeaderError as exc:
+                raise _header_problem(exc) from None
+            check_client_binding(principal, client_id, client_origin, config)
+            # 3. headers, media type, size, JSON, schema, receiver limits
+            try:
+                thread_id = validate_thread_id(_single_header(request, THREAD_ID_HEADER))
+                key = parse_idempotency_key(_single_header(request, IDEMPOTENCY_KEY_HEADER))
+            except HeaderError as exc:
+                raise _header_problem(exc) from None
+            _check_content_type(request)
+            body = await _read_body(request, config.max_request_bytes)
+            document = _parse_json(body)
+            try:
+                request_model = HandoffRequest.model_validate(document)
+            except ValidationError as exc:
+                raise _validation_problem(exc) from None
+            _check_conversation_policy(request_model, config)
+            check_resource_policy(list(request_model.context.resources))
+            # 4. to 11.
+            scope = Scope(
+                deployment=config.deployment,
+                tenant=principal.tenant,
+                user=principal.user,
+                credential_id=principal.credential_id,
+                client_id=client_id,
+                client_origin=client_origin,
+                key=key,
+            )
+            fingerprint = request_fingerprint(
+                target={"deployment": config.deployment, "tenant": principal.tenant, "user": principal.user},
+                thread_id=thread_id,
+                client_id=client_id,
+                client_origin=client_origin,
+                context=request_model.context,
+            )
+            prepare = partial(
+                materialize,
+                list(request_model.context.resources),
+                max_per_resource=config.max_decoded_bytes_per_resource,
+                max_total=config.max_decoded_bytes_total,
+            )
+            commit = partial(
+                _store_handoff,
+                config=config,
+                principal=principal,
+                thread_id=thread_id,
+                objective=request_model.context.objective,
+                conversation_json=_conversation_json(request_model),
+            )
+            try:
+                outcome = await anyio.to_thread.run_sync(
+                    partial(
+                        run_once,
+                        store,
+                        scope,
+                        fingerprint,
+                        prepare=prepare,
+                        commit=commit,
+                        wait_seconds=config.idempotency_wait_seconds,
+                        lease_seconds=config.pending_lease_seconds,
+                    )
+                )
+            except IdempotencyConflict:
+                raise Problem(
+                    409,
+                    "idempotency-key-reused",
+                    "Idempotency key already used",
+                    "The key belongs to a different handoff request. Generate a new key for a new transfer.",
+                ) from None
+            except IdempotencyBusy:
+                raise Problem(
+                    503,
+                    "idempotency-busy",
+                    "Same transfer still in progress",
+                    "A request with this key is still being processed. Retry with the same key.",
+                    headers={"Retry-After": "1"},
+                ) from None
+        except Problem as problem:
+            _log_outcome(problem.status, problem.slug, thread_id, key, started)
+            return problem_response(problem)
+        except Exception as exc:  # never leak details; log only the exception type
+            log.error("handoff failed unexpectedly: %s", type(exc).__name__)
+            _log_outcome(500, "internal-error", thread_id, key, started)
+            return problem_response(Problem(500, "internal-error", "Internal error"))
+        _log_outcome(200, "replayed" if outcome.replayed else "created", thread_id, key, started)
+        return JSONResponse(outcome.response, headers={"Cache-Control": "no-store"})
+
+    @app.get(CONTINUE_PATH)
+    async def continuation(continuation_id: str, request: Request) -> Response:
+        principal = authenticate(request.headers.get("authorization"), config)
+        view = await anyio.to_thread.run_sync(_load_view, store, continuation_id)
+        if view is None or (view["tenant"], view["user"]) != (principal.tenant, principal.user):
+            raise Problem(404, "not-found", "Not found")
+        return HTMLResponse(render_continuation(view), headers=PAGE_HEADERS)
+
+    if config.inspection_endpoint:
+
+        @app.get(INSPECTION_PATH)
+        async def inspection(request: Request, thread_id: str | None = None) -> Response:
+            principal = authenticate(request.headers.get("authorization"), config)
+            state = await anyio.to_thread.run_sync(_inspection_state, store, principal, thread_id)
+            return JSONResponse(state, headers={"Cache-Control": "no-store"})
+
+    return app
+
+
+def _log_outcome(status: int, outcome: str, thread_id: str | None, key: str | None, started: float) -> None:
+    log.info(
+        "handoff status=%s outcome=%s thread=%s key=%s ms=%d",
+        status,
+        outcome,
+        _short_hash(thread_id) if thread_id else "-",
+        _short_hash(key) if key else "-",
+        (time.monotonic() - started) * 1000,
+    )
+
+
+def _load_view(store: Store, continuation_id: str) -> dict[str, Any] | None:
+    with store.reader() as conn:
+        return load_continuation(conn, continuation_id)
+
+
+__all__ = ["HANDOFF_PATH", "INSPECTION_PATH", "create_app"]

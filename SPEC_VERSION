@@ -1,0 +1,18 @@
+# Pinned version of the Agent Handoff Protocol (AHP) v1 documents that this kit
+# implements and tests. The kit links to these files; it does not copy them.
+# This file is TOML so that tools in this repository can read it.
+
+repository = "https://github.com/DeepJudge-Agent-Handoff-Protocol/agenthandoffprotocol"
+commit = "9c53aa5c24dfd293b7fef19effe3b399dd5a3524"
+commit_date = "2026-08-13"
+protocol_version = "v1"
+spec_status = "Draft 1.0"
+spec_last_updated = "2026-08-08"
+checked_on = "2026-11-30"
+
+# SHA-256 of each file's content at the pinned commit
+# (identical to the bytes served by raw.githubusercontent.com for that commit).
+[files]
+"agent_handoff_protocol_spec.md" = "1eb6a59011c073849d6e816512725a703515afc0b80f8959a7607f66e5470b66"
+"agent_handoff_protocol_examples.md" = "c93542d280e0723fd465f7833809c58fb3377f72a1775c31084d487ca83bd92f"
+"README.md" = "da210c08a37c79cc75b27f4aaa1d51476c6773c9a49055a9460fd63fcf130100"
