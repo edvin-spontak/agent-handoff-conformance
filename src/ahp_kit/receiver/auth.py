@@ -25,6 +25,7 @@ class Principal:
     tenant: str
     client_id: str
     client_origin: str  # RFC 6454 serialization
+    resource_origins: tuple[str, ...] = ()
 
 
 def _unauthenticated(error: str | None) -> Problem:
@@ -60,6 +61,7 @@ def authenticate(authorization: str | None, config: ReceiverConfig) -> Principal
         tenant=found.tenant,
         client_id=found.client_id,
         client_origin=found.client_origin,
+        resource_origins=found.resource_origins,
     )
 
 

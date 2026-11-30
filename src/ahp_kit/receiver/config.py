@@ -32,6 +32,7 @@ class Credential(BaseModel):
     tenant: str = Field(min_length=1)
     client_id: str
     client_origin: str
+    resource_origins: tuple[str, ...] = ()  # sources this sender may reference in remote resources
 
     @field_validator("client_id")
     @classmethod
@@ -42,6 +43,27 @@ class Credential(BaseModel):
     @classmethod
     def _client_origin(cls, value: str) -> str:
         return parse_origin(value).serialize()
+
+    @field_validator("resource_origins")
+    @classmethod
+    def _resource_origins(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        return tuple(parse_origin(v, allow_http=True).serialize() for v in value)
+
+
+class ResourceSource(BaseModel):
+    """An origin the receiver may fetch remote resources from (8.6, 13.5)."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    origin: str
+    token: str | None = Field(default=None, repr=False)  # credential the receiver presents to this origin only
+    allow_internal: bool = False  # explicit exception for loopback or private addresses (local development)
+    allow_http: bool = False  # 8.6: only in an explicitly configured local development environment
+
+    @field_validator("origin")
+    @classmethod
+    def _origin(cls, value: str) -> str:
+        return parse_origin(value, allow_http=True).serialize()
 
 
 class ReceiverConfig(BaseModel):
@@ -61,6 +83,14 @@ class ReceiverConfig(BaseModel):
     max_decoded_bytes_total: int = 24 * 1024 * 1024
     idempotency_wait_seconds: float = 30.0
     pending_lease_seconds: float = 120.0
+
+    resource_sources: tuple[ResourceSource, ...] = ()
+    fetch_ca_file: str | None = None  # extra CA for fetching, e.g. a local test CA
+    fetch_connect_timeout: float = 5.0
+    fetch_total_timeout: float = 10.0
+    fetch_max_redirects: int = 3
+    fetch_max_ratio: float = 100.0  # decoded bytes per transferred byte
+    fetch_concurrency: int = 8
 
     faults: frozenset[str] = frozenset()  # deliberate defects for the meta-test, empty by default
 
@@ -89,6 +119,16 @@ class ReceiverConfig(BaseModel):
         """Load a TOML file. Tokens come from environment variables named by ``token_env``."""
         with open(path, "rb") as handle:
             raw = tomllib.load(handle)
+        sources = []
+        for entry in raw.pop("resource_sources", []):
+            entry = dict(entry)
+            env_name = entry.pop("token_env", None)
+            if env_name is not None:
+                entry["token"] = os.environ.get(env_name) or None
+                if entry["token"] is None:
+                    raise ValueError(f"environment variable {env_name} is not set")
+            sources.append(ResourceSource(**entry))
+        raw["resource_sources"] = tuple(sources)
         credentials = []
         for entry in raw.pop("credentials", []):
             entry = dict(entry)

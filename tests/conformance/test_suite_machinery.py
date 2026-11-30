@@ -18,8 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 @pytest.fixture(scope="module")
 def reference_report():
-    with ReferenceTarget() as target:
-        yield run_suite(target), target
+    reference = ReferenceTarget()
+    with reference as target:
+        yield run_suite(target, sender=reference.sender_context), target
 
 
 def test_reference_receiver_passes(reference_report):
@@ -29,6 +30,12 @@ def test_reference_receiver_passes(reference_report):
     assert failing == []
     assert summary["PASS"] > 50
     assert report["total"] == sum(summary.values())
+
+
+def test_all_interop_tests_and_matrix_rows_are_covered(reference_report):
+    report, _ = reference_report
+    assert [k for k, v in report["interop_tests_16_3"].items() if not v["tests"]] == []
+    assert [k for k, v in report["practical_matrix"].items() if not v["tests"]] == []
 
 
 def test_every_result_has_metadata(reference_report):

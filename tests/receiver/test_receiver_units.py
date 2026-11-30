@@ -69,3 +69,30 @@ def test_over_real_https(tmp_path):
                 untrusting.get(origin + "/.well-known/agent-handoff-spec.json")
     finally:
         server.stop()
+
+
+@pytest.mark.parametrize(
+    ("address", "internal"),
+    [
+        ("127.0.0.1", True),
+        ("10.1.2.3", True),
+        ("172.16.0.1", True),
+        ("192.168.1.1", True),
+        ("169.254.169.254", True),  # cloud metadata
+        ("100.64.0.1", True),  # shared address space
+        ("0.0.0.0", True),
+        ("224.0.0.1", True),
+        ("::1", True),
+        ("fe80::1", True),
+        ("fc00::1", True),
+        ("::ffff:127.0.0.1", True),
+        ("8.8.8.8", False),
+        ("2001:4860:4860::8888", False),
+    ],
+)
+def test_internal_addresses(address, internal):
+    import ipaddress
+
+    from ahp_kit.receiver.resources import is_internal_address
+
+    assert is_internal_address(ipaddress.ip_address(address)) is internal

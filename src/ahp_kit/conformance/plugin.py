@@ -16,13 +16,17 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
 from .catalog import LEVELS, MATRIX
 from .config import Target
 from .probe_receiver import DiscoveryFailed, Probe, Recorder
+
+if TYPE_CHECKING:
+    from .fault_receiver import FaultReceiver
+    from .sender_adapter import SenderAdapter
 
 NOT_OBSERVABLE = "NOT-OBSERVABLE: "
 MAX_EVIDENCE = 12
@@ -115,9 +119,19 @@ def _first_line(exc: BaseException) -> str:
     return text.splitlines()[0]
 
 
+@dataclass
+class SenderContext:
+    """What the sender suite needs: the sender under test and the misbehaving receiver."""
+
+    adapter: SenderAdapter
+    fault: FaultReceiver
+    token: str = field(repr=False)
+
+
 class AhpPlugin:
-    def __init__(self, target: Target) -> None:
+    def __init__(self, target: Target | None = None, sender: SenderContext | None = None) -> None:
         self._target = target
+        self._sender = sender
         self.results: list[TestResult] = []
         self._endpoint_cache: dict[str, str] = {}
 
@@ -130,7 +144,15 @@ class AhpPlugin:
 
     @pytest.fixture
     def target(self) -> Target:
+        if self._target is None:
+            pytest.skip("no receiver target in this run")
         return self._target
+
+    @pytest.fixture
+    def sender_ctx(self) -> SenderContext:
+        if self._sender is None:
+            pytest.skip("no sender adapter in this run")
+        return self._sender
 
     @pytest.fixture
     def verdict(self, request: pytest.FixtureRequest) -> Verdict:
@@ -139,10 +161,10 @@ class AhpPlugin:
         return found
 
     @pytest.fixture
-    def probe(self, request: pytest.FixtureRequest, verdict: Verdict):
+    def probe(self, request: pytest.FixtureRequest, verdict: Verdict, target: Target):
         recorder = Recorder()
         request.node._ahp_recorder = recorder
-        found = Probe(self._target, recorder, self._endpoint_cache)
+        found = Probe(target, recorder, self._endpoint_cache)
         yield found
         found.close()
 

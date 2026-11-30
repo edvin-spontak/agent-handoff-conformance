@@ -11,10 +11,14 @@ import ssl
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..wire.headers import validate_client_id
 from ..wire.urls import parse_origin
+
+if TYPE_CHECKING:
+    from .resource_server import ResourceFixture
+    from .roundtrip import RoundTrip
 
 
 @dataclass(frozen=True)
@@ -49,6 +53,8 @@ class Target:
     max_request_bytes: int | None = None
     verify: ssl.SSLContext | bool = True
     timeout: float = 30.0
+    resources: ResourceFixture | None = None  # local resource servers, when remote resources are tested
+    round_trip: RoundTrip | None = None  # a way to make the target send a task back (16.3 no. 11)
 
     def identity(self, role: str) -> Identity | None:
         return {"user_a": self.user_a, "user_b": self.user_b, "second_client": self.second_client}[role]

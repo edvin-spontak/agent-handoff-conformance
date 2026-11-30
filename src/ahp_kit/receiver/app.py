@@ -46,7 +46,7 @@ from .config import ReceiverConfig
 from .continuation import PAGE_HEADERS, load_continuation, render_continuation
 from .errors import Problem, problem_response
 from .idempotency import IdempotencyBusy, IdempotencyConflict, Scope, run_once
-from .resources import MaterializedResource, check_resource_policy, materialize
+from .resources import Fetcher, MaterializedResource, check_resource_policy, materialize
 from .store import Store
 from .threads import find_or_create_thread
 
@@ -279,6 +279,7 @@ def _inspection_state(store: Store, principal: Principal, thread_id: str | None)
 def create_app(config: ReceiverConfig) -> FastAPI:
     store = Store(config.database)
     store.init()
+    fetcher = Fetcher(config)
 
     app = FastAPI(title="AHP v1 reference receiver", openapi_url=None, docs_url=None, redoc_url=None)
     app.state.config = config
@@ -331,7 +332,8 @@ def create_app(config: ReceiverConfig) -> FastAPI:
             except ValidationError as exc:
                 raise _validation_problem(exc) from None
             _check_conversation_policy(request_model, config)
-            check_resource_policy(list(request_model.context.resources))
+            allowed = {s.origin: s for s in config.resource_sources if s.origin in principal.resource_origins}
+            check_resource_policy(list(request_model.context.resources), allowed)
             # 4. to 11.
             scope = Scope(
                 deployment=config.deployment,
@@ -354,6 +356,8 @@ def create_app(config: ReceiverConfig) -> FastAPI:
                 list(request_model.context.resources),
                 max_per_resource=config.max_decoded_bytes_per_resource,
                 max_total=config.max_decoded_bytes_total,
+                fetcher=fetcher,
+                allowed=allowed,
             )
             commit = partial(
                 _store_handoff,

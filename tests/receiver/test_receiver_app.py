@@ -332,9 +332,11 @@ def test_whitespace_only_resource_name_is_rejected(client):
     assert_problem(post(client, body(resources=[inline_text("   ", "x")])), 422, "invalid-request")
 
 
-def test_remote_resources_not_supported_yet(client):
+def test_remote_resource_from_unconfigured_origin(client, state):
+    before = state()["totals"]
     resource = {"name": "a.pdf", "blob": {"type": "remote", "url": "https://alpha.example/a.pdf"}}
-    assert_problem(post(client, body(resources=[resource])), 422, "remote-resources-unsupported")
+    assert_problem(post(client, body(resources=[resource])), 422, "resource-origin-not-allowed")
+    assert state()["totals"] == before
 
 
 def test_errors_do_not_echo_content(client):

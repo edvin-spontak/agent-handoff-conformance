@@ -70,12 +70,24 @@ def reserve_port(host: str = "127.0.0.1") -> socket.socket:
     return sock
 
 
+def also_on_ipv6_loopback(sock: socket.socket) -> socket.socket | None:
+    """Bind [::1] on the same port as an IPv4 loopback socket, if the system allows it."""
+    try:
+        extra = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)
+        extra.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
+        extra.bind(("::1", sock.getsockname()[1]))
+        return extra
+    except OSError:
+        return None
+
+
 def start_https_server(
     app: Any,
     *,
     cert_path: Path,
     key_path: Path,
     sock: socket.socket | None = None,
+    extra_sockets: list[socket.socket] | None = None,
     host: str = "127.0.0.1",
     timeout: float = 10.0,
 ) -> RunningServer:
@@ -90,7 +102,7 @@ def start_https_server(
         lifespan="off",
     )
     server = uvicorn.Server(config)
-    thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+    thread = threading.Thread(target=server.run, kwargs={"sockets": [sock, *(extra_sockets or [])]}, daemon=True)
     thread.start()
     deadline = time.monotonic() + timeout
     while not server.started:

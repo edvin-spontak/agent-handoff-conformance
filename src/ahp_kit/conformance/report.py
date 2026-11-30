@@ -45,13 +45,24 @@ def _coverage(results: list[TestResult]) -> tuple[dict[str, Any], dict[str, Any]
     return interop, matrix
 
 
-def build_report(results: list[TestResult], target: Target, started: float, duration: float) -> dict[str, Any]:
+def build_report(
+    results: list[TestResult],
+    target: Target | None,
+    started: float,
+    duration: float,
+    *,
+    sender_name: str | None = None,
+) -> dict[str, Any]:
     interop, matrix = _coverage(results)
     return {
         "tool": {"name": "ahp-conformance-kit", "version": __version__, "unofficial": True},
         "spec": {"commit": SPEC_COMMIT, "status": SPEC_STATUS, "url": SPEC_URL},
-        "target": {"name": target.name, "discovery_origin": target.discovery_origin,
-                   "inspection_endpoint": bool(target.inspection_url)},
+        "target": {
+            "name": target.name if target else "(no receiver)",
+            "discovery_origin": target.discovery_origin if target else None,
+            "inspection_endpoint": bool(target and target.inspection_url),
+        },
+        "sender": {"name": sender_name} if sender_name else None,
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
         "duration_seconds": round(duration, 2),
         "summary": summarize(results),
@@ -88,6 +99,9 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"against `{report['target']['discovery_origin']}`. Specification: {report['spec']['status']}, "
         f"commit `{report['spec']['commit'][:7]}`. Duration {report['duration_seconds']} s."
     )
+    if report.get("sender"):
+        add("")
+        add(f"Sender tests (IDs starting with S-) ran against: {report['sender']['name']}.")
     if not report["target"]["inspection_endpoint"]:
         add("")
         add("The target has no inspection endpoint, so side effects (how many continuations exist) "
