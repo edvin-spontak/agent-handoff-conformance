@@ -75,3 +75,34 @@ def test_example_target_loads(monkeypatch):
     monkeypatch.delenv("AHP_TOKEN_USER_A")
     with pytest.raises(ValueError, match="AHP_TOKEN_USER_A"):
         load_target(ROOT / "examples" / "target.example.toml")
+
+
+def test_coverage_map_uses_known_tests_and_statuses(reference_report):
+    from ahp_kit.conformance.coverage import STATUS_TEXT, load_map
+
+    report, _ = reference_report
+    known = {r["id"].split("[", 1)[0] for r in report["results"]}
+    for statement_id, entry in load_map().items():
+        assert entry["status"] in STATUS_TEXT, statement_id
+        assert set(entry.get("tests", [])) <= known, (statement_id, entry.get("tests"))
+
+
+def test_coverage_map_matches_pinned_spec(reference_report):
+    from ahp_kit.conformance.coverage import check_map, extract_statements, load_map, load_spec
+
+    try:
+        text = load_spec()
+    except OSError:
+        pytest.skip("the pinned specification could not be downloaded")
+    report, _ = reference_report
+    known = {r["id"].split("[", 1)[0] for r in report["results"]}
+    assert check_map(extract_statements(text), load_map(), known) == []
+
+
+@pytest.mark.slow
+def test_meta_every_fault_caught_and_every_reading_passes():
+    from ahp_kit.conformance.meta import run_meta
+
+    result = run_meta()
+    assert [f["fault"] for f in result["faults"] if not f["caught"]] == []
+    assert [v["setting"] for v in result["variants"] if not v["passed"]] == []

@@ -72,22 +72,32 @@ def test_other_user_same_key_other_body(probe, verdict, target):
 
 
 @pytest.mark.ahp(id="R-ISO-04", section="14", level="MUST", interop=(12,),
-                 title="The same thread ID from another client deployment gives a separate task")
+                 title="The same thread ID from another client deployment never merges: separate task or 409")
 def test_other_deployment_same_thread(probe, verdict, target):
     _need(target, "second_client")
     thread = new_id()
     url_a = require_success(probe.handoff(p.package(objective="Synthetic via client A."), thread=thread), probe)
-    url_x = require_success(probe.handoff(p.package(objective="Synthetic via client X."), role="second_client", thread=thread), probe)
+    exchange = probe.handoff(p.package(objective="Synthetic via client X."), role="second_client", thread=thread)
+    if exchange.status == 409:
+        # Section 12 lists 409 for "wrong return deployment, or incompatible thread ownership".
+        count_a = transfers_in_thread(probe, "user_a", thread)
+        must(count_a in (None, 1), f"the first client's thread changed although the second got 409 ({count_a})")
+        verdict.ambiguous("the thread ID already used by another deployment was refused with 409")
+        return
+    url_x = require_success(exchange, probe, "the second deployment's transfer")
     _separate(probe, verdict, url_a, url_x, "second_client", thread, "same thread ID, two deployments")
+    verdict.ambiguous("the thread ID already used by another deployment got a separate task (200)")
 
 
 @pytest.mark.ahp(id="R-ISO-05", section="11.2", level="MUST", interop=(12,),
                  title="Another deployment's different request with the same key is not a conflict")
 def test_other_deployment_same_key(probe, verdict, target):
     _need(target, "second_client")
-    thread, key = new_id(), new_id()
-    url_a = require_success(probe.handoff(p.package(objective="Synthetic A."), thread=thread, key=key), probe)
-    exchange = probe.handoff(p.package(objective="Synthetic X."), role="second_client", thread=thread, key=key)
+    # Different thread IDs, so that a 409 can only come from the idempotency key.
+    thread_a, thread_x, key = new_id(), new_id(), new_id()
+    require_success(probe.handoff(p.package(objective="Synthetic A."), thread=thread_a, key=key), probe)
+    exchange = probe.handoff(p.package(objective="Synthetic X."), role="second_client", thread=thread_x, key=key)
     must(exchange.status != 409, "the second client got 409: the key is not scoped by client and origin (11.2)")
-    url_x = require_success(exchange, probe, "the second client's transfer")
-    _separate(probe, verdict, url_a, url_x, "second_client", thread, "same key, two deployments")
+    require_success(exchange, probe, "the second client's transfer")
+    count_x = transfers_in_thread(probe, "second_client", thread_x)
+    must(count_x in (None, 1), f"the second client's transfer was not stored as its own ({count_x})")

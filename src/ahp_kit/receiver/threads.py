@@ -30,12 +30,20 @@ def find_or_create_thread(
     remote_origin: str,
     thread_id: str,
     now: float,
+    any_user: bool = False,
 ) -> LocalThread:
-    row = conn.execute(
-        "SELECT pk, continuation_id FROM threads WHERE tenant = ? AND user_id = ? "
-        "AND remote_client_id = ? AND remote_origin = ? AND thread_id = ?",
-        (tenant, user, remote_client_id, remote_origin, thread_id),
-    ).fetchone()
+    if any_user:  # deliberate defect "shared-threads": the user is left out of the lookup
+        row = conn.execute(
+            "SELECT pk, continuation_id FROM threads WHERE tenant = ? "
+            "AND remote_client_id = ? AND remote_origin = ? AND thread_id = ?",
+            (tenant, remote_client_id, remote_origin, thread_id),
+        ).fetchone()
+    else:
+        row = conn.execute(
+            "SELECT pk, continuation_id FROM threads WHERE tenant = ? AND user_id = ? "
+            "AND remote_client_id = ? AND remote_origin = ? AND thread_id = ?",
+            (tenant, user, remote_client_id, remote_origin, thread_id),
+        ).fetchone()
     if row is not None:
         return LocalThread(row["pk"], row["continuation_id"], created=False)
     continuation_id = secrets.token_urlsafe(16)

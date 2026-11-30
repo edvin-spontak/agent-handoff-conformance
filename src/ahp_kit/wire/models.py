@@ -24,6 +24,7 @@ from pydantic import (
     ConfigDict,
     Field,
     ValidationError,
+    ValidationInfo,
     field_validator,
     model_validator,
 )
@@ -107,7 +108,7 @@ def _message(error: dict[str, Any]) -> str:
     return msg
 
 
-def _dispatch(value: Any, choices: dict[str, type[_Model]], what: str) -> _Model:
+def _dispatch(value: Any, choices: dict[str, type[_Model]], what: str, context: Any = None) -> _Model:
     """Validate an object whose class is chosen by its ``type`` member."""
     if not isinstance(value, dict):
         raise ValueError(f"{what} must be a JSON object")
@@ -118,7 +119,7 @@ def _dispatch(value: Any, choices: dict[str, type[_Model]], what: str) -> _Model
     if model is None:
         raise UnknownTypeError(f"{what} has a 'type' value that is not recognized here")
     try:
-        return model.model_validate(value, strict=True)
+        return model.model_validate(value, strict=True, context=context)
     except ValidationError as exc:
         errors = exc.errors(include_url=False, include_input=False)
         first = errors[0]
@@ -242,9 +243,11 @@ class InlineBlobContent(_Model):
 
     @field_validator("data")
     @classmethod
-    def _data(cls, value: str) -> str:
+    def _data(cls, value: str, info: ValidationInfo) -> str:
         if len(value) > MAX_INLINE_DATA_CHARS:
             raise LimitExceeded("data is longer than 10,000,000 characters")
+        if isinstance(info.context, dict) and info.context.get("lenient_base64"):
+            return value  # only for the reference receiver's deliberate defect "lenient-base64"
         if not is_strict_base64(value):
             raise ValueError(
                 "data is not standard base64 (RFC 4648 section 4) with padding and "
@@ -280,17 +283,17 @@ class HandoffResource(_Model):
 
     @field_validator("blob", mode="before")
     @classmethod
-    def _blob(cls, value: Any) -> Any:
+    def _blob(cls, value: Any, info: ValidationInfo) -> Any:
         if value is None:
             return None
-        return _dispatch(value, {"remote": RemoteContent, "inline_blob": InlineBlobContent}, "blob")
+        return _dispatch(value, {"remote": RemoteContent, "inline_blob": InlineBlobContent}, "blob", info.context)
 
     @field_validator("text", mode="before")
     @classmethod
-    def _text(cls, value: Any) -> Any:
+    def _text(cls, value: Any, info: ValidationInfo) -> Any:
         if value is None:
             return None
-        return _dispatch(value, {"remote": RemoteContent, "inline_text": InlineTextContent}, "text")
+        return _dispatch(value, {"remote": RemoteContent, "inline_text": InlineTextContent}, "text", info.context)
 
     @model_validator(mode="after")
     def _at_least_one(self) -> HandoffResource:

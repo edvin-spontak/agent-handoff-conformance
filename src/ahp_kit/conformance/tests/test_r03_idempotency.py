@@ -75,6 +75,23 @@ def test_replay(probe, verdict):
     require_no_side_effects(probe, verdict, before, "the replay")
 
 
+@pytest.mark.ahp(id="R-IDEM-10", section="11.3", level="MUST", interop=(9,),
+                 title="A replay that differs only in transport headers (Accept, User-Agent) returns the stored result")
+def test_replay_with_other_transport_headers(probe, verdict):
+    thread, key = new_id(), new_id()
+    document = p.package()
+    first = require_success(probe.handoff(document, thread=thread, key=key), probe, "the first transfer")
+    before = totals(probe)
+    headers = probe.handoff_headers(thread=thread, key=key)
+    headers["Accept"] = "application/json"
+    headers["User-Agent"] = "synthetic-retry-client/2.0"
+    exchange = probe.handoff(document, headers=headers)
+    must(exchange.status != 409, "the fingerprint includes volatile transport fields (11.3)")
+    second = require_success(exchange, probe, "the replay")
+    must(second == first, "the replay got a different redirect URL")
+    require_no_side_effects(probe, verdict, before, "the replay")
+
+
 def _conflict(probe, verdict, first_doc, second_doc, *, second_thread=None, what):
     thread, key = new_id(), new_id()
     require_success(probe.handoff(first_doc, thread=thread, key=key), probe, "the first transfer")

@@ -31,7 +31,9 @@ def discover_v1_endpoint(
     token: str | None,
     trusted_origins: Sequence[str] = (),
     max_redirects: int = 3,
+    accept_any_endpoint: bool = False,
 ) -> str:
+    """Return the validated v1 endpoint. ``accept_any_endpoint`` is a deliberate defect for the meta-test."""
     configured = parse_origin(origin).serialize()
     allowed = {configured, *(parse_origin(o).serialize() for o in trusted_origins)}
     url = configured + WELL_KNOWN_PATH
@@ -73,6 +75,6 @@ def discover_v1_endpoint(
         endpoint_origin = check_endpoint_url(endpoint).origin.serialize()
     except URLRuleError as exc:
         raise DiscoveryError(f"the advertised endpoint breaks section 7.3: {exc}") from None
-    if endpoint_origin not in allowed:
+    if endpoint_origin not in allowed and not accept_any_endpoint:
         raise DiscoveryError("the advertised endpoint is on an untrusted origin (7.3)")
     return endpoint

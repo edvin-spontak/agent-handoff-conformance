@@ -30,6 +30,7 @@ packages = ["src/ahp_kit"]
 testpaths = ["tests"]
 pythonpath = ["tests"]
 addopts = "-ra"
+markers = ["slow: runs the whole suite many times (meta-test); skip with -m 'not slow'"]
 filterwarnings = [
     "error::pytest.PytestUnraisableExceptionWarning",
     # Starlette's TestClient (used only by the unit tests) now prefers another HTTP client.

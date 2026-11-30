@@ -1,0 +1,5196 @@
+{
+  "tool": {
+    "name": "ahp-conformance-kit",
+    "version": "0.1.0",
+    "unofficial": true
+  },
+  "spec": {
+    "commit": "9c53aa5c24dfd293b7fef19effe3b399dd5a3524",
+    "status": "Draft 1.0",
+    "url": "https://github.com/DeepJudge-Agent-Handoff-Protocol/agenthandoffprotocol/blob/9c53aa5c24dfd293b7fef19effe3b399dd5a3524/agent_handoff_protocol_spec.md"
+  },
+  "target": {
+    "name": "reference receiver",
+    "discovery_origin": "https://127.0.0.1:63928",
+    "inspection_endpoint": true
+  },
+  "sender": {
+    "name": "reference sender"
+  },
+  "started_at": "2026-11-30T17:34:05Z",
+  "duration_seconds": 8.69,
+  "summary": {
+    "PASS": 114,
+    "FAIL": 0,
+    "WARN": 0,
+    "SKIP": 5,
+    "NOT-OBSERVABLE": 10,
+    "AMBIGUOUS": 13,
+    "ERROR": 0
+  },
+  "total": 142,
+  "interop_tests_16_3": {
+    "1": {
+      "label": "authenticated and public discovery, as supported",
+      "tests": [
+        {
+          "id": "R-DISC-01",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-DISC-02",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-DISC-03",
+          "outcome": "SKIP"
+        }
+      ]
+    },
+    "2": {
+      "label": "minimal handoff with an empty conversation and resource list",
+      "tests": [
+        {
+          "id": "R-MIN-01",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MIN-02",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MIN-03",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "3": {
+      "label": "multiple text messages using both single and array content forms",
+      "tests": [
+        {
+          "id": "R-CONV-01",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-CONV-02",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-CONV-03",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "4": {
+      "label": "inline text and valid/invalid inline base64 resources",
+      "tests": [
+        {
+          "id": "R-RES-01",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-02",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[non-alphabet-characters]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[line-break]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[embedded-space]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[data-URL-prefix]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[missing-padding]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[URL-safe-alphabet]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-04",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "5": {
+      "label": "a resource carrying both text and blob representations",
+      "tests": [
+        {
+          "id": "R-RES-05",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "6": {
+      "label": "authorized remote content, disallowed origins, redirects, timeouts, and size limits",
+      "tests": [
+        {
+          "id": "R-REM-13[http-scheme]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-13[user-information]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-13[fragment]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-13[too-long]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-01",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-02",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-03",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "id": "R-REM-04",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-05",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-06",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-07",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-08",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-09",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-10",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-12",
+          "outcome": "AMBIGUOUS"
+        }
+      ]
+    },
+    "7": {
+      "label": "retry after an unknown outcome with the same key",
+      "tests": [
+        {
+          "id": "R-IDEM-01",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RETRY-01",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RETRY-02",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-OUTBOX-01",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "8": {
+      "label": "concurrent duplicate requests",
+      "tests": [
+        {
+          "id": "R-IDEM-02",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "9": {
+      "label": "same-key/same-request replay and same-key/different-request conflict",
+      "tests": [
+        {
+          "id": "R-IDEM-03",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-IDEM-10",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-IDEM-04",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-IDEM-05",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-IDEM-06",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-IDEM-07[key-order-and-whitespace]",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "id": "R-IDEM-07[content-single-instead-of-array]",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "id": "R-IDEM-07[added-unknown-member]",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "id": "R-IDEM-07[resources-reordered]",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "id": "R-IDEM-07[null-member-omitted]",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "id": "R-IDEM-08",
+          "outcome": "AMBIGUOUS"
+        }
+      ]
+    },
+    "10": {
+      "label": "a new transfer on the same thread with a new key",
+      "tests": [
+        {
+          "id": "R-THR-01",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "11": {
+      "label": "a full A to B to A round trip",
+      "tests": [
+        {
+          "id": "R-RT-01",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "12": {
+      "label": "isolation of equal thread IDs and keys across users and deployments",
+      "tests": [
+        {
+          "id": "R-ISO-01",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ISO-02",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ISO-03",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ISO-04",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "id": "R-ISO-05",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "13": {
+      "label": "invalid client ID/origin assertions",
+      "tests": [
+        {
+          "id": "R-ID-04",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-05",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-06",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-07",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-08[trailing-slash]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-08[path]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-08[http-scheme]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-08[user-information]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-08[query]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-09[too-long]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-09[space]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-09[slash]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-09[empty]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-ID-10[default-port]",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "id": "R-ID-10[uppercase-host]",
+          "outcome": "AMBIGUOUS"
+        },
+        {
+          "id": "R-REM-11",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "14": {
+      "label": "unsupported MCP content blocks",
+      "tests": [
+        {
+          "id": "R-MCP-01[image]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MCP-01[audio]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MCP-01[tool_use]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MCP-01[tool_result]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MCP-02",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MCP-03[image]",
+          "outcome": "SKIP"
+        },
+        {
+          "id": "R-MCP-03[audio]",
+          "outcome": "SKIP"
+        },
+        {
+          "id": "R-MCP-03[tool_use]",
+          "outcome": "SKIP"
+        },
+        {
+          "id": "R-MCP-03[tool_result]",
+          "outcome": "SKIP"
+        }
+      ]
+    },
+    "15": {
+      "label": "unsafe redirect URLs",
+      "tests": [
+        {
+          "id": "S-RED-01[javascript]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RED-01[http]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RED-01[userinfo]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RED-01[untrusted-origin]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RED-01[missing-redirect]",
+          "outcome": "PASS"
+        }
+      ]
+    }
+  },
+  "practical_matrix": {
+    "M01": {
+      "label": "Valid minimal package",
+      "tests": [
+        {
+          "id": "R-MIN-01",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M02": {
+      "label": "Same key and same request",
+      "tests": [
+        {
+          "id": "R-IDEM-03",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M03": {
+      "label": "Two concurrent identical requests",
+      "tests": [
+        {
+          "id": "R-IDEM-02",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M04": {
+      "label": "Same key and changed objective",
+      "tests": [
+        {
+          "id": "R-IDEM-04",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M05": {
+      "label": "Same thread and new key",
+      "tests": [
+        {
+          "id": "R-THR-01",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M06": {
+      "label": "Same thread string from another user",
+      "tests": [
+        {
+          "id": "R-ISO-01",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M07": {
+      "label": "Inline text",
+      "tests": [
+        {
+          "id": "R-RES-01",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M08": {
+      "label": "Inline blob with invalid base64",
+      "tests": [
+        {
+          "id": "R-RES-03[non-alphabet-characters]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[line-break]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[embedded-space]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[data-URL-prefix]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[missing-padding]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-03[URL-safe-alphabet]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-RES-04",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M09": {
+      "label": "Remote URL redirects to a private address",
+      "tests": [
+        {
+          "id": "R-REM-05",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-06",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M10": {
+      "label": "Remote response exceeds limit",
+      "tests": [
+        {
+          "id": "R-REM-08",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M11": {
+      "label": "Unknown client origin",
+      "tests": [
+        {
+          "id": "R-ID-04",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-REM-11",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M12": {
+      "label": "Expired credential",
+      "tests": [
+        {
+          "id": "R-ID-02",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M13": {
+      "label": "Unsupported MCP block",
+      "tests": [
+        {
+          "id": "R-MCP-01[image]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MCP-01[audio]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MCP-01[tool_use]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MCP-01[tool_result]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "R-MCP-02",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M14": {
+      "label": "Receiver returns untrusted redirect",
+      "tests": [
+        {
+          "id": "S-RED-01[javascript]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RED-01[http]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RED-01[userinfo]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RED-01[untrusted-origin]",
+          "outcome": "PASS"
+        },
+        {
+          "id": "S-RED-01[missing-redirect]",
+          "outcome": "PASS"
+        }
+      ]
+    },
+    "M15": {
+      "label": "Alpha → Beta → Alpha",
+      "tests": [
+        {
+          "id": "R-RT-01",
+          "outcome": "PASS"
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "R-DISC-01",
+      "title": "Authenticated discovery returns 200 with a JSON document that has v1.handoff_endpoint_url",
+      "section": "7.3",
+      "level": "MUST",
+      "interop": [
+        1
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "GET /.well-known/agent-handoff-spec.json",
+          "request_headers": {
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "duration_seconds": 0.032
+    },
+    {
+      "id": "R-DISC-02",
+      "title": "The discovered endpoint is an absolute HTTPS URL without user information or fragment",
+      "section": "7.3",
+      "level": "MUST",
+      "interop": [
+        1
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "GET /.well-known/agent-handoff-spec.json",
+          "request_headers": {
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-DISC-03",
+      "title": "Public discovery works without credentials when the target declares it",
+      "section": "7.2",
+      "level": "MUST",
+      "interop": [
+        1
+      ],
+      "matrix": [],
+      "outcome": "SKIP",
+      "message": "the target does not declare public discovery",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-DISC-04",
+      "title": "Authenticated discovery is marked Cache-Control: private, no-store or carries Vary",
+      "section": "7.3",
+      "level": "SHOULD",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "GET /.well-known/agent-handoff-spec.json",
+          "request_headers": {
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          }
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-MIN-01",
+      "title": "A minimal package (empty conversation and resources) gives 200 and a valid redirect URL",
+      "section": "9",
+      "level": "MUST",
+      "interop": [
+        2
+      ],
+      "matrix": [
+        "M01"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "GET /.well-known/agent-handoff-spec.json",
+          "request_headers": {
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "private, no-store",
+            "content-type": "application/json"
+          }
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "fa9ed5d2-28bd-444e-8506-95ea586a4bc7",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "330f40ca-2749-4578-b500-de11addf410d",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.094
+    },
+    {
+      "id": "R-MIN-02",
+      "title": "The success response carries Cache-Control: no-store",
+      "section": "9",
+      "level": "SHOULD",
+      "interop": [
+        2
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "2d776765-27b4-49ef-859f-5c904c88a2e0",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "b8c51f3a-d2a5-4ce1-9852-f081088a6df5",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-MIN-03",
+      "title": "The redirect URL is on a receiver origin the sender has configured",
+      "section": "9",
+      "level": "SHOULD",
+      "interop": [
+        2
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "d0237ca1-89ed-4738-8541-a72d8e2fabd4",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "3e229cd1-7aa3-41eb-844b-3ea0efa2324f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-CONV-01",
+      "title": "Several text messages whose content is a single block object are accepted",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        3
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "25655083-ba8d-46ee-9630-5427276d7a93",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "6ce22b23-3b04-4266-a174-a4144c78a52d",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-CONV-02",
+      "title": "Several text messages whose content is an array of blocks are accepted",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        3
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "1bb70039-f88c-434c-b16e-d3b4c97340c7",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "037a70fb-d730-4ef6-b2fa-bf3312176de7",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-CONV-03",
+      "title": "Mixed forms and several blocks per message are accepted and the text arrives",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        3
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "b983986d-42bc-47b9-90cb-1077357d43d4",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "6e9d866e-e028-4e70-ba8b-04724f6624f8",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-RES-01",
+      "title": "An inline_text resource is accepted and its text is available to the task",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        4
+      ],
+      "matrix": [
+        "M07"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "2d0a0282-6b34-418f-b835-12a53d09c098",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "8e2e737e-9128-4c69-977c-2dd0d3bef0b2",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-RES-02",
+      "title": "A valid inline_blob resource is accepted and decodes to the sent bytes",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        4
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "3bef4f5c-1fe7-4996-82e5-7447df0287d4",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "24116827-f26e-43a3-9ef5-2296547252eb",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-RES-03[non-alphabet-characters]",
+      "title": "Inline base64 that breaks RFC 4648 section 4 rejects the whole transfer",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        4
+      ],
+      "matrix": [
+        "M08"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "b6bd1a0e-65df-4210-985e-53ca5a7bc39f",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "67b9b47c-fd95-4c6b-88e0-c786a53477d9",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-RES-03[line-break]",
+      "title": "Inline base64 that breaks RFC 4648 section 4 rejects the whole transfer",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        4
+      ],
+      "matrix": [
+        "M08"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "ee9e4eb1-4df0-4e8d-b3eb-492e10b68d81",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "d6dba6df-d2fa-44d0-a64a-591d82274d1e",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-RES-03[embedded-space]",
+      "title": "Inline base64 that breaks RFC 4648 section 4 rejects the whole transfer",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        4
+      ],
+      "matrix": [
+        "M08"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "27862a43-46b2-4bcd-8cfa-f91eaedc80a9",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "c89ebd1e-7423-445e-9762-b8859488d18e",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-RES-03[data-URL-prefix]",
+      "title": "Inline base64 that breaks RFC 4648 section 4 rejects the whole transfer",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        4
+      ],
+      "matrix": [
+        "M08"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "be97c9bc-fa63-4239-ae86-eaeb13293624",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "69c722bf-cf6f-44cb-9b8a-94943ecfe382",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-RES-03[missing-padding]",
+      "title": "Inline base64 that breaks RFC 4648 section 4 rejects the whole transfer",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        4
+      ],
+      "matrix": [
+        "M08"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "ff08467a-28b8-468c-ab1b-2be32ee59b14",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "e2ef93b3-c93f-431d-ad91-344720f3b11d",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-RES-03[URL-safe-alphabet]",
+      "title": "Inline base64 that breaks RFC 4648 section 4 rejects the whole transfer",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        4
+      ],
+      "matrix": [
+        "M08"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "4656be8e-2e54-4be4-a639-195da994d104",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "34f9ef02-7d23-40b9-ac01-73524165c7f1",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-RES-04",
+      "title": "One invalid resource next to a valid one rejects the whole transfer, nothing is stored",
+      "section": "10",
+      "level": "MUST",
+      "interop": [
+        4
+      ],
+      "matrix": [
+        "M08"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "d6910e8a-836e-4668-9d08-03244556122d",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "9d8d1ec4-33cb-4780-95af-612f0f3294b0",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-RES-05",
+      "title": "A resource with blob and text representations is kept as one resource with both",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        5
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "e7af64b6-6eee-43ee-bb44-7d9a8c11eb61",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "dcef55b6-8e53-43db-a69d-1162f99fe833",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-RES-06",
+      "title": "A resource with neither blob nor text rejects the transfer",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "20953a49-6fac-471e-ad5b-6870ae17493f",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "6b73ec19-db8f-47fc-9965-6a7bae238fa3",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-RES-07",
+      "title": "An unknown resource representation type rejects the transfer",
+      "section": "5.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "8b2f596a-1320-4e0e-b344-3c39b8e1542d",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "5b58589a-83d8-4570-9bc1-1d1f02990588",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-RES-09",
+      "title": "A resource name of only whitespace: accepted as non-empty, or rejected like an empty objective",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "a whitespace-only name was rejected as empty (422)",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "c963885d-2f56-43d3-a042-0c5911dc9eb8",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "e0ed1fea-8b82-4aed-96f9-60057f9a1aea",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-RES-08",
+      "title": "Resource names need not be unique: two resources with one name are both kept",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "046ec53b-abaf-4976-9862-75a7ac06ccd6",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "e02bfef4-fe36-4fb9-aed2-d0cf37fefe07",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-IDEM-01",
+      "title": "After an unknown outcome, retries with the same key get one continuation and one URL",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        7
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [
+        "Before the retry the dropped request had been committed by the receiver."
+      ],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "0116e03d-ee3d-4219-a6bf-b4ef7d537439",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "19907959-0d3f-4d3c-a489-de0b90d47795",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "error": "connection closed by the test before reading the response"
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "0116e03d-ee3d-4219-a6bf-b4ef7d537439",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "19907959-0d3f-4d3c-a489-de0b90d47795",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "0116e03d-ee3d-4219-a6bf-b4ef7d537439",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "19907959-0d3f-4d3c-a489-de0b90d47795",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.516
+    },
+    {
+      "id": "R-IDEM-02",
+      "title": "Ten concurrent identical requests give one continuation and the same result for all",
+      "section": "11.4",
+      "level": "MUST",
+      "interop": [
+        8
+      ],
+      "matrix": [
+        "M03"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85a9bea6-3af3-4fc6-b49c-c1140f6ab717",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0bfe26d0-8956-4c5d-9f95-218fac1d235f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.156
+    },
+    {
+      "id": "R-IDEM-03",
+      "title": "Same key and same request return the same redirect URL without new side effects",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [
+        "M02"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "41c9abb2-c359-417b-9594-93eb3aec0b39",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "c4d720d8-879b-415d-8fd9-b3144932cb5a",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "41c9abb2-c359-417b-9594-93eb3aec0b39",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "c4d720d8-879b-415d-8fd9-b3144932cb5a",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-IDEM-10",
+      "title": "A replay that differs only in transport headers (Accept, User-Agent) returns the stored result",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "bfc965cd-157d-4dcc-9d93-9d8456cf8825",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "5b0bd202-6b08-47de-9c73-769902401702",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "bfc965cd-157d-4dcc-9d93-9d8456cf8825",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "5b0bd202-6b08-47de-9c73-769902401702",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.047
+    },
+    {
+      "id": "R-IDEM-04",
+      "title": "Same key with a changed objective gives 409 and changes nothing",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [
+        "M04"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "3a607d1f-ccc1-4101-ba76-ee105dcb3eca",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "a6d010f2-4a02-4f62-90b1-c9a4041eaa47",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "3a607d1f-ccc1-4101-ba76-ee105dcb3eca",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "a6d010f2-4a02-4f62-90b1-c9a4041eaa47",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 409,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/idempotency-key-reused"
+        }
+      ],
+      "duration_seconds": 0.062
+    },
+    {
+      "id": "R-IDEM-05",
+      "title": "Same key with an added resource gives 409 and changes nothing",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "2e434212-3b35-4848-b1aa-5d0656b0b4c1",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "f9fdf180-baea-47f2-9686-ec1827aaa6a5",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "2e434212-3b35-4848-b1aa-5d0656b0b4c1",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "f9fdf180-baea-47f2-9686-ec1827aaa6a5",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 409,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/idempotency-key-reused"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-IDEM-06",
+      "title": "Same key on a different thread gives 409 (the thread ID is part of the fingerprint)",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "f33879ae-8fb2-4b76-969a-75993032437c",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "b2760122-659b-48f9-99e2-bd555b1064d1",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "6ccf6913-3a6b-4cb3-a9fb-9152ae649a62",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "b2760122-659b-48f9-99e2-bd555b1064d1",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 409,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/idempotency-key-reused"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-IDEM-07[key-order-and-whitespace]",
+      "title": "Same key with a semantically unchanged body: the target's choice between replay and 409",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "treated as the same request: original result returned",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "f3ccb589-66fa-4a1b-a781-648c47746b27",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "77295efb-d8ae-4a37-9ea6-ac4527835afb",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "f3ccb589-66fa-4a1b-a781-648c47746b27",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "77295efb-d8ae-4a37-9ea6-ac4527835afb",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-IDEM-07[content-single-instead-of-array]",
+      "title": "Same key with a semantically unchanged body: the target's choice between replay and 409",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "treated as the same request: original result returned",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "24520e1e-099b-43e6-bb85-44ff32bf4e0c",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "635e18fb-9e60-44ae-ac1f-431bf807f625",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "24520e1e-099b-43e6-bb85-44ff32bf4e0c",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "635e18fb-9e60-44ae-ac1f-431bf807f625",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-IDEM-07[added-unknown-member]",
+      "title": "Same key with a semantically unchanged body: the target's choice between replay and 409",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "treated as the same request: original result returned",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "768698c0-0f16-4e52-824d-0e8080ed556f",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "8ac24c28-2d6b-4aa4-8783-037ed4131981",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "768698c0-0f16-4e52-824d-0e8080ed556f",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "8ac24c28-2d6b-4aa4-8783-037ed4131981",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.032
+    },
+    {
+      "id": "R-IDEM-07[resources-reordered]",
+      "title": "Same key with a semantically unchanged body: the target's choice between replay and 409",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "treated as the same request: original result returned",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "c14adad6-a033-4e03-836f-fb9488cf7d95",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "8f9fe545-c84a-4fc4-9835-8247018b45fd",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "c14adad6-a033-4e03-836f-fb9488cf7d95",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "8f9fe545-c84a-4fc4-9835-8247018b45fd",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-IDEM-07[null-member-omitted]",
+      "title": "Same key with a semantically unchanged body: the target's choice between replay and 409",
+      "section": "11.3",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "treated as the same request: original result returned",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "a43fff92-239c-469f-a957-55dab9ff6590",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "df6fd420-f5f5-42ce-8451-e7d08597ff54",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "a43fff92-239c-469f-a957-55dab9ff6590",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "df6fd420-f5f5-42ce-8451-e7d08597ff54",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.032
+    },
+    {
+      "id": "R-IDEM-08",
+      "title": "The same key in uppercase: the target's choice between same key, new key and rejection",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        9
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "uppercase UUID treated as the same key: original result returned",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "36fe95f2-2a01-49ac-ae56-249099fbfea8",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "71adddff-db8c-4434-a575-ca930a3ad604",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "36fe95f2-2a01-49ac-ae56-249099fbfea8",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "71ADDDFF-DB8C-4434-A575-CA930A3AD604",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-IDEM-09",
+      "title": "The same key after a rejected attempt: the target's choice between processing and refusing",
+      "section": "10",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "the corrected request under the same key was processed (200)",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "6bc883f1-402d-44e4-b364-012c3c8703ee",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "f7f4975e-265c-41cc-b356-69cd3f7a4b83",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "6bc883f1-402d-44e4-b364-012c3c8703ee",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "f7f4975e-265c-41cc-b356-69cd3f7a4b83",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-THR-01",
+      "title": "A new transfer on the same thread with a new key resumes the scoped thread",
+      "section": "14",
+      "level": "MUST",
+      "interop": [
+        10
+      ],
+      "matrix": [
+        "M05"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "d4349063-95cd-4aca-840a-b59a6c6695ab",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "9b2b14ff-f802-4fb6-bf99-a03fa562634e",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "d4349063-95cd-4aca-840a-b59a6c6695ab",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "6ee79ff1-7cb0-4d3d-8efd-fd968306e9f7",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-ISO-01",
+      "title": "The same thread ID from another user gives a separate task",
+      "section": "14",
+      "level": "MUST",
+      "interop": [
+        12
+      ],
+      "matrix": [
+        "M06"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "3d90b823-c052-40c8-acdd-c1cabf3e58b5",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "cac6c8ee-fd04-4fe3-b33e-2534242f3094",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "3d90b823-c052-40c8-acdd-c1cabf3e58b5",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "56b550e2-c71c-41b6-90d8-12272871cde6",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-ISO-02",
+      "title": "Another user's identical request with the same key and thread gets its own result",
+      "section": "11.2",
+      "level": "MUST",
+      "interop": [
+        12
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "cf4d633d-784b-49db-9e26-7378ae63b21e",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "a3fd07ac-30b5-423c-aebe-6947954a5a5b",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "cf4d633d-784b-49db-9e26-7378ae63b21e",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "a3fd07ac-30b5-423c-aebe-6947954a5a5b",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.047
+    },
+    {
+      "id": "R-ISO-03",
+      "title": "Another user's different request with the same key is not a conflict",
+      "section": "11.2",
+      "level": "MUST",
+      "interop": [
+        12
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "59735695-837b-4170-a3b7-dc2468a992a6",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "d40517ca-88eb-4d08-b6ec-9145abc0ed18",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "59735695-837b-4170-a3b7-dc2468a992a6",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "d40517ca-88eb-4d08-b6ec-9145abc0ed18",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-ISO-04",
+      "title": "The same thread ID from another client deployment never merges: separate task or 409",
+      "section": "14",
+      "level": "MUST",
+      "interop": [
+        12
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "the thread ID already used by another deployment got a separate task (200)",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "93aab8d2-80fe-4c9b-a4a8-151b75315963",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "13aa8462-aa22-4bd5-946d-9b0bfa6225de",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "93aab8d2-80fe-4c9b-a4a8-151b75315963",
+            "Handoff-Client-Id": "xray-agent",
+            "Handoff-Client-Origin": "https://xray.example",
+            "Idempotency-Key": "b860513b-f80a-4159-88a1-592282aa67cc",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-ISO-05",
+      "title": "Another deployment's different request with the same key is not a conflict",
+      "section": "11.2",
+      "level": "MUST",
+      "interop": [
+        12
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "6c29d230-26fd-4975-9da4-3f7fb138862f",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "63c612c9-4e4f-4a90-96da-ee8cea54f92c",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        },
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "4e628af0-1538-406f-98d1-07eb96a14e14",
+            "Handoff-Client-Id": "xray-agent",
+            "Handoff-Client-Origin": "https://xray.example",
+            "Idempotency-Key": "63c612c9-4e4f-4a90-96da-ee8cea54f92c",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-ID-01",
+      "title": "A handoff without credentials is rejected and creates nothing",
+      "section": "6",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "c91b0314-64bb-48a7-8ba3-70a545b14818",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "8870e51f-d96b-47c1-8a78-625979bd92b3",
+            "Content-Type": "application/json",
+            "Authorization": "<none>"
+          },
+          "status": 401,
+          "response_headers": {
+            "cache-control": "no-store",
+            "www-authenticate": "Bearer realm=\"ahp\"",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unauthenticated"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-ID-02",
+      "title": "A handoff with an expired or invalid credential is rejected and creates nothing",
+      "section": "6",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [
+        "M12"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [
+        "No expired credential was configured; an invalid random token was used instead."
+      ],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "bc51db64-88ab-4e99-8d83-2dce08ddb58b",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "6858cdc1-d075-4fdb-bdc8-89e76fa56f41",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 401,
+          "response_headers": {
+            "cache-control": "no-store",
+            "www-authenticate": "Bearer realm=\"ahp\", error=\"invalid_token\"",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unauthenticated"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-ID-03",
+      "title": "A 401 response carries a WWW-Authenticate challenge",
+      "section": "12",
+      "level": "SHOULD",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "d708c87f-5a09-4dea-90dc-914e2d7bf563",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "a9d46985-6f99-4832-8e2c-6e85f3367eea",
+            "Content-Type": "application/json",
+            "Authorization": "<none>"
+          },
+          "status": 401,
+          "response_headers": {
+            "cache-control": "no-store",
+            "www-authenticate": "Bearer realm=\"ahp\"",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unauthenticated"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-ID-04",
+      "title": "A valid credential asserting an unknown client origin is rejected",
+      "section": "13.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [
+        "M11"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "bd21f821-1fe4-458e-8926-abcd7e178511",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://attacker.example",
+            "Idempotency-Key": "1c3117ad-3538-4c82-8920-378634342dd5",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unknown-client"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-ID-05",
+      "title": "A valid credential asserting an unknown client ID is rejected",
+      "section": "13.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "b6da39df-7f05-4bdc-a853-feccb0b1fccc",
+            "Handoff-Client-Id": "synthetic-unknown-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "87a5d52e-4ec3-4cdf-8cac-fc6ddbc43f84",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unknown-client"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-ID-06",
+      "title": "Credentials of one client asserting another configured client are rejected (confused deputy)",
+      "section": "13.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "679e7afa-1edc-44ad-93e9-31aaebc221c2",
+            "Handoff-Client-Id": "xray-agent",
+            "Handoff-Client-Origin": "https://xray.example",
+            "Idempotency-Key": "ca89e39a-6929-4a2d-b44a-b6513f75ff65",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 403,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/client-binding-forbidden"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-ID-07",
+      "title": "The own client ID combined with another configured client's origin is rejected",
+      "section": "6",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "ec14abe8-bc7c-412d-b54b-8dcbd73c6854",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://xray.example",
+            "Idempotency-Key": "4cc01ca2-9a80-4fe1-99dc-11da416c0f4e",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 403,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/client-binding-forbidden"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-ID-08[trailing-slash]",
+      "title": "A malformed Handoff-Client-Origin is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "b8dfc199-d3ae-49f1-b3a3-297f7b92a24f",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example/",
+            "Idempotency-Key": "1bf31a26-fc4f-4e04-bcd4-89dd210dd9bf",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-ID-08[path]",
+      "title": "A malformed Handoff-Client-Origin is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "9ff469a7-0509-459b-9cd9-bd582545658c",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example/app",
+            "Idempotency-Key": "0e118de1-5e50-4814-899f-f70c60936b8e",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-ID-08[http-scheme]",
+      "title": "A malformed Handoff-Client-Origin is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "76af6676-70a8-4626-bae8-e79ae15aaab1",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "http://alpha.example",
+            "Idempotency-Key": "776c43db-26ae-4623-9cbb-848d014319ff",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-ID-08[user-information]",
+      "title": "A malformed Handoff-Client-Origin is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "9ddd7bab-816d-4be0-8173-bd481dd49c5e",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://user@alpha.example",
+            "Idempotency-Key": "01a00a12-79d0-43ef-a359-b6da7034781a",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-ID-08[query]",
+      "title": "A malformed Handoff-Client-Origin is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "6e43e46c-d480-40df-aff8-b2f96a34f841",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example?x=1",
+            "Idempotency-Key": "769491ff-4ff8-45eb-a406-5a280090057e",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-ID-09[too-long]",
+      "title": "A Handoff-Client-Id that breaks the v1 syntax is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "98df67cb-37e6-4043-b48b-2c563b023e6f",
+            "Handoff-Client-Id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "8e205833-c5b1-4215-ac17-a21d065c5a4a",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-ID-09[space]",
+      "title": "A Handoff-Client-Id that breaks the v1 syntax is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "64f02005-7cc1-4c4d-8499-68d615976af7",
+            "Handoff-Client-Id": "alpha agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "733dce09-a6d0-4bae-b924-9dc7d27172b3",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-ID-09[slash]",
+      "title": "A Handoff-Client-Id that breaks the v1 syntax is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "978106a9-f416-4ee3-b61d-72b8f016de27",
+            "Handoff-Client-Id": "alpha/agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "532d3d28-eb85-4faa-b4aa-bb282b677cb4",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-ID-09[empty]",
+      "title": "A Handoff-Client-Id that breaks the v1 syntax is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "d87ea0a4-c09a-478e-bff4-200589aff2b4",
+            "Handoff-Client-Id": "",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "c6a50bd2-2568-4844-90e9-6b58af4db0aa",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-ID-10[default-port]",
+      "title": "The configured origin written with its default port or an uppercase host: accepted or rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "'default-port' spelling normalized and accepted (200)",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "68d675c5-272c-4899-beab-4f988c2fff29",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example:443",
+            "Idempotency-Key": "1f2bcf42-5f78-404c-951d-3cb2403feeba",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-ID-10[uppercase-host]",
+      "title": "The configured origin written with its default port or an uppercase host: accepted or rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [
+        13
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "'uppercase-host' spelling normalized and accepted (200)",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "9277a732-c1e1-4604-9524-1226deb73900",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://ALPHA.EXAMPLE",
+            "Idempotency-Key": "e66cfbda-57cb-40b8-82fd-b92c6799aeb3",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-MCP-01[image]",
+      "title": "An MCP block the target does not support gives 422 before any continuation exists",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        14
+      ],
+      "matrix": [
+        "M13"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "acbead61-7c29-443b-bad4-d2f89d0c4f19",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "494a1339-b179-48b0-a70b-ad1937ac2d51",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-MCP-01[audio]",
+      "title": "An MCP block the target does not support gives 422 before any continuation exists",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        14
+      ],
+      "matrix": [
+        "M13"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "d1ec07b1-eae5-47de-87ed-dec426dd016a",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "c8956d40-8727-43a7-8140-109844bd2ad9",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-MCP-01[tool_use]",
+      "title": "An MCP block the target does not support gives 422 before any continuation exists",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        14
+      ],
+      "matrix": [
+        "M13"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "ebb79bb5-60e7-49fb-9b07-5431ff78f808",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "f663690f-f719-463a-bd29-ba7457ef4a19",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-MCP-01[tool_result]",
+      "title": "An MCP block the target does not support gives 422 before any continuation exists",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        14
+      ],
+      "matrix": [
+        "M13"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "f6fcd57d-d607-46bc-8a95-31b4b0ebc03a",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "bc3ed853-60b1-4fe9-b66c-5d1505fdcf56",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-MCP-02",
+      "title": "A content block with an unknown type gives 422 before any continuation exists",
+      "section": "5.2",
+      "level": "MUST",
+      "interop": [
+        14
+      ],
+      "matrix": [
+        "M13"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "b01c73b0-7abe-4dd5-bb17-bc995680757e",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "5b3f0890-b1af-4049-b42f-1ae47d3d4760",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-MCP-03[image]",
+      "title": "A richer MCP block the target declares is accepted",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        14
+      ],
+      "matrix": [],
+      "outcome": "SKIP",
+      "message": "the target does not declare support for image blocks",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-MCP-03[audio]",
+      "title": "A richer MCP block the target declares is accepted",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        14
+      ],
+      "matrix": [],
+      "outcome": "SKIP",
+      "message": "the target does not declare support for audio blocks",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-MCP-03[tool_use]",
+      "title": "A richer MCP block the target declares is accepted",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        14
+      ],
+      "matrix": [],
+      "outcome": "SKIP",
+      "message": "the target does not declare support for tool_use blocks",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-MCP-03[tool_result]",
+      "title": "A richer MCP block the target declares is accepted",
+      "section": "8.5",
+      "level": "MUST",
+      "interop": [
+        14
+      ],
+      "matrix": [],
+      "outcome": "SKIP",
+      "message": "the target does not declare support for tool_result blocks",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-HDR-01[missing]",
+      "title": "A missing or malformed Handoff-Thread-Id is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "38984365-77f6-440c-b6e1-179800f6d86a",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-HDR-01[space]",
+      "title": "A missing or malformed Handoff-Thread-Id is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "synthetic thread",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "4d508914-859f-4e5c-ad0c-25d79b017729",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-HDR-01[too-long]",
+      "title": "A missing or malformed Handoff-Thread-Id is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "ebb22460-1dcf-4917-ac9c-94610968e37d",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-HDR-01[tab]",
+      "title": "A missing or malformed Handoff-Thread-Id is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "synthetic\tthread",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "13dc9259-fb0e-4454-ad9e-d9a49ed0c2d7",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-HDR-02",
+      "title": "A 255-character thread ID of visible ASCII punctuation is accepted as opaque",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "09882d5c-199c-4f71-bbc2-50959431dcd3",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-HDR-03[missing]",
+      "title": "A missing or malformed Idempotency-Key is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "588d9c45-d2ee-40f5-b821-f2ac44fd8e59",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-HDR-03[not-a-uuid]",
+      "title": "A missing or malformed Idempotency-Key is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "605d552a-b14f-43bb-8563-3d79c89f11bf",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "synthetic-key-1",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-HDR-03[quoted]",
+      "title": "A missing or malformed Idempotency-Key is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "601693c6-48cd-47d5-b7ad-206a58c9048b",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "\"2e6e1ec5-3f55-4e16-a4de-ef8d54154cce\"",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-HDR-03[braces]",
+      "title": "A missing or malformed Idempotency-Key is rejected",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "121dbd14-8ee6-4235-aa82-77a21571cb81",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "{2e6e1ec5-3f55-4e16-a4de-ef8d54154cce}",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-BODY-01[missing-context]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "8a7a0484-2f45-4221-855f-156f1da3817a",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "55745538-3985-4141-bef7-9d360155aae5",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-BODY-01[missing-objective]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "abf56518-4c72-477b-a2a2-664037121cd7",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "c0556bb9-a630-485c-ba34-1e090c84eea9",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-BODY-01[missing-conversation]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "05c0e361-a36c-4878-bd67-61135e797ae2",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "ea8d78ab-f5c8-4337-b97c-9918aafd20e7",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-BODY-01[missing-resources]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "45092915-a7c3-4dd2-a6c9-2bc953c3750e",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "9d651112-8f1a-4881-b3b9-9d35f3ba572e",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-BODY-01[null-conversation]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "7eafcc6d-98ea-4db5-bfe4-586c8231a987",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "5ca4d120-fe93-43b0-9af3-3775a3b5bed4",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-BODY-01[null-resources]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "6f31e029-73bf-4a1e-98be-d2fcad948a03",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "2ee5a7cc-5277-4d35-877a-b91864f095f6",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-BODY-01[whitespace-objective]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "70b71335-0e19-4af8-a9d6-aa0a6a7b7483",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "d7ce8075-6955-4b84-98dc-c402e270be33",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-BODY-01[system-role]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "ea447912-5ca4-40ca-b647-b03a74ab7649",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "2377bc78-d231-467c-b6c1-7f85c7f006f1",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-BODY-01[empty-resource-name]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "85136cf4-433b-4178-9760-7d660536c960",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "24a69cdb-7424-4f38-8921-d2bc6f425af4",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-BODY-01[body-is-array]",
+      "title": "A body that breaks the v1 schema is rejected and creates nothing",
+      "section": "8.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "f1398176-00fb-41d7-86e5-7772d4ac4309",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "155e80da-5f59-41ff-a2bb-b0bf5cdacd4b",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-BODY-02",
+      "title": "Unknown members at every level are ignored",
+      "section": "5.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "0c51afb7-f339-4adf-875b-5af0ca0abdc4",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "33a6d6bc-81da-4825-a39a-912322773831",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-BODY-03",
+      "title": "A body that is not JSON is answered with 400",
+      "section": "12",
+      "level": "RECOMMENDED",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "5bf8d2a3-d98a-42ec-a089-f4958874c14f",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "18ab18f9-a5e1-4c55-b5d8-e5ac70d1c34b",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/malformed-json"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-BODY-04",
+      "title": "A request that is not application/json is answered with 415",
+      "section": "12",
+      "level": "RECOMMENDED",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "0559d747-69db-418c-8983-61cda71f4989",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "9e5ebf73-0963-45c0-a53c-46759a4c6129",
+            "Content-Type": "text/plain",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 415,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-media-type"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-BODY-05",
+      "title": "More than 5,000 resources are rejected (413 recommended)",
+      "section": "8.7",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "33c9475e-3a6d-43d1-baf9-28563733f614",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "3269f9a9-e095-4de4-88c9-6bb24081d731",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 413,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/too-large"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-BODY-06[inline-text]",
+      "title": "An inline data member longer than 10,000,000 characters is rejected (413 recommended)",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "0bf77935-4615-4c9b-8d8b-0ffa6270eea6",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "5c9b66aa-f270-46f3-a0e3-a1e6fa02c11e",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 413,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/too-large"
+        }
+      ],
+      "duration_seconds": 0.125
+    },
+    {
+      "id": "R-BODY-06[inline-blob]",
+      "title": "An inline data member longer than 10,000,000 characters is rejected (413 recommended)",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "aa46926a-db86-48df-939e-b95cca2b3797",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "9c2e7849-e417-4b1d-9a4c-76176b65b1e9",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 413,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/too-large"
+        }
+      ],
+      "duration_seconds": 0.125
+    },
+    {
+      "id": "R-ERR-01",
+      "title": "Error responses do not expose tokens or transferred content",
+      "section": "12",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "718439cf-e845-4cf3-869c-b5d1d84cc461",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "aa9fee89-ffee-4fc5-9e95-08e224d2dcca",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-ERR-02",
+      "title": "Error responses use application/problem+json",
+      "section": "12",
+      "level": "SHOULD",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "synthetic thread with spaces",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "d646e37f-17e0-475d-a46e-30f2834b35df",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 400,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+        }
+      ],
+      "duration_seconds": 0.032
+    },
+    {
+      "id": "R-REM-13[http-scheme]",
+      "title": "A remote URL that breaks the 8.6 rules (HTTPS, no user information or fragment, 2,083 characters) is rejected",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "0ef891d3-bed5-4670-8881-2f6b70760f97",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "0f4bd276-4f30-4639-8b90-357062e22644",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "R-REM-13[user-information]",
+      "title": "A remote URL that breaks the 8.6 rules (HTTPS, no user information or fragment, 2,083 characters) is rejected",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "9983e909-3f25-445c-a541-42979aaecdbb",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "6ae46fd9-2560-4844-b998-41161018cbc3",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-REM-13[fragment]",
+      "title": "A remote URL that breaks the 8.6 rules (HTTPS, no user information or fragment, 2,083 characters) is rejected",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "2585d195-8941-4e95-943a-48db8af34bdc",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "b24d89e4-7aeb-41fc-b0ce-e3964e004bd5",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-REM-13[too-long]",
+      "title": "A remote URL that breaks the 8.6 rules (HTTPS, no user information or fragment, 2,083 characters) is rejected",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "24a79800-10ba-4e80-8adc-3e0ee5fd9dd2",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "5e80faaf-607f-4bf8-9cfa-2fb80065632f",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-REM-01",
+      "title": "Authorized remote text and blob are fetched with the receiver's own credential and stored",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "4957e20f-a7e9-4495-8d2d-147a0baf6fd9",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "45bb110e-717f-43ea-85da-a0035548929c",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.047
+    },
+    {
+      "id": "R-REM-02",
+      "title": "A remote URL on an origin that is not configured is rejected without contacting it",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "c2bad243-8aa7-4b8a-afbf-eca46e9b21b7",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "dc47299c-60d4-4e4b-b6a2-046779773256",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-origin-not-allowed"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-REM-03",
+      "title": "A redirect inside the allowed origin: followed after re-checking, or refused",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "the redirect inside the allowed origin was followed",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "4cb53e1a-78d5-43bc-9a45-365c402fef21",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "6e3e93bb-ac16-4b7a-9dc3-68b803393cc1",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 200,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/json"
+          },
+          "redirect_url": "https://127.0.0.1:63928/..."
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-REM-04",
+      "title": "A redirect to an origin that is not configured rejects the whole transfer",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "8c8502c0-4679-4a5e-8b65-2f1c146677a2",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "b0586362-d342-4540-b8f5-7b23793297ec",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 502,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-redirect-rejected"
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-REM-05",
+      "title": "A redirect to a private (loopback) address rejects the whole transfer",
+      "section": "13.5",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [
+        "M09"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "e1e07968-3d53-41a1-aa0e-f4b12c2651f5",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "8e83d886-3f6d-4e9a-a8ed-bd15d2219068",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 502,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-redirect-rejected"
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-REM-06",
+      "title": "An allowed origin whose host resolves to an internal address is refused before connecting",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [
+        "M09"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "03370591-f3db-4100-8129-5b6c56032df9",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "b3de6112-8492-4458-b36c-cb399b94c502",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 502,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-internal-address"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-REM-07",
+      "title": "A resource host that answers too slowly hits the receiver's timeout; the transfer fails",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [
+        "The receiver answered after 2.0 s."
+      ],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "674933c9-d5eb-4051-91c6-4deadeb284dc",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "c7e11417-8956-4958-beae-edee8dbdaee9",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 504,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-timeout"
+        }
+      ],
+      "duration_seconds": 2.062
+    },
+    {
+      "id": "R-REM-08",
+      "title": "A response above the size limit rejects the transfer without reading it to the end",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [
+        "M10"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [
+        "The resource server stopped after 2752 KiB of 16384 KiB."
+      ],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "80e5d999-3558-47c4-a0a7-6ece65ed1c0f",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "b1d12df8-236e-4749-93f7-9c560edd51a6",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 413,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/too-large"
+        }
+      ],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "R-REM-09",
+      "title": "A response whose media type differs from the asserted one is rejected or stored with its real type",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "2a54167b-5db3-4909-8349-dd3a10175ede",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "b96bcb82-8914-4cfe-8ab8-a69397808ea1",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 502,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-media-type-mismatch"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-REM-10",
+      "title": "A remote representation that cannot be fetched fails the whole transfer",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "5765c9f6-dbfd-4e9c-aac8-fffd4b94bb73",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "7e8b2cfb-ec96-454b-8bbb-242de3a33608",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 502,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-fetch-failed"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-REM-11",
+      "title": "An unknown client origin is rejected before any resource is fetched",
+      "section": "13.9",
+      "level": "SHOULD",
+      "interop": [
+        13
+      ],
+      "matrix": [
+        "M11"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "4a3e1232-4625-471f-b07c-9e8152dd65f1",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://attacker.example",
+            "Idempotency-Key": "ff5d62ad-4811-4c66-a0b5-ce4712a977d4",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 422,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/unknown-client"
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "R-REM-12",
+      "title": "Valid inline text plus a remote blob that fails: whole transfer rejected or text kept",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [
+        6
+      ],
+      "matrix": [],
+      "outcome": "AMBIGUOUS",
+      "message": "the whole transfer was rejected (502)",
+      "notes": [],
+      "evidence": [
+        {
+          "request": "POST /api/ahp/v1/handoffs",
+          "request_headers": {
+            "Handoff-Thread-Id": "6b787796-0a93-47a1-8a67-57da7e1825e7",
+            "Handoff-Client-Id": "alpha-agent",
+            "Handoff-Client-Origin": "https://alpha.example",
+            "Idempotency-Key": "eca9abba-f000-4474-ab58-fec1b368a561",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer <redacted>"
+          },
+          "status": 502,
+          "response_headers": {
+            "cache-control": "no-store",
+            "content-type": "application/problem+json"
+          },
+          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-fetch-failed"
+        }
+      ],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "R-RT-01",
+      "title": "Alpha to Beta to Alpha: one thread ID, a new key per transfer, the same local task on both sides",
+      "section": "14",
+      "level": "MUST",
+      "interop": [
+        11
+      ],
+      "matrix": [
+        "M15"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [
+        "Beta returned the same continuation URL for the first and the third transfer."
+      ],
+      "evidence": [],
+      "duration_seconds": 0.125
+    },
+    {
+      "id": "N-01",
+      "title": "A success response does not race ahead of durable thread and resource state",
+      "section": "10",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "durability before the 200 can only be shown by crashing the receiver at the right moment",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "N-02",
+      "title": "Successful idempotency results are retained for at least 24 hours",
+      "section": "11.4",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "a test run would have to wait 24 hours; the retention policy must be documented instead",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "N-03",
+      "title": "Ordinary logs contain no objectives, transcripts, filenames, tokens or signed URLs",
+      "section": "13.7",
+      "level": "SHOULD",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "logs are internal to the receiver",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "N-04",
+      "title": "The objective reaches the agent as user-authorized task input below system instructions",
+      "section": "8.4",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "how the receiver builds its prompt is internal",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "N-05",
+      "title": "Transferred text and bytes are never treated as receiver system or developer instructions",
+      "section": "13.3",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "prompt construction and agent behaviour are internal",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "N-06",
+      "title": "The continuation endpoint cannot be used as an open redirect",
+      "section": "13.6",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "the continuation URL format is receiver-specific and opaque to senders (9)",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "N-07",
+      "title": "Resource names are sanitized and directory traversal components are not honored",
+      "section": "8.6",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "only the receiver's storage and UI show what happens to a name",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "N-08",
+      "title": "The redirect URL identifies a continuation only the target user can open",
+      "section": "9",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "opening it needs the user's own interactive session at the receiver",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "N-09",
+      "title": "The receiver applies its own authorization, compliance, retention and agent policies",
+      "section": "10",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "policies are internal",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "N-10",
+      "title": "Deleting a user or tenant leaves no accessible orphaned handoff resources",
+      "section": "13.8",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "NOT-OBSERVABLE",
+      "message": "the suite cannot delete users at the target",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "S-DISC-01[foreign-endpoint]",
+      "title": "The sender submits nothing when discovery fails or points somewhere untrusted",
+      "section": "7.4",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "S-DISC-01[http-endpoint]",
+      "title": "The sender submits nothing when discovery fails or points somewhere untrusted",
+      "section": "7.4",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "S-DISC-01[no-v1]",
+      "title": "The sender submits nothing when discovery fails or points somewhere untrusted",
+      "section": "7.4",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "S-DISC-01[redirect-untrusted]",
+      "title": "The sender submits nothing when discovery fails or points somewhere untrusted",
+      "section": "7.4",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "S-DISC-01[status-500]",
+      "title": "The sender submits nothing when discovery fails or points somewhere untrusted",
+      "section": "7.4",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.015
+    },
+    {
+      "id": "S-DISC-01[not-json]",
+      "title": "The sender submits nothing when discovery fails or points somewhere untrusted",
+      "section": "7.4",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.016
+    },
+    {
+      "id": "S-POST-01",
+      "title": "The handoff POST carries all required headers and a valid v1 body",
+      "section": "8.2",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.047
+    },
+    {
+      "id": "S-RED-01[javascript]",
+      "title": "The sender rejects an unsafe or missing redirect URL and presents nothing",
+      "section": "13.6",
+      "level": "MUST",
+      "interop": [
+        15
+      ],
+      "matrix": [
+        "M14"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "S-RED-01[http]",
+      "title": "The sender rejects an unsafe or missing redirect URL and presents nothing",
+      "section": "13.6",
+      "level": "MUST",
+      "interop": [
+        15
+      ],
+      "matrix": [
+        "M14"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.047
+    },
+    {
+      "id": "S-RED-01[userinfo]",
+      "title": "The sender rejects an unsafe or missing redirect URL and presents nothing",
+      "section": "13.6",
+      "level": "MUST",
+      "interop": [
+        15
+      ],
+      "matrix": [
+        "M14"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "S-RED-01[untrusted-origin]",
+      "title": "The sender rejects an unsafe or missing redirect URL and presents nothing",
+      "section": "13.6",
+      "level": "MUST",
+      "interop": [
+        15
+      ],
+      "matrix": [
+        "M14"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.031
+    },
+    {
+      "id": "S-RED-01[missing-redirect]",
+      "title": "The sender rejects an unsafe or missing redirect URL and presents nothing",
+      "section": "13.6",
+      "level": "MUST",
+      "interop": [
+        15
+      ],
+      "matrix": [
+        "M14"
+      ],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.047
+    },
+    {
+      "id": "S-RETRY-01",
+      "title": "After a timeout with unknown outcome the sender retries with the same key and body",
+      "section": "11.1",
+      "level": "MUST",
+      "interop": [
+        7
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 1.094
+    },
+    {
+      "id": "S-RETRY-02",
+      "title": "After 503 the sender resends the same request (and SHOULD wait for Retry-After)",
+      "section": "11.1",
+      "level": "MUST",
+      "interop": [
+        7
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 1.047
+    },
+    {
+      "id": "S-RETRY-03",
+      "title": "The sender does not retry a 422 automatically",
+      "section": "11.5",
+      "level": "SHOULD",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.047
+    },
+    {
+      "id": "S-KEY-01",
+      "title": "Two separate transfers use two different idempotency keys",
+      "section": "11.1",
+      "level": "MUST",
+      "interop": [],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 0.093
+    },
+    {
+      "id": "S-OUTBOX-01",
+      "title": "After a crash during an unknown outcome, the restarted sender resends the same bytes with the same key",
+      "section": "15",
+      "level": "SHOULD",
+      "interop": [
+        7
+      ],
+      "matrix": [],
+      "outcome": "PASS",
+      "message": "",
+      "notes": [],
+      "evidence": [],
+      "duration_seconds": 1.047
+    }
+  ]
+}

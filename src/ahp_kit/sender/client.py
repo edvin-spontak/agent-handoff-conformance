@@ -70,6 +70,7 @@ class SenderSettings:
     backoff_max: float = 8.0
     max_retry_after: float = 30.0
     verify: ssl.SSLContext | bool = True
+    faults: frozenset[str] = frozenset()  # deliberate defects for the meta-test (receiver/faults.py)
 
 
 class SendError(Exception):
@@ -145,6 +146,7 @@ class HandoffSender:
                 endpoint = discover_v1_endpoint(
                     client, origin=partner.discovery_origin, token=partner.token,
                     trusted_origins=partner.trusted_endpoint_origins,
+                    accept_any_endpoint="sender-accepts-foreign-endpoint" in self.settings.faults,
                 )
             except DiscoveryError as exc:
                 raise SendError("discovery", str(exc)) from None
@@ -192,6 +194,8 @@ class HandoffSender:
                 attempt += 1
                 self.outbox.count_attempt(entry.pk)
                 retry_after: float | None = None
+                if attempt > 1 and "sender-new-key-on-retry" in self.settings.faults:
+                    headers = {**headers, IDEMPOTENCY_KEY_HEADER: str(uuid.uuid4())}
                 try:
                     response = client.post(entry.endpoint, content=entry.body, headers=headers)
                 except httpx.TransportError:  # timeout or lost connection: the outcome is unknown
@@ -221,7 +225,8 @@ class HandoffSender:
             checked = check_redirect_url(redirect)
         except URLRuleError as exc:
             self._fail(entry, "unsafe-redirect", f"redirect_url rejected: {exc} (9, 13.6)")
-        if checked.origin.serialize() not in partner.redirect_origins():
+        trusted = partner.redirect_origins()
+        if checked.origin.serialize() not in trusted and "sender-trusts-any-redirect" not in self.settings.faults:
             self._fail(entry, "unsafe-redirect", "redirect_url is on an origin not configured for this partner (9, 13.6)")
         self.outbox.finish(entry.pk, redirect_url=redirect)
         self._record_sent(entry, partner)

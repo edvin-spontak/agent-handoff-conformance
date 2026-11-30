@@ -1,0 +1,349 @@
+{
+  "faults": [
+    {
+      "fault": "ignore-idempotency",
+      "description": "processes every request as new, even with a known idempotency key",
+      "expected": [
+        "R-IDEM-01",
+        "R-IDEM-02",
+        "R-IDEM-03"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-IDEM-01",
+        "R-IDEM-02",
+        "R-IDEM-03",
+        "R-IDEM-10",
+        "R-IDEM-04",
+        "R-IDEM-05",
+        "R-IDEM-06",
+        "R-IDEM-07[key-order-and-whitespace]",
+        "R-IDEM-07[content-single-instead-of-array]",
+        "R-IDEM-07[added-unknown-member]",
+        "R-IDEM-07[resources-reordered]",
+        "R-IDEM-07[null-member-omitted]"
+      ]
+    },
+    {
+      "fault": "no-conflict-check",
+      "description": "returns the stored result for a reused key even when the request differs (no 409)",
+      "expected": [
+        "R-IDEM-04",
+        "R-IDEM-05",
+        "R-IDEM-06"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-IDEM-04",
+        "R-IDEM-05",
+        "R-IDEM-06"
+      ]
+    },
+    {
+      "fault": "unscoped-keys",
+      "description": "does not scope idempotency keys by user and credential",
+      "expected": [
+        "R-ISO-02",
+        "R-ISO-03"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-ISO-02",
+        "R-ISO-03"
+      ]
+    },
+    {
+      "fault": "shared-threads",
+      "description": "looks threads up without the user, so equal thread IDs of different users merge",
+      "expected": [
+        "R-ISO-01"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-ISO-01",
+        "R-ISO-02",
+        "R-ISO-03"
+      ]
+    },
+    {
+      "fault": "client-id-only-binding",
+      "description": "compares only Handoff-Client-Id with the credential, not the origin",
+      "expected": [
+        "R-ID-04",
+        "R-ID-07"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-ID-04",
+        "R-ID-07"
+      ]
+    },
+    {
+      "fault": "http-redirect-url",
+      "description": "returns an http:// redirect URL",
+      "expected": [
+        "R-MIN-01"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-MIN-01",
+        "R-CONV-01",
+        "R-CONV-02",
+        "R-CONV-03",
+        "R-RES-01",
+        "R-RES-02",
+        "R-RES-05",
+        "R-RES-08",
+        "R-IDEM-01",
+        "R-IDEM-03",
+        "R-IDEM-10",
+        "R-IDEM-04",
+        "R-IDEM-05",
+        "R-IDEM-06",
+        "R-IDEM-07[key-order-and-whitespace]",
+        "R-IDEM-07[content-single-instead-of-array]",
+        "R-IDEM-07[added-unknown-member]",
+        "R-IDEM-07[resources-reordered]",
+        "R-IDEM-07[null-member-omitted]",
+        "R-IDEM-08",
+        "R-IDEM-09",
+        "R-THR-01",
+        "R-ISO-01",
+        "R-ISO-02",
+        "R-ISO-03",
+        "R-ISO-04",
+        "R-ISO-05",
+        "R-HDR-02",
+        "R-BODY-02",
+        "R-REM-01",
+        "R-REM-03",
+        "R-RT-01"
+      ]
+    },
+    {
+      "fault": "partial-resources",
+      "description": "drops a remote resource that cannot be fetched and stores the rest",
+      "expected": [
+        "R-REM-10"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-REM-04",
+        "R-REM-05",
+        "R-REM-06",
+        "R-REM-07",
+        "R-REM-08",
+        "R-REM-09",
+        "R-REM-10"
+      ]
+    },
+    {
+      "fault": "unchecked-redirects",
+      "description": "follows resource redirects without re-checking origin and address",
+      "expected": [
+        "R-REM-04",
+        "R-REM-05"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-REM-04",
+        "R-REM-05"
+      ]
+    },
+    {
+      "fault": "lenient-base64",
+      "description": "accepts inline base64 that breaks RFC 4648 section 4",
+      "expected": [
+        "R-RES-03"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-RES-03[non-alphabet-characters]",
+        "R-RES-03[line-break]",
+        "R-RES-03[embedded-space]",
+        "R-RES-03[data-URL-prefix]",
+        "R-RES-03[missing-padding]",
+        "R-RES-03[URL-safe-alphabet]",
+        "R-RES-04",
+        "R-IDEM-09",
+        "R-ERR-01"
+      ]
+    },
+    {
+      "fault": "accept-unsupported-blocks",
+      "description": "answers 200 for MCP blocks it does not support",
+      "expected": [
+        "R-MCP-01"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-MCP-01[image]",
+        "R-MCP-01[audio]",
+        "R-MCP-01[tool_use]",
+        "R-MCP-01[tool_result]"
+      ]
+    },
+    {
+      "fault": "forward-sender-token",
+      "description": "forwards the sender's bearer token to the resource host",
+      "expected": [
+        "R-REM-01"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-REM-01"
+      ]
+    },
+    {
+      "fault": "no-size-limit",
+      "description": "reads remote resources without a size limit",
+      "expected": [
+        "R-REM-08"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-REM-08"
+      ]
+    },
+    {
+      "fault": "leaky-errors",
+      "description": "repeats transferred content in error responses",
+      "expected": [
+        "R-ERR-01"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "R-ERR-01"
+      ]
+    },
+    {
+      "fault": "sender-new-key-on-retry",
+      "description": "uses a new idempotency key for each retry",
+      "expected": [
+        "S-RETRY-01"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "S-RETRY-01",
+        "S-RETRY-02"
+      ]
+    },
+    {
+      "fault": "sender-trusts-any-redirect",
+      "description": "accepts a redirect URL on any HTTPS origin",
+      "expected": [
+        "S-RED-01"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "S-RED-01[untrusted-origin]"
+      ]
+    },
+    {
+      "fault": "sender-accepts-foreign-endpoint",
+      "description": "uses a discovered endpoint on any origin",
+      "expected": [
+        "S-DISC-01"
+      ],
+      "caught": true,
+      "failing_tests": [
+        "S-DISC-01[foreign-endpoint]"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "setting": "fingerprint_mode",
+      "default": "semantic",
+      "alternative": "canonical-json",
+      "passed": true,
+      "failing_tests": [],
+      "default_behaviour": [
+        "R-IDEM-07[key-order-and-whitespace]: treated as the same request: original result returned",
+        "R-IDEM-07[content-single-instead-of-array]: treated as the same request: original result returned",
+        "R-IDEM-07[added-unknown-member]: treated as the same request: original result returned",
+        "R-IDEM-07[resources-reordered]: treated as the same request: original result returned",
+        "R-IDEM-07[null-member-omitted]: treated as the same request: original result returned"
+      ],
+      "alternative_behaviour": [
+        "R-IDEM-07[key-order-and-whitespace]: treated as the same request: original result returned",
+        "R-IDEM-07[content-single-instead-of-array]: treated as a different request: 409",
+        "R-IDEM-07[added-unknown-member]: treated as a different request: 409",
+        "R-IDEM-07[resources-reordered]: treated as a different request: 409",
+        "R-IDEM-07[null-member-omitted]: treated as a different request: 409"
+      ]
+    },
+    {
+      "setting": "key_case",
+      "default": "normalize",
+      "alternative": "strict",
+      "passed": true,
+      "failing_tests": [],
+      "default_behaviour": [
+        "R-IDEM-08: uppercase UUID treated as the same key: original result returned"
+      ],
+      "alternative_behaviour": [
+        "R-IDEM-08: uppercase UUID rejected as not canonical: 400"
+      ]
+    },
+    {
+      "setting": "origin_spelling",
+      "default": "normalize",
+      "alternative": "strict",
+      "passed": true,
+      "failing_tests": [],
+      "default_behaviour": [
+        "R-ID-10[default-port]: 'default-port' spelling normalized and accepted (200)",
+        "R-ID-10[uppercase-host]: 'uppercase-host' spelling normalized and accepted (200)"
+      ],
+      "alternative_behaviour": [
+        "R-ID-10[default-port]: 'default-port' spelling rejected as not an RFC 6454 serialization (400)",
+        "R-ID-10[uppercase-host]: 'uppercase-host' spelling rejected as not an RFC 6454 serialization (400)"
+      ]
+    },
+    {
+      "setting": "representation_failure",
+      "default": "reject",
+      "alternative": "keep-valid",
+      "passed": true,
+      "failing_tests": [],
+      "default_behaviour": [
+        "R-REM-12: the whole transfer was rejected (502)"
+      ],
+      "alternative_behaviour": [
+        "R-REM-12: the failed blob was dropped and the text representation kept (200)"
+      ]
+    },
+    {
+      "setting": "whitespace_names",
+      "default": "reject",
+      "alternative": "accept",
+      "passed": true,
+      "failing_tests": [],
+      "default_behaviour": [
+        "R-RES-09: a whitespace-only name was rejected as empty (422)"
+      ],
+      "alternative_behaviour": [
+        "R-RES-09: a whitespace-only name was accepted (it is a non-empty string)"
+      ]
+    },
+    {
+      "setting": "foreign_thread",
+      "default": "separate",
+      "alternative": "conflict",
+      "passed": true,
+      "failing_tests": [],
+      "default_behaviour": [
+        "R-ISO-04: the thread ID already used by another deployment got a separate task (200)"
+      ],
+      "alternative_behaviour": [
+        "R-ISO-04: the thread ID already used by another deployment was refused with 409"
+      ]
+    }
+  ],
+  "faults_caught": 16,
+  "faults_total": 16,
+  "variants_passed": 6,
+  "variants_total": 6,
+  "duration_seconds": 140.2
+}

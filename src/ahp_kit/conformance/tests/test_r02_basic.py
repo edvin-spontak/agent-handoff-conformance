@@ -182,6 +182,18 @@ def test_unknown_representation_type(probe, verdict):
     require_no_side_effects(probe, verdict, before, "the rejected transfer")
 
 
+@pytest.mark.ahp(id="R-RES-09", section="8.6", level="MUST",
+                 title="A resource name of only whitespace: accepted as non-empty, or rejected like an empty objective")
+def test_whitespace_only_name(probe, verdict):
+    exchange = probe.handoff(p.package(resources=[p.inline_text("   ", "Synthetic note.")]))
+    must(exchange.status is not None and exchange.status < 500, f"got {exchange.status or exchange.error}")
+    if exchange.status == 200:
+        require_success(exchange, probe)
+        verdict.ambiguous("a whitespace-only name was accepted (it is a non-empty string)")
+    else:
+        verdict.ambiguous(f"a whitespace-only name was rejected as empty ({exchange.status})")
+
+
 @pytest.mark.ahp(id="R-RES-08", section="8.6", level="MUST",
                  title="Resource names need not be unique: two resources with one name are both kept")
 def test_duplicate_names(probe, verdict):

@@ -1,0 +1,271 @@
+# Which tests cover which MUST/SHOULD statement of the pinned specification.
+# Statement IDs come from coverage.py (section and position). Statuses:
+#   tested          the listed tests check the statement
+#   partly          the listed tests check part of it (the note says which part)
+#   sender          a sender obligation the sender suite does not exercise
+#   not-observable  cannot be checked from outside (see the N- entries in the report)
+#   out-of-scope    configuration, documentation or product behaviour outside a protocol run
+#   informative     describes or recommends without a checkable behaviour
+#   not-covered     could be tested, is not yet
+
+"4-01" = { status = "not-observable", tests = ["N-01"], note = "durability before 200 needs a crash at the right moment" }
+"5.1-01" = { status = "partly", tests = ["S-DISC-01"], note = "only v1 exists; the no-v1 case is tested" }
+"5.1-02" = { status = "tested", tests = ["S-DISC-01"] }
+"5.2-01" = { status = "tested", tests = ["R-BODY-02"] }
+"5.2-02" = { status = "sender", note = "the reference sender ignores them; no sender test sends extra members" }
+"5.2-03" = { status = "tested", tests = ["R-MCP-02", "R-RES-07"] }
+"5.2-04" = { status = "out-of-scope", note = "applies to extension authors" }
+"6-01" = { status = "out-of-scope", note = "bilateral configuration; the target file plays this role for the suite" }
+"6-02" = { status = "out-of-scope", note = "configuration" }
+"6-03" = { status = "out-of-scope", note = "configuration" }
+"6-04" = { status = "out-of-scope", note = "configuration" }
+"6-05" = { status = "out-of-scope", note = "configuration" }
+"6-06" = { status = "out-of-scope", note = "configuration" }
+"6-07" = { status = "informative", note = "choice of authentication scheme" }
+"6-08" = { status = "partly", tests = ["R-ID-03"], note = "only the WWW-Authenticate challenge" }
+"6-09" = { status = "tested", tests = ["R-ID-01", "R-ID-02"] }
+"6-10" = { status = "partly", tests = ["S-POST-01"], note = "credential on the POST checked; on discovery not checked" }
+"6-11" = { status = "tested", tests = ["R-ID-04", "R-ID-05", "R-ID-06", "R-ID-07"] }
+"6-12" = { status = "tested", tests = ["R-ID-05", "R-ID-06"] }
+"6-13" = { status = "tested", tests = ["R-ID-04", "R-ID-07"] }
+"6-14" = { status = "tested", tests = ["R-ISO-01", "R-ISO-02", "R-ISO-03"] }
+"6-15" = { status = "partly", tests = ["R-ISO-01", "R-ISO-04"], note = "through thread isolation" }
+"6-16" = { status = "tested", tests = ["R-ID-02", "R-ID-06"] }
+"6-17" = { status = "partly", tests = ["R-MIN-01", "R-ERR-01"], note = "redirect URL and error bodies checked for the suite's tokens; logs not observable" }
+"6-18" = { status = "sender", note = "about the URLs a sender puts into resources" }
+"7.1-01" = { status = "sender", note = "the reference sender only uses configured origins" }
+"7.1-02" = { status = "partly", tests = ["R-ID-08", "R-ID-10", "S-DISC-01"], note = "spelling variants are AMBIGUOUS, see FINDINGS F3" }
+"7.2-01" = { status = "tested", tests = ["R-DISC-01"] }
+"7.3-01" = { status = "tested", tests = ["R-DISC-01"] }
+"7.3-02" = { status = "tested", tests = ["R-DISC-02"] }
+"7.3-03" = { status = "not-covered", note = "a stable path is not checked" }
+"7.3-04" = { status = "tested", tests = ["S-DISC-01"] }
+"7.3-05" = { status = "tested", tests = ["S-DISC-01"] }
+"7.3-06" = { status = "tested", tests = ["S-DISC-01"] }
+"7.3-07" = { status = "tested", tests = ["S-DISC-01"] }
+"7.3-08" = { status = "tested", tests = ["R-DISC-04"] }
+"7.3-09" = { status = "sender", note = "the reference sender does not cache discovery results" }
+"7.4-01" = { status = "tested", tests = ["S-DISC-01"] }
+"7.4-02" = { status = "tested", tests = ["S-DISC-01"] }
+"7.4-03" = { status = "sender", note = "a slow discovery answer is not among the scenarios" }
+"7.4-04" = { status = "tested", tests = ["S-DISC-01"] }
+"7.4-05" = { status = "partly", tests = ["S-DISC-01"], note = "a document without v1 is tested; v1 without the URL is not" }
+"7.4-06" = { status = "tested", tests = ["S-DISC-01"] }
+"7.4-07" = { status = "tested", tests = ["S-DISC-01"] }
+"7.4-08" = { status = "sender", note = "the reference sender does not retry discovery" }
+"8.1-01" = { status = "partly", tests = ["S-POST-01"], note = "the sender's body is parsed as UTF-8 JSON; receivers are not sent other encodings" }
+"8.1-02" = { status = "tested", tests = ["S-POST-01"] }
+"8.2-01" = { status = "tested", tests = ["S-POST-01", "R-ID-01"] }
+"8.2-02" = { status = "tested", tests = ["S-POST-01", "R-BODY-04"] }
+"8.2-03" = { status = "sender", note = "the Accept header is not checked" }
+"8.2-04" = { status = "tested", tests = ["S-POST-01", "R-HDR-01"] }
+"8.2-05" = { status = "tested", tests = ["S-POST-01", "R-ID-09"] }
+"8.2-06" = { status = "tested", tests = ["S-POST-01", "R-ID-08"] }
+"8.2-07" = { status = "tested", tests = ["S-POST-01", "R-HDR-03", "S-RETRY-01"] }
+"8.2-08" = { status = "tested", tests = ["R-ID-09", "S-POST-01"] }
+"8.2-09" = { status = "informative", note = "lowercase client IDs are recommended, not required" }
+"8.2-10" = { status = "tested", tests = ["S-POST-01", "R-ID-08", "R-ID-10"] }
+"8.2-11" = { status = "tested", tests = ["R-ID-08"] }
+"8.2-12" = { status = "partly", tests = ["R-ID-10"], note = "see FINDINGS F3" }
+"8.2-13" = { status = "tested", tests = ["R-HDR-01", "R-HDR-02", "S-POST-01"] }
+"8.2-14" = { status = "informative", note = "the reference sender uses UUIDs" }
+"8.2-15" = { status = "tested", tests = ["R-HDR-03", "R-IDEM-08", "S-POST-01"], note = "letter case is open, see FINDINGS F2" }
+"8.3-01" = { status = "tested", tests = ["R-BODY-01"] }
+"8.4-01" = { status = "tested", tests = ["R-BODY-01"] }
+"8.4-02" = { status = "out-of-scope", note = "quality of the objective text" }
+"8.4-03" = { status = "out-of-scope", note = "quality of the objective text" }
+"8.4-04" = { status = "out-of-scope", note = "quality of the objective text" }
+"8.4-05" = { status = "out-of-scope", note = "quality of the objective text" }
+"8.4-06" = { status = "out-of-scope", note = "quality of the objective text" }
+"8.4-07" = { status = "not-observable", tests = ["N-04"] }
+"8.4-08" = { status = "not-observable", tests = ["N-04"] }
+"8.5-01" = { status = "sender", note = "the reference minimise() keeps order and is unit-tested" }
+"8.5-02" = { status = "sender", note = "the reference sender always uses arrays" }
+"8.5-03" = { status = "tested", tests = ["R-CONV-01", "R-CONV-02", "R-CONV-03"] }
+"8.5-04" = { status = "tested", tests = ["R-CONV-03"] }
+"8.5-05" = { status = "tested", tests = ["R-MCP-01", "R-MCP-02"] }
+"8.5-06" = { status = "sender", note = "minimization happens before the wire; the reference helper is unit-tested" }
+"8.5-07" = { status = "sender", note = "as 8.5-06" }
+"8.5-08" = { status = "sender", note = "as 8.5-06" }
+"8.5-09" = { status = "sender", note = "as 8.5-06" }
+"8.5-10" = { status = "sender", note = "as 8.5-06" }
+"8.5-11" = { status = "sender", note = "as 8.5-06" }
+"8.5-12" = { status = "sender", note = "as 8.5-06" }
+"8.5-13" = { status = "sender", note = "as 8.5-06" }
+"8.5-14" = { status = "sender", note = "as 8.5-06" }
+"8.6-01" = { status = "tested", tests = ["R-BODY-01", "R-RES-09"], note = "whitespace-only names are open, see FINDINGS F6" }
+"8.6-02" = { status = "tested", tests = ["R-RES-06"] }
+"8.6-03" = { status = "tested", tests = ["R-RES-05", "R-REM-01"] }
+"8.6-04" = { status = "not-observable", tests = ["N-07"] }
+"8.6-05" = { status = "not-covered", note = "would need a receiver that accepts image or audio blocks" }
+"8.6-06" = { status = "sender", note = "media type choice of the sender" }
+"8.6-07" = { status = "tested", tests = ["R-BODY-06"] }
+"8.6-08" = { status = "tested", tests = ["R-RES-03"] }
+"8.6-09" = { status = "tested", tests = ["R-RES-03"] }
+"8.6-10" = { status = "tested", tests = ["R-BODY-06"] }
+"8.6-11" = { status = "partly", tests = ["R-REM-08"], note = "remote size limit tested; inline decoded limit depends on undeclared configuration" }
+"8.6-12" = { status = "tested", tests = ["R-REM-13"] }
+"8.6-13" = { status = "tested", tests = ["R-REM-09"] }
+"8.6-14" = { status = "out-of-scope", note = "bilateral setup of resource access" }
+"8.6-15" = { status = "out-of-scope", note = "bilateral setup of resource access" }
+"8.6-16" = { status = "out-of-scope", note = "bilateral setup of resource access" }
+"8.6-17" = { status = "out-of-scope", note = "bilateral setup of resource access" }
+"8.6-18" = { status = "tested", tests = ["R-REM-01"] }
+"8.6-19" = { status = "tested", tests = ["R-REM-01"] }
+"8.6-20" = { status = "partly", tests = ["R-REM-01"], note = "visible only with the inspection endpoint" }
+"8.6-21" = { status = "tested", tests = ["R-REM-10", "R-REM-12"], note = "'required' is open, see FINDINGS F4" }
+"8.6-22" = { status = "tested", tests = ["R-REM-02", "R-REM-04", "R-REM-05", "R-REM-06", "R-REM-07", "R-REM-08", "R-REM-09"] }
+"8.6-23" = { status = "tested", tests = ["R-REM-02"] }
+"8.6-24" = { status = "tested", tests = ["R-REM-03", "R-REM-04", "R-REM-05"] }
+"8.6-25" = { status = "tested", tests = ["R-REM-05", "R-REM-06"] }
+"8.6-26" = { status = "tested", tests = ["R-REM-07"] }
+"8.6-27" = { status = "partly", tests = ["R-REM-08"], note = "size limit tested; redirect count and decompression ratio not" }
+"8.6-28" = { status = "tested", tests = ["R-REM-09"] }
+"8.6-29" = { status = "not-observable", tests = ["N-09"], note = "scanning policy is internal" }
+"8.6-30" = { status = "not-observable", tests = ["N-03"] }
+"8.6-31" = { status = "tested", tests = ["R-REM-13"] }
+"8.6-32" = { status = "sender", note = "sender's choice of representation" }
+"8.6-33" = { status = "sender", note = "sender's choice of representation" }
+"8.7-01" = { status = "out-of-scope", note = "documentation; the target file can declare limits" }
+"8.7-02" = { status = "sender", note = "sender's choice of size" }
+"8.7-03" = { status = "tested", tests = ["R-BODY-05", "R-BODY-06", "R-REM-08"] }
+"9-01" = { status = "tested", tests = ["R-MIN-01"] }
+"9-02" = { status = "tested", tests = ["R-MIN-01"] }
+"9-03" = { status = "not-observable", tests = ["N-08"] }
+"9-04" = { status = "tested", tests = ["R-MIN-03"] }
+"9-05" = { status = "partly", tests = ["R-MIN-01"], note = "checked for the suite's own tokens only" }
+"9-06" = { status = "sender", note = "internal to the sender" }
+"9-07" = { status = "tested", tests = ["S-RED-01"] }
+"9-08" = { status = "out-of-scope", note = "user interface" }
+"9-09" = { status = "tested", tests = ["R-MIN-02"] }
+"9-10" = { status = "tested", tests = ["R-IDEM-01", "R-IDEM-02", "R-IDEM-03"] }
+"10-01" = { status = "tested", tests = ["R-IDEM-02", "R-RES-04", "R-REM-10"] }
+"10-02" = { status = "partly", tests = ["R-IDEM-09"], note = "visible only as: the same key is processed again later" }
+"10-03" = { status = "not-observable", tests = ["N-01"] }
+"10-04" = { status = "tested", tests = ["R-IDEM-02"] }
+"10-05" = { status = "tested", tests = ["R-RES-04", "R-REM-10"] }
+"10-06" = { status = "not-observable", tests = ["N-09"] }
+"10-07" = { status = "not-observable", tests = ["N-04"], note = "agent behaviour" }
+"10-08" = { status = "not-observable", tests = ["N-04"], note = "agent behaviour" }
+"11.1-01" = { status = "tested", tests = ["S-KEY-01", "S-RETRY-01"] }
+"11.1-02" = { status = "tested", tests = ["S-KEY-01"] }
+"11.1-03" = { status = "tested", tests = ["S-RETRY-01", "S-RETRY-02"] }
+"11.1-04" = { status = "tested", tests = ["S-RETRY-01", "S-RETRY-02", "S-OUTBOX-01"] }
+"11.1-05" = { status = "partly", tests = ["S-KEY-01"], note = "two transfers use two keys" }
+"11.2-01" = { status = "tested", tests = ["R-ISO-02", "R-ISO-03", "R-ISO-05"] }
+"11.2-02" = { status = "not-covered", note = "the reference setup has one deployment and one tenant" }
+"11.2-03" = { status = "tested", tests = ["R-ISO-02", "R-ISO-03"] }
+"11.2-04" = { status = "tested", tests = ["R-ISO-05"] }
+"11.2-05" = { status = "tested", tests = ["R-ISO-05"] }
+"11.2-06" = { status = "tested", tests = ["R-ISO-05"] }
+"11.3-01" = { status = "tested", tests = ["R-IDEM-04", "R-IDEM-05", "R-IDEM-06"] }
+"11.3-02" = { status = "tested", tests = ["R-IDEM-04", "R-IDEM-05", "R-IDEM-06"] }
+"11.3-03" = { status = "not-observable", note = "v1 has one version and one operation" }
+"11.3-04" = { status = "partly", tests = ["R-IDEM-06"], note = "thread ID tested; client ID and origin are fixed per credential" }
+"11.3-05" = { status = "not-observable", note = "the key scope already separates targets" }
+"11.3-06" = { status = "tested", tests = ["R-IDEM-04", "R-IDEM-05", "R-IDEM-07"], note = "what 'complete' means is open, see FINDINGS F1" }
+"11.3-07" = { status = "tested", tests = ["R-IDEM-10"] }
+"11.3-08" = { status = "tested", tests = ["R-IDEM-03"] }
+"11.3-09" = { status = "tested", tests = ["R-IDEM-04", "R-IDEM-05", "R-IDEM-06"] }
+"11.4-01" = { status = "tested", tests = ["R-IDEM-02"] }
+"11.4-02" = { status = "tested", tests = ["R-IDEM-02"] }
+"11.4-03" = { status = "not-observable", tests = ["N-02"] }
+"11.4-04" = { status = "out-of-scope", note = "documentation" }
+"11.5-01" = { status = "partly", tests = ["S-RETRY-01"], note = "retries observed; backoff timing not measured" }
+"11.5-02" = { status = "tested", tests = ["S-RETRY-02"] }
+"11.5-03" = { status = "tested", tests = ["S-RETRY-03"] }
+"11.5-04" = { status = "sender", note = "needs a product flow that corrects a rejected request" }
+"12-01" = { status = "partly", tests = ["R-ID-01", "R-HDR-01", "R-BODY-01"], note = "every rejection test records the status it saw" }
+"12-02" = { status = "tested", tests = ["R-ID-01", "R-HDR-01", "R-BODY-01", "R-RES-03", "R-REM-04"], note = "a different 4xx gives WARN" }
+"12-03" = { status = "tested", tests = ["R-HDR-01", "R-HDR-03", "R-ID-08", "R-ID-09", "R-BODY-03"] }
+"12-04" = { status = "tested", tests = ["R-ID-01", "R-ID-02"] }
+"12-05" = { status = "tested", tests = ["R-ID-06", "R-ID-07"] }
+"12-06" = { status = "tested", tests = ["R-IDEM-04", "R-ISO-04"] }
+"12-07" = { status = "tested", tests = ["R-BODY-05", "R-BODY-06", "R-REM-08"] }
+"12-08" = { status = "tested", tests = ["R-BODY-04"] }
+"12-09" = { status = "tested", tests = ["R-BODY-01", "R-ID-04", "R-MCP-01", "R-RES-06"] }
+"12-10" = { status = "not-covered", note = "rate limits are not exercised" }
+"12-11" = { status = "tested", tests = ["R-REM-04", "R-REM-05", "R-REM-10"] }
+"12-12" = { status = "tested", tests = ["R-REM-07"] }
+"12-13" = { status = "informative" }
+"12-14" = { status = "tested", tests = ["R-ERR-02"] }
+"12-15" = { status = "sender", note = "internal to the sender" }
+"12-16" = { status = "partly", tests = ["R-ERR-01"], note = "tokens and transferred content checked; stack traces and IDs not" }
+"12-17" = { status = "tested", tests = ["R-ID-03"] }
+"13.1-01" = { status = "out-of-scope", note = "product behaviour before the wire" }
+"13.1-02" = { status = "out-of-scope", note = "product behaviour before the wire" }
+"13.1-03" = { status = "out-of-scope", note = "product behaviour before the wire" }
+"13.1-04" = { status = "out-of-scope", note = "product behaviour before the wire" }
+"13.1-05" = { status = "out-of-scope", note = "product behaviour before the wire" }
+"13.2-01" = { status = "tested", tests = ["R-ID-04", "R-ID-06", "R-ID-07"] }
+"13.2-02" = { status = "tested", tests = ["R-ID-06", "R-ID-07"] }
+"13.2-03" = { status = "not-observable", note = "token audience is internal" }
+"13.2-04" = { status = "tested", tests = ["R-ISO-01", "R-ISO-02", "R-ISO-03"] }
+"13.3-01" = { status = "not-observable", tests = ["N-05"] }
+"13.3-02" = { status = "not-observable", tests = ["N-05"] }
+"13.4-01" = { status = "sender", note = "the reference minimise() is unit-tested" }
+"13.4-02" = { status = "not-observable", tests = ["N-03"] }
+"13.5-01" = { status = "tested", tests = ["R-REM-02", "R-REM-04", "R-REM-05", "R-REM-06", "R-REM-07", "R-REM-08"] }
+"13.5-02" = { status = "sender", note = "signed URLs are not used in the suite" }
+"13.6-01" = { status = "tested", tests = ["S-RED-01"] }
+"13.6-02" = { status = "partly", tests = ["S-RED-01"], note = "schemes, origins and user information tested; credential forwarding during navigation not observable" }
+"13.6-03" = { status = "not-observable", tests = ["N-06"] }
+"13.7-01" = { status = "not-observable", tests = ["N-03"] }
+"13.7-02" = { status = "not-observable", tests = ["N-03"] }
+"13.7-03" = { status = "not-observable", tests = ["N-03"] }
+"13.7-04" = { status = "not-observable", tests = ["N-03"] }
+"13.8-01" = { status = "out-of-scope", note = "retention policy" }
+"13.8-02" = { status = "out-of-scope", note = "integration management" }
+"13.8-03" = { status = "not-observable", tests = ["N-10"] }
+"13.9-01" = { status = "not-covered", note = "rate limits and quotas are not exercised" }
+"13.9-02" = { status = "tested", tests = ["R-REM-11"] }
+"14-01" = { status = "sender", note = "the reference sender generates a UUID for a new task" }
+"14-02" = { status = "tested", tests = ["R-ISO-01", "R-ISO-04"] }
+"14-03" = { status = "tested", tests = ["R-ISO-01", "R-ISO-04"] }
+"14-04" = { status = "tested", tests = ["R-RT-01"], note = "between two reference deployments" }
+"14-05" = { status = "tested", tests = ["R-RT-01"] }
+"14-06" = { status = "tested", tests = ["R-RT-01"] }
+"14-07" = { status = "tested", tests = ["R-RT-01"] }
+"14-08" = { status = "partly", tests = ["R-RT-01"], note = "a new snapshot is sent; its content is not judged" }
+"14-09" = { status = "tested", tests = ["R-RT-01"] }
+"14-10" = { status = "sender", note = "the reference minimise() drops bookkeeping and imported copies" }
+"14-11" = { status = "not-observable", note = "user interface" }
+"15-01" = { status = "tested", tests = ["S-RETRY-01", "R-REM-07"] }
+"15-02" = { status = "not-observable", tests = ["N-01"] }
+"15-03" = { status = "out-of-scope", note = "agent runtime" }
+"15-04" = { status = "tested", tests = ["S-OUTBOX-01"], note = "the reference sender also keeps the body (spec issue #3)" }
+"15-05" = { status = "out-of-scope", note = "metrics" }
+"16.1-01" = { status = "tested", tests = ["S-DISC-01", "S-POST-01", "S-RED-01"] }
+"16.1-02" = { status = "tested", tests = ["S-DISC-01"] }
+"16.1-03" = { status = "tested", tests = ["S-DISC-01", "S-POST-01"] }
+"16.1-04" = { status = "tested", tests = ["S-POST-01"] }
+"16.1-05" = { status = "sender", note = "minimization is unit-tested in the reference" }
+"16.1-06" = { status = "tested", tests = ["S-RETRY-01", "S-KEY-01", "R-RT-01"] }
+"16.1-07" = { status = "tested", tests = ["S-RED-01"] }
+"16.1-08" = { status = "partly", tests = ["S-RED-01", "S-DISC-01"], note = "see the sender rows above" }
+"16.2-01" = { status = "tested", tests = ["R-DISC-01", "R-MIN-01", "R-IDEM-02"] }
+"16.2-02" = { status = "tested", tests = ["R-DISC-01", "R-DISC-02"] }
+"16.2-03" = { status = "tested", tests = ["R-ID-01", "R-ID-02"] }
+"16.2-04" = { status = "tested", tests = ["R-ID-04", "R-ID-06", "R-ID-07", "R-ISO-01"] }
+"16.2-05" = { status = "tested", tests = ["R-MIN-01", "R-CONV-01", "R-CONV-02"] }
+"16.2-06" = { status = "tested", tests = ["R-RES-01", "R-RES-02", "R-REM-01", "R-REM-04", "R-REM-05"] }
+"16.2-07" = { status = "tested", tests = ["R-IDEM-02", "R-IDEM-04", "R-ISO-02"] }
+"16.2-08" = { status = "tested", tests = ["R-THR-01", "R-RT-01"] }
+"16.2-09" = { status = "partly", tests = ["R-MIN-01"], note = "durability itself is N-01" }
+"16.2-10" = { status = "partly", tests = ["R-ERR-01", "R-REM-05", "R-ID-06"], note = "see the receiver rows above" }
+"16.3-01" = { status = "tested", tests = ["R-DISC-01", "R-MIN-01", "R-RT-01", "S-RED-01"], note = "all 15 are automated, see the report" }
+"16.3-02" = { status = "tested", tests = ["R-DISC-01", "R-DISC-03"] }
+"16.3-03" = { status = "tested", tests = ["R-MIN-01"] }
+"16.3-04" = { status = "tested", tests = ["R-CONV-01", "R-CONV-02", "R-CONV-03"] }
+"16.3-05" = { status = "tested", tests = ["R-RES-01", "R-RES-02", "R-RES-03"] }
+"16.3-06" = { status = "tested", tests = ["R-RES-05"] }
+"16.3-07" = { status = "tested", tests = ["R-REM-01", "R-REM-02", "R-REM-04", "R-REM-07", "R-REM-08"] }
+"16.3-08" = { status = "tested", tests = ["R-IDEM-01", "S-RETRY-01"] }
+"16.3-09" = { status = "tested", tests = ["R-IDEM-02"] }
+"16.3-10" = { status = "tested", tests = ["R-IDEM-03", "R-IDEM-04"] }
+"16.3-11" = { status = "tested", tests = ["R-THR-01"] }
+"16.3-12" = { status = "tested", tests = ["R-RT-01"] }
+"16.3-13" = { status = "tested", tests = ["R-ISO-01", "R-ISO-02", "R-ISO-04"] }
+"16.3-14" = { status = "tested", tests = ["R-ID-04", "R-ID-06", "R-ID-08", "R-ID-09"] }
+"16.3-15" = { status = "tested", tests = ["R-MCP-01", "R-MCP-02"] }
+"16.3-16" = { status = "tested", tests = ["S-RED-01"] }

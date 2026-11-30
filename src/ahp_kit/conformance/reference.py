@@ -37,8 +37,16 @@ XRAY_ORIGIN = "https://xray.example"
 class ReferenceTarget:
     """Context manager: start the reference deployments and describe Beta as a Target."""
 
-    def __init__(self, *, faults: frozenset[str] = frozenset()) -> None:
+    def __init__(
+        self,
+        *,
+        faults: frozenset[str] = frozenset(),
+        sender_faults: frozenset[str] = frozenset(),
+        variants: dict[str, str] | None = None,
+    ) -> None:
         self.faults = faults
+        self.sender_faults = sender_faults
+        self.variants = dict(variants or {})
         self._tmp: tempfile.TemporaryDirectory[str] | None = None
         self._servers: list[RunningServer] = []
         self._resources: ResourceFixture | None = None
@@ -82,6 +90,7 @@ class ReferenceTarget:
             fetch_connect_timeout=2.0,
             fetch_total_timeout=2.0,
             max_decoded_bytes_per_resource=1024 * 1024,
+            **self.variants,
             credentials=(
                 Credential(id="alpha-user-a", token_sha256=token_digest(tokens["user_a"]), user="user-a",
                            tenant="tenant-1", client_id="alpha-agent", client_origin=ALPHA_ORIGIN,
@@ -133,12 +142,13 @@ class ReferenceTarget:
 
         # Sender suite: misbehaving receiver plus the reference sender.
         self._fault = start_fault_receiver(ca)
-        self._adapter = ReferenceSenderAdapter(verify)
+        self._adapter = ReferenceSenderAdapter(verify, faults=self.sender_faults)
         self.sender_context = SenderContext(self._adapter, self._fault, token="synthetic-" + secrets.token_urlsafe(16))
 
         name = "reference receiver"
-        if self.faults:
-            name += f" with fault {', '.join(sorted(self.faults))}"
+        changes = [*sorted(self.faults), *sorted(self.sender_faults), *(f"{k}={v}" for k, v in sorted(self.variants.items()))]
+        if changes:
+            name += f" ({', '.join(changes)})"
         return Target(
             name=name,
             discovery_origin=beta_origin,

@@ -76,6 +76,7 @@ BAD_BODIES = {
     "null-resources": lambda: _null("resources"),
     "whitespace-objective": lambda: p.package(objective=" \t\n "),
     "system-role": lambda: p.package(conversation=[p.text_message("system", "Synthetic system text.")]),
+    "empty-resource-name": lambda: p.package(resources=[p.inline_text("", "Synthetic.")]),
     "body-is-array": lambda: [],
 }
 
@@ -127,6 +128,24 @@ def test_too_many_resources(probe, verdict):
     resources = [p.inline_text(f"r{i}.txt", "x") for i in range(5001)]
     exchange = probe.handoff(p.package(resources=resources))
     require_rejected(exchange, verdict, 413, "5,001 resources")
+    require_no_side_effects(probe, verdict, before, "the rejected request")
+
+
+OVERSIZED = {
+    "inline-text": lambda: {"name": "big.txt", "text": {"type": "inline_text", "mime_type": "text/plain",
+                                                        "data": "x" * 10_000_001}},
+    "inline-blob": lambda: {"name": "big.bin", "blob": {"type": "inline_blob", "mime_type": "application/octet-stream",
+                                                        "data": "AAAA" * 2_500_001}},
+}
+
+
+@pytest.mark.ahp(id="R-BODY-06", section="8.6", level="MUST",
+                 title="An inline data member longer than 10,000,000 characters is rejected (413 recommended)")
+@pytest.mark.parametrize("variant", list(OVERSIZED))
+def test_oversized_inline_data(probe, verdict, variant):
+    before = totals(probe)
+    exchange = probe.handoff(p.package(resources=[OVERSIZED[variant]()]))
+    require_rejected(exchange, verdict, 413, f"{variant} data above the 10,000,000-character ceiling")
     require_no_side_effects(probe, verdict, before, "the rejected request")
 
 

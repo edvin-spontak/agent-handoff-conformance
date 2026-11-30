@@ -45,8 +45,9 @@ class ReferenceSenderAdapter:
     name = "reference sender"
     supports_restart = True
 
-    def __init__(self, verify: ssl.SSLContext) -> None:
+    def __init__(self, verify: ssl.SSLContext, *, faults: frozenset[str] = frozenset()) -> None:
         self._verify = verify
+        self._faults = faults
         self._tmp = tempfile.TemporaryDirectory(prefix="ahp-sender-", ignore_cleanup_errors=True)
         self._count = 0
 
@@ -64,6 +65,7 @@ class ReferenceSenderAdapter:
             backoff_max=0.5,
             max_retry_after=5.0,
             verify=self._verify,
+            faults=self._faults,
         )
         partner = Partner(
             name="target", discovery_origin=discovery_origin, token=token,

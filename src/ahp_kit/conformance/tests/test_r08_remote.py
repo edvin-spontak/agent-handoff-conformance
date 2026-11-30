@@ -38,6 +38,27 @@ def _no_contact(res, marker, server, what):
     must(not hits, f"{what}: the {server} server received {len(hits)} request(s)")
 
 
+BAD_REMOTE_URLS = {
+    "http-scheme": "http://resources.example/synthetic.txt",
+    "user-information": "https://user@resources.example/synthetic.txt",
+    "fragment": "https://resources.example/synthetic.txt#part",
+    "too-long": "https://resources.example/" + "a" * 2058,
+}
+
+
+@pytest.mark.ahp(id="R-REM-13", section="8.6", level="MUST", interop=(6,),
+                 title="A remote URL that breaks the 8.6 rules (HTTPS, no user information or fragment, 2,083 characters)"
+                       " is rejected")
+@pytest.mark.parametrize("variant", list(BAD_REMOTE_URLS))
+def test_invalid_remote_url(probe, verdict, variant):
+    url = BAD_REMOTE_URLS[variant]
+    assert variant != "too-long" or len(url) == 2084
+    before = totals(probe)
+    exchange = probe.handoff(p.package(resources=[_remote("x.txt", url)]))
+    require_rejected(exchange, verdict, 422, f"a remote URL with {variant}")
+    require_no_side_effects(probe, verdict, before, "the rejected request")
+
+
 @pytest.mark.ahp(id="R-REM-01", section="8.6", level="MUST", interop=(6,),
                  title="Authorized remote text and blob are fetched with the receiver's own credential and stored")
 def test_authorized_remote(probe, verdict, res):

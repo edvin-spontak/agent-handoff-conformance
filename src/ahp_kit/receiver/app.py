@@ -18,6 +18,7 @@ import hashlib
 import json
 import logging
 import time
+import uuid
 from functools import partial
 from typing import Any
 
@@ -27,7 +28,7 @@ from pydantic import ValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.responses import HTMLResponse, JSONResponse, Response
 
-from ..wire.fingerprint import request_fingerprint
+from ..wire.fingerprint import canonical_json, request_fingerprint
 from ..wire.headers import (
     CLIENT_ID_HEADER,
     CLIENT_ORIGIN_HEADER,
@@ -70,6 +71,11 @@ def _single_header(request: Request, name: str) -> str:
     if len(values) > 1:
         raise Problem(400, "invalid-header", "Invalid header", f"{name} must appear once.", extra={"header": name})
     return values[0]
+
+
+def _bearer(request: Request) -> str | None:
+    value = request.headers.get("authorization", "")
+    return value[7:].strip() if value.lower().startswith("bearer ") else None
 
 
 def _header_problem(exc: HeaderError) -> Problem:
@@ -147,7 +153,7 @@ def _check_conversation_policy(request_model: HandoffRequest, config: ReceiverCo
         raise Problem(413, "too-large", "Content too large", f"More than {config.max_messages} messages.")
     for m_index, message in enumerate(conversation):
         for b_index, block in enumerate(message.content):
-            if block.type not in SUPPORTED_BLOCK_TYPES:
+            if block.type not in SUPPORTED_BLOCK_TYPES and "accept-unsupported-blocks" not in config.faults:
                 raise Problem(
                     422,
                     "unsupported-content-block",
@@ -182,6 +188,16 @@ def _store_handoff(
     conversation_json: str,
 ) -> tuple[dict[str, Any], int]:
     now = time.time()
+    if config.foreign_thread == "conflict":
+        # Alternative reading of 12 ("wrong return deployment, or incompatible thread ownership").
+        other = conn.execute(
+            "SELECT 1 FROM threads WHERE tenant = ? AND user_id = ? AND thread_id = ? "
+            "AND NOT (remote_client_id = ? AND remote_origin = ?)",
+            (principal.tenant, principal.user, thread_id, principal.client_id, principal.client_origin),
+        ).fetchone()
+        if other is not None:
+            raise Problem(409, "thread-ownership-conflict", "Thread belongs to another integration",
+                          "This thread ID is already used with another client deployment.")
     thread = find_or_create_thread(
         conn,
         tenant=principal.tenant,
@@ -190,6 +206,7 @@ def _store_handoff(
         remote_origin=principal.client_origin,
         thread_id=thread_id,
         now=now,
+        any_user="shared-threads" in config.faults,
     )
     cursor = conn.execute(
         "INSERT INTO handoffs (thread_pk, direction, objective, conversation_json, created_at) "
@@ -215,7 +232,10 @@ def _store_handoff(
                 res.text_sha256,
             ),
         )
-    redirect_url = f"{config.public_origin}/continue/{thread.continuation_id}"
+    base = config.public_origin
+    if "http-redirect-url" in config.faults:
+        base = base.replace("https://", "http://", 1)  # deliberate defect for the meta-test
+    redirect_url = f"{base}/continue/{thread.continuation_id}"
     return {"redirect_url": redirect_url}, handoff_pk
 
 
@@ -314,43 +334,67 @@ def create_app(config: ReceiverConfig) -> FastAPI:
             # 2. client binding
             try:
                 client_id = validate_client_id(_single_header(request, CLIENT_ID_HEADER))
-                client_origin = parse_client_origin(_single_header(request, CLIENT_ORIGIN_HEADER)).serialize()
+                client_origin = parse_client_origin(
+                    _single_header(request, CLIENT_ORIGIN_HEADER), strict=config.origin_spelling == "strict"
+                ).serialize()
             except HeaderError as exc:
                 raise _header_problem(exc) from None
             check_client_binding(principal, client_id, client_origin, config)
             # 3. headers, media type, size, JSON, schema, receiver limits
             try:
                 thread_id = validate_thread_id(_single_header(request, THREAD_ID_HEADER))
-                key = parse_idempotency_key(_single_header(request, IDEMPOTENCY_KEY_HEADER))
+                key = parse_idempotency_key(
+                    _single_header(request, IDEMPOTENCY_KEY_HEADER), require_lowercase=config.key_case == "strict"
+                )
             except HeaderError as exc:
                 raise _header_problem(exc) from None
             _check_content_type(request)
             body = await _read_body(request, config.max_request_bytes)
             document = _parse_json(body)
+            faults = config.faults
             try:
-                request_model = HandoffRequest.model_validate(document)
+                request_model = HandoffRequest.model_validate(
+                    document, context={"lenient_base64": "lenient-base64" in faults}
+                )
             except ValidationError as exc:
-                raise _validation_problem(exc) from None
+                problem = _validation_problem(exc)
+                if "leaky-errors" in faults:  # deliberate defect for the meta-test
+                    problem.detail = f"{problem.detail} Received: {json.dumps(document)[:300]}"
+                raise problem from None
             _check_conversation_policy(request_model, config)
             allowed = {s.origin: s for s in config.resource_sources if s.origin in principal.resource_origins}
-            check_resource_policy(list(request_model.context.resources), allowed)
+            check_resource_policy(
+                list(request_model.context.resources), allowed,
+                reject_whitespace_names=config.whitespace_names == "reject",
+            )
             # 4. to 11.
+            unscoped = "unscoped-keys" in faults
             scope = Scope(
                 deployment=config.deployment,
                 tenant=principal.tenant,
-                user=principal.user,
-                credential_id=principal.credential_id,
+                user="-" if unscoped else principal.user,
+                credential_id="-" if unscoped else principal.credential_id,
                 client_id=client_id,
                 client_origin=client_origin,
-                key=key,
+                key=f"{key}-{uuid.uuid4()}" if "ignore-idempotency" in faults else key,
             )
-            fingerprint = request_fingerprint(
-                target={"deployment": config.deployment, "tenant": principal.tenant, "user": principal.user},
-                thread_id=thread_id,
-                client_id=client_id,
-                client_origin=client_origin,
-                context=request_model.context,
-            )
+            target = {"deployment": config.deployment, "tenant": principal.tenant, "user": principal.user}
+            if "no-conflict-check" in faults:
+                fingerprint = "deliberate defect: every request looks the same"
+            elif config.fingerprint_mode == "canonical-json":
+                # Alternative reading of 11.3: hash the complete body as canonical JSON, unknown members included.
+                fingerprint = hashlib.sha256(canonical_json(
+                    {"v": "v1", "target": target, "thread_id": thread_id, "client_id": client_id,
+                     "client_origin": client_origin, "body": document}
+                )).hexdigest()
+            else:
+                fingerprint = request_fingerprint(
+                    target=target,
+                    thread_id=thread_id,
+                    client_id=client_id,
+                    client_origin=client_origin,
+                    context=request_model.context,
+                )
             prepare = partial(
                 materialize,
                 list(request_model.context.resources),
@@ -358,6 +402,12 @@ def create_app(config: ReceiverConfig) -> FastAPI:
                 max_total=config.max_decoded_bytes_total,
                 fetcher=fetcher,
                 allowed=allowed,
+                lenient_base64="lenient-base64" in faults,
+                keep_valid=config.representation_failure == "keep-valid",
+                drop_failed="partial-resources" in faults,
+                forward_token=_bearer(request) if "forward-sender-token" in faults else None,
+                unchecked_redirects="unchecked-redirects" in faults,
+                unlimited="no-size-limit" in faults,
             )
             commit = partial(
                 _store_handoff,

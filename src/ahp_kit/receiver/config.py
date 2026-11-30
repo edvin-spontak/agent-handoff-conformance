@@ -11,6 +11,7 @@ import hashlib
 import os
 import tomllib
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -93,6 +94,24 @@ class ReceiverConfig(BaseModel):
     fetch_concurrency: int = 8
 
     faults: frozenset[str] = frozenset()  # deliberate defects for the meta-test, empty by default
+
+    # Alternative readings where the specification allows more than one behaviour (see faults.py).
+    fingerprint_mode: Literal["semantic", "canonical-json"] = "semantic"
+    key_case: Literal["normalize", "strict"] = "normalize"
+    origin_spelling: Literal["normalize", "strict"] = "normalize"
+    representation_failure: Literal["reject", "keep-valid"] = "reject"
+    whitespace_names: Literal["reject", "accept"] = "reject"
+    foreign_thread: Literal["separate", "conflict"] = "separate"
+
+    @field_validator("faults")
+    @classmethod
+    def _known_faults(cls, value: frozenset[str]) -> frozenset[str]:
+        from .faults import RECEIVER_FAULTS
+
+        unknown = set(value) - set(RECEIVER_FAULTS)
+        if unknown:
+            raise ValueError(f"unknown faults: {sorted(unknown)}")
+        return value
 
     @field_validator("public_origin")
     @classmethod

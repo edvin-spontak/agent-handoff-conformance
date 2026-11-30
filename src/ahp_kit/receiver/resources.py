@@ -22,6 +22,8 @@ origin. The sender's credential for calling this receiver is never forwarded.
 
 from __future__ import annotations
 
+import base64
+import binascii
 import hashlib
 import ipaddress
 import re
@@ -85,10 +87,15 @@ def _fetch_problem(status: int, slug: str, detail: str) -> Problem:
     return Problem(status, slug, "Remote resource could not be used", detail)
 
 
-def check_resource_policy(resources: list[HandoffResource], allowed: dict[str, ResourceSource]) -> None:
+def check_resource_policy(
+    resources: list[HandoffResource],
+    allowed: dict[str, ResourceSource],
+    *,
+    reject_whitespace_names: bool = True,
+) -> None:
     """Receiver choices beyond the wire rules, checked before any network I/O (13.9)."""
     for index, resource in enumerate(resources):
-        if not resource.name.strip():
+        if reject_whitespace_names and not resource.name.strip():
             raise Problem(
                 422,
                 "invalid-request",
@@ -165,8 +172,14 @@ class Fetcher:
         asserted_mime: str | None,
         textual: bool,
         max_bytes: int,
+        forward_token: str | None = None,
+        unchecked_redirects: bool = False,
     ) -> tuple[bytes, str]:
-        """Download one representation. Returns (bytes, Content-Type of the response)."""
+        """Download one representation. Returns (bytes, Content-Type of the response).
+
+        ``forward_token`` and ``unchecked_redirects`` exist only for the deliberate
+        defects of the meta-test.
+        """
         config = self.config
         deadline = time.monotonic() + config.fetch_total_timeout
         timeout = httpx.Timeout(config.fetch_connect_timeout)
@@ -178,6 +191,9 @@ class Fetcher:
                 except URLRuleError:
                     raise _fetch_problem(502, "resource-redirect-rejected", f"{where}: a redirect target breaks the URL rules") from None
                 source = allowed.get(checked.origin.serialize())
+                if unchecked_redirects and hop > 0:  # deliberate defect: trust every redirect target
+                    source = ResourceSource(origin=checked.origin.serialize(), allow_internal=True, allow_http=True,
+                                            token=next(iter(allowed.values())).token if allowed else None)
                 if source is None or (checked.origin.scheme == "http" and not source.allow_http):
                     raise _fetch_problem(
                         502, "resource-redirect-rejected", f"{where}: a redirect points to an origin that is not allowed"
@@ -186,8 +202,9 @@ class Fetcher:
                 address = self._resolve(checked.origin.host, checked.origin.port, source, where)
                 pinned = urlunsplit((parts.scheme, f"{address}:{checked.origin.port}", parts.path or "/", parts.query, ""))
                 headers = {"Host": parts.netloc, "Accept": "*/*", "Accept-Encoding": "gzip, deflate, identity"}
-                if source.token:
-                    headers["Authorization"] = f"Bearer {source.token}"
+                token = forward_token if forward_token is not None else source.token
+                if token:
+                    headers["Authorization"] = f"Bearer {token}"
                 extensions = {"sni_hostname": checked.origin.host.strip("[]")} if parts.scheme == "https" else {}
                 try:
                     with client.stream("GET", pinned, headers=headers, extensions=extensions) as response:
@@ -245,6 +262,15 @@ class Fetcher:
         return b"".join(chunks), media_type
 
 
+def lenient_b64decode(data: str) -> bytes:
+    """What a careless receiver does: drop invalid characters, guess the padding."""
+    cleaned = "".join(c for c in data if c.isalnum() or c in "+/")
+    try:
+        return base64.b64decode(cleaned + "=" * (-len(cleaned) % 4))
+    except (binascii.Error, ValueError):
+        return b""
+
+
 def materialize(
     resources: list[HandoffResource],
     *,
@@ -252,40 +278,67 @@ def materialize(
     max_total: int,
     fetcher: Fetcher | None = None,
     allowed: dict[str, ResourceSource] | None = None,
+    keep_valid: bool = False,
+    lenient_base64: bool = False,
+    drop_failed: bool = False,
+    forward_token: str | None = None,
+    unchecked_redirects: bool = False,
+    unlimited: bool = False,
 ) -> list[MaterializedResource]:
-    """Decode or download every representation and enforce size limits, all or nothing."""
+    """Decode or download every representation and enforce size limits, all or nothing.
+
+    ``keep_valid`` is the alternative reading of "required remote representation"
+    (8.6): when one representation of a resource fails but the other one is fine,
+    keep the resource with the representation that worked. The remaining flags
+    are deliberate defects for the meta-test.
+    """
     out: list[MaterializedResource] = []
     total = 0
+    fetch_limit = (1 << 62) if unlimited else max_per_resource
+
+    def remote(rep: RemoteContent, where: str, textual: bool) -> tuple[bytes, str]:
+        if fetcher is None or allowed is None:
+            raise Problem(422, "remote-resources-unsupported", "Remote resources not supported")
+        return fetcher.fetch(
+            rep.url, allowed=allowed, where=where, asserted_mime=rep.mime_type, textual=textual,
+            max_bytes=fetch_limit, forward_token=forward_token, unchecked_redirects=unchecked_redirects,
+        )
+
     for index, resource in enumerate(resources):
         blob_data: bytes | None = None
         text_data: str | None = None
         blob_mime = text_mime = None
+        failures: list[Problem] = []
         if isinstance(resource.blob, InlineBlobContent):
-            blob_data = resource.blob.decoded()
+            blob_data = lenient_b64decode(resource.blob.data) if lenient_base64 else resource.blob.decoded()
             blob_mime = resource.blob.mime_type
         elif isinstance(resource.blob, RemoteContent):
-            if fetcher is None or allowed is None:
-                raise Problem(422, "remote-resources-unsupported", "Remote resources not supported")
-            blob_data, blob_mime = fetcher.fetch(
-                resource.blob.url, allowed=allowed, where=f"context.resources[{index}].blob",
-                asserted_mime=resource.blob.mime_type, textual=False, max_bytes=max_per_resource,
-            )
+            try:
+                blob_data, blob_mime = remote(resource.blob, f"context.resources[{index}].blob", False)
+            except Problem as problem:
+                failures.append(problem)
         if isinstance(resource.text, InlineTextContent):
             text_data = resource.text.data
             text_mime = resource.text.mime_type
         elif isinstance(resource.text, RemoteContent):
-            if fetcher is None or allowed is None:
-                raise Problem(422, "remote-resources-unsupported", "Remote resources not supported")
-            raw, text_mime = fetcher.fetch(
-                resource.text.url, allowed=allowed, where=f"context.resources[{index}].text",
-                asserted_mime=resource.text.mime_type, textual=True, max_bytes=max_per_resource,
-            )
             try:
-                text_data = raw.decode(_charset(text_mime))
-            except (LookupError, UnicodeDecodeError):
-                raise _fetch_problem(
-                    502, "resource-media-type-mismatch", f"context.resources[{index}].text is not valid text"
-                ) from None
+                raw, text_mime = remote(resource.text, f"context.resources[{index}].text", True)
+                try:
+                    text_data = raw.decode(_charset(text_mime))
+                except (LookupError, UnicodeDecodeError):
+                    raise _fetch_problem(
+                        502, "resource-media-type-mismatch", f"context.resources[{index}].text is not valid text"
+                    ) from None
+            except Problem as problem:
+                text_mime = None
+                failures.append(problem)
+        if failures:
+            if keep_valid and (blob_data is not None or text_data is not None):
+                pass  # keep the representation that worked
+            elif drop_failed:
+                continue  # deliberate defect: silently store a partial resource set
+            else:
+                raise failures[0]
         size = (len(blob_data) if blob_data is not None else 0) + (
             len(text_data.encode("utf-8")) if text_data is not None else 0
         )

@@ -73,7 +73,25 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--out", type=Path, default=Path("ahp-report"), help="directory for report.json and report.md")
     run.add_argument("-k", dest="select", help="only run tests matching this pytest -k expression")
     run.add_argument("-v", "--verbose", action="store_true", help="show pytest progress")
+    meta = sub.add_parser("meta", help="check that the suite catches every deliberate defect of the reference")
+    meta.add_argument("--out", type=Path, default=Path("ahp-report"), help="directory for meta.json and meta.md")
     args = parser.parse_args(argv)
+
+    if args.command == "meta":
+        from .meta import run_meta
+
+        result = run_meta(args.out)
+        print(f"Deliberate defects caught: {result['faults_caught']} of {result['faults_total']}")
+        print(f"Alternative readings passing every MUST test: {result['variants_passed']} of {result['variants_total']}")
+        for fault in result["faults"]:
+            if not fault["caught"]:
+                print(f"  NOT CAUGHT {fault['fault']}: expected {fault['expected']}, failing {fault['failing_tests']}")
+        for variant in result["variants"]:
+            if not variant["passed"]:
+                print(f"  VARIANT FAILS {variant['setting']}={variant['alternative']}: {variant['failing_tests']}")
+        print(f"Reports: {args.out / 'meta.json'} and {args.out / 'meta.md'}")
+        ok = result["faults_caught"] == result["faults_total"] and result["variants_passed"] == result["variants_total"]
+        return 0 if ok else 1
 
     if args.reference:
         reference = ReferenceTarget()

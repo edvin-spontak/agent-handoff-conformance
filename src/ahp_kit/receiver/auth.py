@@ -78,6 +78,8 @@ def check_client_binding(
     """
     if client_id == principal.client_id and client_origin == principal.client_origin:
         return
+    if "client-id-only-binding" in config.faults and client_id == principal.client_id:
+        return  # deliberate defect for the meta-test
     known_ids = {c.client_id for c in config.credentials}
     known_origins = {c.client_origin for c in config.credentials}
     if client_id not in known_ids or client_origin not in known_origins:
