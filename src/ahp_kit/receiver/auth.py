@@ -43,18 +43,17 @@ def _unauthenticated(error: str | None) -> Problem:
 
 def authenticate(authorization: str | None, config: ReceiverConfig) -> Principal:
     """Resolve the credential behind an ``Authorization: Bearer`` header (401 on failure)."""
-    if not authorization:
-        raise _unauthenticated(None)
-    match = _BEARER_RE.fullmatch(authorization)
-    if match is None:
-        raise _unauthenticated(None)
-    digest = token_digest(match.group(1))
     found: Credential | None = None
-    for credential in config.credentials:  # compare against all, in constant time each
-        if hmac.compare_digest(credential.token_sha256, digest):
-            found = credential
+    match = _BEARER_RE.fullmatch(authorization) if authorization else None
+    if match is not None:
+        digest = token_digest(match.group(1))
+        for credential in config.credentials:  # compare against all, in constant time each
+            if hmac.compare_digest(credential.token_sha256, digest):
+                found = credential
+    if found is None and "accept-any-token" in config.faults and config.credentials:
+        found = config.credentials[0]  # deliberate defect for the meta-test
     if found is None:
-        raise _unauthenticated("invalid_token")
+        raise _unauthenticated("invalid_token" if match is not None else None)
     return Principal(
         credential_id=found.id,
         user=found.user,
@@ -78,6 +77,8 @@ def check_client_binding(
     """
     if client_id == principal.client_id and client_origin == principal.client_origin:
         return
+    if "no-client-binding" in config.faults:
+        return  # deliberate defect for the meta-test: the two headers are believed as sent
     if "client-id-only-binding" in config.faults and client_id == principal.client_id:
         return  # deliberate defect for the meta-test
     known_ids = {c.client_id for c in config.credentials}

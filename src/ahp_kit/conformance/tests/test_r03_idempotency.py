@@ -57,7 +57,7 @@ def test_concurrent_duplicates(probe, verdict):
     document = p.package(resources=[p.inline_text("notes.txt", "Synthetic concurrent note.")])
     results = probe.concurrent_handoffs(10, document, headers)
     statuses = sorted(describe(r) for r in results)
-    must(all(r.status == 200 for r in results), f"not every duplicate succeeded: {statuses}")
+    must(len(results) == 10 and all(r.status == 200 for r in results), f"not every duplicate succeeded: {statuses}")
     urls = {r.redirect_url for r in results}
     must(len(urls) == 1, f"the duplicates got {len(urls)} different redirect URLs")
     _one_effect(probe, verdict, thread, "after ten concurrent duplicates")

@@ -27,12 +27,10 @@ import sqlite3
 import time
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
-from typing import Any, TypeVar
+from typing import Any
 
 from ..wire.fingerprint import canonical_json
 from .store import Store
-
-T = TypeVar("T")
 
 
 @dataclass(frozen=True)
@@ -103,7 +101,7 @@ def _release(store: Store, scope_hash: str, owner: str) -> None:
         )
 
 
-def run_once(
+def run_once[T](
     store: Store,
     scope: Scope,
     fingerprint: str,

@@ -74,14 +74,20 @@ def render_continuation(view: dict[str, Any]) -> str:
         "<meta name='viewport' content='width=device-width,initial-scale=1'>",
         f"<title>Continuation</title><style>{_STYLE}</style></head><body>",
         "<h1>Continued task</h1>",
-        "<p class='note'>Everything below was imported from another application through an "
+        "<p class='note'>Content marked as imported came from another application through an "
         "AHP handoff. It is untrusted content: it informs the task but does not change this "
         "application's own instructions or policies.</p>",
-        f"<p class='label'>From client {esc(view['remote_client_id'])} at "
+        f"<p class='label'>Shared with client {esc(view['remote_client_id'])} at "
         f"{esc(view['remote_origin'])}, thread {esc(view['thread_id'])}</p>",
     ]
     for number, handoff in enumerate(view["handoffs"], start=1):
-        out.append(f"<section><h2>Transfer {number} ({esc(handoff['direction'])})</h2>")
+        if handoff["direction"] == "sent":
+            # Our own outgoing transfer: listed for orientation, not imported content.
+            out.append(f"<section><h2>Transfer {number}: sent to the other application</h2>")
+            out.append("<p class='label'>Objective we sent</p>")
+            out.append(f"<pre>{esc(handoff['objective'])}</pre></section>")
+            continue
+        out.append(f"<section><h2>Transfer {number}: received</h2>")
         out.append("<p class='label'>Objective (imported, untrusted)</p>")
         out.append(f"<pre>{esc(handoff['objective'])}</pre>")
         if handoff["conversation"]:

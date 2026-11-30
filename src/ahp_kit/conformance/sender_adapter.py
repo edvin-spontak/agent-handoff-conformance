@@ -30,7 +30,7 @@ class SenderAdapter(Protocol):
     name: str
     supports_restart: bool
 
-    def send(self, *, discovery_origin: str, token: str, thread_id: str | None = None) -> SenderOutcome:
+    def send(self, *, discovery_origin: str, token: str) -> SenderOutcome:
         """Hand one synthetic task to the receiver at ``discovery_origin``."""
 
     def crash_after_first_attempt_then_resume(self, *, discovery_origin: str, token: str) -> SenderOutcome:
@@ -79,10 +79,10 @@ class ReferenceSenderAdapter:
         self._count += 1
         return Path(self._tmp.name) / f"sender-{self._count}.sqlite3"
 
-    def send(self, *, discovery_origin: str, token: str, thread_id: str | None = None) -> SenderOutcome:
+    def send(self, *, discovery_origin: str, token: str) -> SenderOutcome:
         sender = self._sender(self._db(), discovery_origin, token)
         try:
-            result = sender.send("target", objective="Synthetic sender test objective.", thread_id=thread_id)
+            result = sender.send("target", objective="Synthetic sender test objective.")
         except SendError as exc:
             return SenderOutcome(False, None, exc.kind)
         return SenderOutcome(True, result.redirect_url)

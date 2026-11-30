@@ -3,8 +3,12 @@ a helper that runs an ASGI app with uvicorn in a background thread.
 
 Different ports on 127.0.0.1 are different origins, so one machine can host the
 sender, the receiver, a resource server and an untrusted origin side by side.
-The CA exists only in a temporary directory and is trusted only by the clients
-of this kit.
+
+The CA is for local testing only. By default it lives in a temporary directory
+and is trusted only by the clients of this kit. With ``persistent=True`` the CA
+and its private key are kept in the given directory, so that another local
+process can be told to trust ``ca.pem`` before a test run. Never add this CA to
+a system trust store.
 """
 
 from __future__ import annotations
@@ -24,12 +28,18 @@ LOCAL_HOSTNAMES = ("127.0.0.1", "localhost", "::1")
 
 
 class DevCA:
-    def __init__(self, directory: Path) -> None:
+    def __init__(self, directory: Path, *, persistent: bool = False) -> None:
         directory.mkdir(parents=True, exist_ok=True)
         self.directory = directory
-        self._ca = trustme.CA(organization_name="ahp-conformance-kit throwaway test CA")
         self.ca_path = directory / "ca.pem"
+        key_path = directory / "ca-key.pem"
+        if persistent and self.ca_path.exists() and key_path.exists():
+            self._ca = trustme.CA.from_pem(self.ca_path.read_bytes(), key_path.read_bytes())
+            return
+        self._ca = trustme.CA(organization_name="ahp-conformance-kit throwaway test CA")
         self._ca.cert_pem.write_to_path(str(self.ca_path))
+        if persistent:
+            self._ca.private_key_pem.write_to_path(str(key_path))
 
     def issue(self, name: str, hostnames: tuple[str, ...] = LOCAL_HOSTNAMES) -> tuple[Path, Path]:
         """Write a server certificate chain and key for ``hostnames``; return their paths."""
@@ -53,20 +63,21 @@ class RunningServer:
     thread: threading.Thread
     host: str
     port: int
+    scheme: str = "https"
 
     @property
     def origin(self) -> str:
-        return f"https://{self.host}:{self.port}"
+        return f"{self.scheme}://{self.host}:{self.port}"
 
     def stop(self) -> None:
         self.server.should_exit = True
         self.thread.join(timeout=10)
 
 
-def reserve_port(host: str = "127.0.0.1") -> socket.socket:
-    """Bind a listening socket on a free port. Pass it to ``start_https_server``."""
+def reserve_port(host: str = "127.0.0.1", port: int = 0) -> socket.socket:
+    """Bind a socket on ``port`` (0: any free port). Pass it to ``start_https_server``."""
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    sock.bind((host, 0))
+    sock.bind((host, port))
     return sock
 
 
@@ -81,6 +92,19 @@ def also_on_ipv6_loopback(sock: socket.socket) -> socket.socket | None:
         return None
 
 
+def _start(config: uvicorn.Config, sockets: list[socket.socket], scheme: str, timeout: float) -> RunningServer:
+    server = uvicorn.Server(config)
+    thread = threading.Thread(target=server.run, kwargs={"sockets": sockets}, daemon=True)
+    thread.start()
+    deadline = time.monotonic() + timeout
+    while not server.started:
+        if not thread.is_alive() or time.monotonic() > deadline:
+            raise RuntimeError("the local server did not start")
+        time.sleep(0.01)
+    host, port = sockets[0].getsockname()[:2]
+    return RunningServer(server, thread, host, port, scheme)
+
+
 def start_https_server(
     app: Any,
     *,
@@ -88,11 +112,9 @@ def start_https_server(
     key_path: Path,
     sock: socket.socket | None = None,
     extra_sockets: list[socket.socket] | None = None,
-    host: str = "127.0.0.1",
     timeout: float = 10.0,
 ) -> RunningServer:
-    sock = sock or reserve_port(host)
-    port = sock.getsockname()[1]
+    sock = sock or reserve_port()
     config = uvicorn.Config(
         app,
         ssl_certfile=str(cert_path),
@@ -101,12 +123,11 @@ def start_https_server(
         access_log=False,
         lifespan="off",
     )
-    server = uvicorn.Server(config)
-    thread = threading.Thread(target=server.run, kwargs={"sockets": [sock, *(extra_sockets or [])]}, daemon=True)
-    thread.start()
-    deadline = time.monotonic() + timeout
-    while not server.started:
-        if not thread.is_alive() or time.monotonic() > deadline:
-            raise RuntimeError("HTTPS server did not start")
-        time.sleep(0.01)
-    return RunningServer(server, thread, host, port)
+    return _start(config, [sock, *(extra_sockets or [])], "https", timeout)
+
+
+def start_plain_http_server(app: Any, *, sock: socket.socket | None = None, timeout: float = 10.0) -> RunningServer:
+    """Plain HTTP, only for traps: endpoints that a conforming implementation never contacts."""
+    sock = sock or reserve_port()
+    config = uvicorn.Config(app, log_level="warning", access_log=False, lifespan="off")
+    return _start(config, [sock], "http", timeout)

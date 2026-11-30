@@ -91,7 +91,7 @@ def test_other_deployment_same_thread(probe, verdict, target):
 
 @pytest.mark.ahp(id="R-ISO-05", section="11.2", level="MUST", interop=(12,),
                  title="Another deployment's different request with the same key is not a conflict")
-def test_other_deployment_same_key(probe, verdict, target):
+def test_other_deployment_same_key(probe, target):
     _need(target, "second_client")
     # Different thread IDs, so that a 409 can only come from the idempotency key.
     thread_a, thread_x, key = new_id(), new_id(), new_id()

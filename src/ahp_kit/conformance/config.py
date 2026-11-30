@@ -21,6 +21,9 @@ if TYPE_CHECKING:
     from .roundtrip import RoundTrip
 
 
+SLOW_FETCH_MARGIN = 10.0  # seconds a receiver may take beyond its documented remote fetch timeout
+
+
 @dataclass(frozen=True)
 class Identity:
     """One sender identity: a credential plus the client ID and origin it may assert."""
@@ -39,6 +42,17 @@ class Capabilities:
 
 
 @dataclass(frozen=True)
+class ResourceServers:
+    """Where the kit's local resource servers listen during a run (``[resources]`` in the target file)."""
+
+    tls_dir: Path  # directory of the kit's test CA; the receiver must trust <tls_dir>/ca.pem
+    ports: dict[str, int]  # "resource", "foreign", "internal", "plain"
+    token: str = field(repr=False)  # the credential the receiver presents to the resource origin
+    alias_host: str | None = None
+    large_bytes: int = 64 * 1024 * 1024
+
+
+@dataclass(frozen=True)
 class Target:
     name: str
     discovery_origin: str
@@ -50,20 +64,33 @@ class Target:
     trusted_endpoint_origins: tuple[str, ...] = ()
     inspection_url: str | None = None
     capabilities: Capabilities = Capabilities()
-    max_request_bytes: int | None = None
+    # Limits the receiver documents (8.7), if declared. Without them the tests that need a number
+    # cannot decide between "above the limit" and "allowed".
+    max_decoded_bytes_per_resource: int | None = None  # decoded bytes of one inline resource (8.6)
+    max_remote_bytes_per_resource: int | None = None  # bytes of one remote representation (8.6)
+    remote_fetch_timeout: float | None = None  # total seconds for fetching one remote representation (8.6)
     verify: ssl.SSLContext | bool = True
     timeout: float = 30.0
-    resources: ResourceFixture | None = None  # local resource servers, when remote resources are tested
+    resource_servers: ResourceServers | None = None  # from the target file; the runner starts them
+    resources: ResourceFixture | None = None  # the running resource servers
     round_trip: RoundTrip | None = None  # a way to make the target send a task back (16.3 no. 11)
 
     def identity(self, role: str) -> Identity | None:
         return {"user_a": self.user_a, "user_b": self.user_b, "second_client": self.second_client}[role]
+
+    def slow_fetch_wait(self) -> float:
+        """How long the suite waits for the answer to a transfer whose remote content never finishes."""
+        if self.remote_fetch_timeout is None:
+            return self.timeout
+        return max(self.timeout, self.remote_fetch_timeout + SLOW_FETCH_MARGIN)
 
     def secrets(self) -> list[str]:
         """Every token, so that reports can be checked for leaks."""
         values = [i.token for i in (self.user_a, self.user_b, self.second_client) if i is not None]
         if self.expired_token:
             values.append(self.expired_token)
+        if self.resource_servers:
+            values.append(self.resource_servers.token)
         return values
 
 
@@ -77,7 +104,17 @@ def _token(section: dict[str, Any], name: str) -> str:
     return token
 
 
+def _whole_number(section: dict[str, Any], key: str) -> int | None:
+    value = section.get(key)
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ValueError(f"[limits] {key} must be a positive whole number")
+    return value
+
+
 def load_target(path: str | Path) -> Target:
+    path = Path(path)
     with open(path, "rb") as handle:
         raw = tomllib.load(handle)
     target = raw.get("target", {})
@@ -106,8 +143,20 @@ def load_target(path: str | Path) -> Target:
     caps = raw.get("capabilities", {})
     verify: ssl.SSLContext | bool = True
     if target.get("ca_bundle"):
-        verify = ssl.create_default_context(cafile=str(Path(path).parent / target["ca_bundle"]))
+        verify = ssl.create_default_context(cafile=str(path.parent / target["ca_bundle"]))
     origin = parse_origin(target["discovery_origin"]).serialize()
+    limits = raw.get("limits", {})
+    fetch_timeout = limits.get("remote_fetch_timeout_seconds")
+    servers = None
+    if "resources" in raw:
+        section = raw["resources"]
+        servers = ResourceServers(
+            tls_dir=path.parent / section["tls_dir"],
+            ports={name: int(section[f"{name}_port"]) for name in ("resource", "foreign", "internal", "plain")},
+            token=_token(section, "resources"),
+            alias_host=section.get("alias_host") or None,
+            large_bytes=int(section.get("large_mib", 64)) * 1024 * 1024,
+        )
     return Target(
         name=target.get("name", origin),
         discovery_origin=origin,
@@ -127,7 +176,10 @@ def load_target(path: str | Path) -> Target:
             remote_resources=bool(caps.get("remote_resources", False)),
             rich_blocks=frozenset(caps.get("rich_mcp_blocks", [])),
         ),
-        max_request_bytes=raw.get("limits", {}).get("max_request_bytes"),
+        max_decoded_bytes_per_resource=_whole_number(limits, "max_decoded_bytes_per_resource"),
+        max_remote_bytes_per_resource=_whole_number(limits, "max_remote_bytes_per_resource"),
+        remote_fetch_timeout=None if fetch_timeout is None else float(fetch_timeout),
         verify=verify,
         timeout=float(target.get("timeout_seconds", 30.0)),
+        resource_servers=servers,
     )

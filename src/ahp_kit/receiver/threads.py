@@ -52,4 +52,5 @@ def find_or_create_thread(
         "thread_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
         (continuation_id, tenant, user, remote_client_id, remote_origin, thread_id, now),
     )
-    return LocalThread(int(cursor.lastrowid), continuation_id, created=True)
+    assert cursor.lastrowid is not None
+    return LocalThread(cursor.lastrowid, continuation_id, created=True)

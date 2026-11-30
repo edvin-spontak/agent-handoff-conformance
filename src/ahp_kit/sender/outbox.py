@@ -101,21 +101,30 @@ class Outbox:
                 (partner, endpoint, thread_id, idempotency_key, json.dumps(headers), body,
                  hashlib.sha256(body).hexdigest(), objective, conversation_json, now, now),
             )
-            pk = int(cursor.lastrowid)
-            row = conn.execute("SELECT * FROM outbox WHERE pk = ?", (pk,)).fetchone()
+            row = conn.execute("SELECT * FROM outbox WHERE pk = ?", (cursor.lastrowid,)).fetchone()
         return _entry(row)
 
     def count_attempt(self, pk: int) -> None:
         with self.store.transaction() as conn:
             conn.execute("UPDATE outbox SET attempts = attempts + 1, updated_at = ? WHERE pk = ?", (time.time(), pk))
 
-    def finish(self, pk: int, *, redirect_url: str | None = None, error: str | None = None) -> None:
+    def finish(
+        self,
+        pk: int,
+        *,
+        redirect_url: str | None = None,
+        error: str | None = None,
+        conn: sqlite3.Connection | None = None,
+    ) -> None:
+        """Record the outcome. With ``conn`` the update joins the caller's transaction."""
         state = "succeeded" if redirect_url is not None else "failed"
-        with self.store.transaction() as conn:
-            conn.execute(
-                "UPDATE outbox SET state = ?, redirect_url = ?, error = ?, updated_at = ? WHERE pk = ?",
-                (state, redirect_url, error, time.time(), pk),
-            )
+        statement = "UPDATE outbox SET state = ?, redirect_url = ?, error = ?, updated_at = ? WHERE pk = ?"
+        values = (state, redirect_url, error, time.time(), pk)
+        if conn is not None:
+            conn.execute(statement, values)
+            return
+        with self.store.transaction() as own:
+            own.execute(statement, values)
 
     def pending(self) -> list[OutboxEntry]:
         with self.store.reader() as conn:

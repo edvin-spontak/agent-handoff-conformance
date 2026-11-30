@@ -8,7 +8,17 @@ import time
 import pytest
 
 from ahp_kit.receiver.store import Store
-from ahp_kit.sender import HandoffSender, LocalMessage, Outbox, Partner, SenderSettings, minimise, parse_retry_after
+from ahp_kit.receiver.threads import find_or_create_thread
+from ahp_kit.sender import (
+    HandoffSender,
+    LocalMessage,
+    Outbox,
+    Partner,
+    SendError,
+    SenderSettings,
+    minimise,
+    parse_retry_after,
+)
 
 
 def test_minimise_keeps_only_visible_user_and_assistant_text():
@@ -59,3 +69,46 @@ def test_backoff_is_bounded_and_honors_retry_after(tmp_path):
     assert sender._delay(10, None) == 4.0  # capped
     assert sender._delay(1, 3.0) == 3.0  # Retry-After wins when longer
     assert sender._delay(1, 60.0) == 10.0  # but is capped too
+
+
+def test_send_back_needs_a_known_thread_and_a_configured_partner(tmp_path):
+    settings = SenderSettings(client_id="a", client_origin="https://a.example")
+    partner = Partner(name="b", discovery_origin="https://b.example", token="t", client_id="b-agent",
+                      client_origin="https://b.example")
+    sender = HandoffSender(settings, {"b": partner}, Store(tmp_path / "s.sqlite3"))
+    with pytest.raises(SendError) as info:
+        sender.send_back("no-such-continuation", objective="x")
+    assert info.value.kind == "unknown-thread"
+    with sender.store.transaction() as conn:  # a thread shared with a deployment that is not a partner
+        thread = find_or_create_thread(conn, tenant="tenant-1", user="user-a", remote_client_id="other-agent",
+                                       remote_origin="https://other.example", thread_id="T", now=0.0)
+    with pytest.raises(SendError) as info:
+        sender.send_back(thread.continuation_id, objective="x")
+    assert info.value.kind == "no-return-partner"
+
+
+def test_invalid_thread_id_is_refused_before_anything_is_sent(tmp_path):
+    settings = SenderSettings(client_id="a", client_origin="https://a.example")
+    partner = Partner(name="b", discovery_origin="https://b.example", token="t", client_id="b-agent",
+                      client_origin="https://b.example")
+    sender = HandoffSender(settings, {"b": partner}, Store(tmp_path / "s.sqlite3"))
+    for bad in ("two words", "x" * 256, "line" + chr(10) + "break"):
+        with pytest.raises(SendError) as info:  # a discovery attempt would end as kind "discovery" instead
+            sender.send("b", objective="x", thread_id=bad)
+        assert info.value.kind == "invalid-thread-id"
+    assert sender.outbox.pending() == []
+
+
+def test_outcome_joins_the_callers_transaction(tmp_path):
+    """The sender records the outcome and the thread mapping together; a crash in between loses neither."""
+    store = Store(tmp_path / "s.sqlite3")
+    store.init()
+    outbox = Outbox(store)
+    entry = outbox.add(partner="p", endpoint="https://b.example/h", thread_id="t", idempotency_key="k",
+                       headers={}, body=b"{}", objective="o", conversation_json="[]")
+    with pytest.raises(RuntimeError), store.transaction() as conn:
+        outbox.finish(entry.pk, redirect_url="https://b.example/c/1", conn=conn)
+        raise RuntimeError("crash before the thread mapping is written")
+    assert [e.pk for e in outbox.pending()] == [entry.pk]  # still pending: a resume sends it again
+    outbox.finish(entry.pk, redirect_url="https://b.example/c/1")
+    assert outbox.pending() == []

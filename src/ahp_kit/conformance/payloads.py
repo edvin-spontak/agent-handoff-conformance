@@ -51,15 +51,20 @@ CONVERSATION = [
 
 BLOB_BYTES = b"%PDF-1.4\n% synthetic test file, not a real document\n"
 
-# Invalid inline_blob data, each breaking RFC 4648 section 4 in one way (8.6).
-INVALID_BASE64 = {
+# inline_blob data with characters outside the base64 alphabet of RFC 4648 section 4 (8.6).
+# RFC 4648 section 3.3 requires implementations to reject such data.
+NON_ALPHABET_BASE64 = {
     "non-alphabet characters": "not base64!",
     "line break": "U3ludGhldGlj\nIHRlc3Q=",
     "embedded space": "U3ludGhldGlj IHRlc3Q=",
     "data-URL prefix": "data:application/pdf;base64,U3ludGhldGljIHRlc3Q=",
-    "missing padding": "U3ludGhldGljIHRlc3Q",
     "URL-safe alphabet": "U3ludGhldGljIHRlc3Q-_w==",
 }
+
+# Valid base64 of b"Synthetic test" without its "=" padding. 8.6 requires the padding from senders;
+# RFC 4648 does not require decoders to reject its absence.
+UNPADDED_BASE64 = "U3ludGhldGljIHRlc3Q"
+UNPADDED_BASE64_BYTES = b"Synthetic test"
 
 # MCP 2025-11-25 sampling blocks beyond text (8.5).
 RICH_BLOCKS = {

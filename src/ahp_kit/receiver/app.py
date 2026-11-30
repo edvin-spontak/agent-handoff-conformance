@@ -21,6 +21,7 @@ import time
 import uuid
 from functools import partial
 from typing import Any
+from urllib.parse import urlsplit
 
 import anyio
 from fastapi import FastAPI, Request
@@ -56,8 +57,18 @@ CONTINUE_PATH = "/continue/{continuation_id}"
 INSPECTION_PATH = "/_ahp-test/state"
 
 SUPPORTED_BLOCK_TYPES = frozenset({"text"})
+LENIENT_THREAD_ID_CHARS = 1024  # with input_leniency = "lenient" (section 2 allows accepting more)
 
 log = logging.getLogger("ahp_kit.receiver")
+
+
+def continuation_id_from_url(url: str) -> str:
+    """The ID inside one of this receiver's own continuation URLs.
+
+    Only the application that issued the URL may read it this way. A sender
+    treats a redirect URL as opaque (section 9).
+    """
+    return urlsplit(url).path.rsplit("/", 1)[-1]
 
 
 def _short_hash(value: str) -> str:
@@ -213,7 +224,8 @@ def _store_handoff(
         "VALUES (?, 'received', ?, ?, ?)",
         (thread.pk, objective, conversation_json, now),
     )
-    handoff_pk = int(cursor.lastrowid)
+    handoff_pk = cursor.lastrowid
+    assert handoff_pk is not None
     for res in prepared:
         conn.execute(
             "INSERT INTO resources (handoff_pk, position, name, display_name, description, blob_mime, "
@@ -306,11 +318,11 @@ def create_app(config: ReceiverConfig) -> FastAPI:
     app.state.store = store
 
     @app.exception_handler(Problem)
-    async def _on_problem(request: Request, exc: Problem) -> Response:
+    async def _on_problem(_request: Request, exc: Problem) -> Response:
         return problem_response(exc)
 
     @app.exception_handler(StarletteHTTPException)
-    async def _on_http_error(request: Request, exc: StarletteHTTPException) -> Response:
+    async def _on_http_error(_request: Request, exc: StarletteHTTPException) -> Response:
         titles = {404: "Not found", 405: "Method not allowed"}
         slug = {404: "not-found", 405: "method-not-allowed"}.get(exc.status_code, "http-error")
         return problem_response(
@@ -331,30 +343,37 @@ def create_app(config: ReceiverConfig) -> FastAPI:
         try:
             # 1. authentication
             principal = authenticate(request.headers.get("authorization"), config)
+            faults = config.faults
+            lenient = config.input_leniency == "lenient"
             # 2. client binding
+            raw_origin = _single_header(request, CLIENT_ORIGIN_HEADER)
+            if "prefix-origin-match" in faults and raw_origin.startswith(principal.client_origin):
+                raw_origin = principal.client_origin  # deliberate defect: an unsafe prefix match
             try:
                 client_id = validate_client_id(_single_header(request, CLIENT_ID_HEADER))
-                client_origin = parse_client_origin(
-                    _single_header(request, CLIENT_ORIGIN_HEADER), strict=config.origin_spelling == "strict"
-                ).serialize()
+                client_origin = parse_client_origin(raw_origin, strict=config.origin_spelling == "strict").serialize()
             except HeaderError as exc:
                 raise _header_problem(exc) from None
             check_client_binding(principal, client_id, client_origin, config)
             # 3. headers, media type, size, JSON, schema, receiver limits
+            if "optional-idempotency-key" in faults and IDEMPOTENCY_KEY_HEADER not in request.headers:
+                raw_key = str(uuid.uuid4())  # deliberate defect: the request is processed without idempotency
+            else:
+                raw_key = _single_header(request, IDEMPOTENCY_KEY_HEADER)
             try:
-                thread_id = validate_thread_id(_single_header(request, THREAD_ID_HEADER))
-                key = parse_idempotency_key(
-                    _single_header(request, IDEMPOTENCY_KEY_HEADER), require_lowercase=config.key_case == "strict"
+                thread_id = validate_thread_id(
+                    _single_header(request, THREAD_ID_HEADER), max_chars=LENIENT_THREAD_ID_CHARS if lenient else 255
                 )
+                key = parse_idempotency_key(raw_key, require_lowercase=config.key_case == "strict")
             except HeaderError as exc:
                 raise _header_problem(exc) from None
             _check_content_type(request)
             body = await _read_body(request, config.max_request_bytes)
             document = _parse_json(body)
-            faults = config.faults
             try:
                 request_model = HandoffRequest.model_validate(
-                    document, context={"lenient_base64": "lenient-base64" in faults}
+                    document,
+                    context={"lenient_base64": "lenient-base64" in faults, "accept_unpadded_base64": lenient},
                 )
             except ValidationError as exc:
                 problem = _validation_problem(exc)
@@ -363,10 +382,7 @@ def create_app(config: ReceiverConfig) -> FastAPI:
                 raise problem from None
             _check_conversation_policy(request_model, config)
             allowed = {s.origin: s for s in config.resource_sources if s.origin in principal.resource_origins}
-            check_resource_policy(
-                list(request_model.context.resources), allowed,
-                reject_whitespace_names=config.whitespace_names == "reject",
-            )
+            check_resource_policy(list(request_model.context.resources), allowed, config)
             # 4. to 11.
             unscoped = "unscoped-keys" in faults
             scope = Scope(
@@ -398,16 +414,10 @@ def create_app(config: ReceiverConfig) -> FastAPI:
             prepare = partial(
                 materialize,
                 list(request_model.context.resources),
-                max_per_resource=config.max_decoded_bytes_per_resource,
-                max_total=config.max_decoded_bytes_total,
+                config=config,
                 fetcher=fetcher,
                 allowed=allowed,
-                lenient_base64="lenient-base64" in faults,
-                keep_valid=config.representation_failure == "keep-valid",
-                drop_failed="partial-resources" in faults,
-                forward_token=_bearer(request) if "forward-sender-token" in faults else None,
-                unchecked_redirects="unchecked-redirects" in faults,
-                unlimited="no-size-limit" in faults,
+                sender_token=_bearer(request),
             )
             commit = partial(
                 _store_handoff,
@@ -490,4 +500,4 @@ def _load_view(store: Store, continuation_id: str) -> dict[str, Any] | None:
         return load_continuation(conn, continuation_id)
 
 
-__all__ = ["HANDOFF_PATH", "INSPECTION_PATH", "create_app"]
+__all__ = ["HANDOFF_PATH", "INSPECTION_PATH", "continuation_id_from_url", "create_app"]

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 
+from .limits import THREAD_ID_MAX_CHARS
 from .urls import Origin, URLRuleError, parse_origin
 
 THREAD_ID_HEADER = "Handoff-Thread-Id"
@@ -16,7 +17,7 @@ CLIENT_ORIGIN_HEADER = "Handoff-Client-Origin"
 IDEMPOTENCY_KEY_HEADER = "Idempotency-Key"
 
 _CLIENT_ID_RE = re.compile(r"[A-Za-z0-9._\-]{1,128}")
-_THREAD_ID_RE = re.compile(r"[\x21-\x7e]{1,255}")
+_VISIBLE_ASCII_RE = re.compile(r"[\x21-\x7e]+")
 _UUID_RE = re.compile(
     r"[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}"
 )
@@ -41,9 +42,13 @@ def validate_client_id(value: str) -> str:
     return value
 
 
-def validate_thread_id(value: str) -> str:
-    """8.2: 1 to 255 visible ASCII characters, no whitespace or control characters."""
-    if not _THREAD_ID_RE.fullmatch(value):
+def validate_thread_id(value: str, *, max_chars: int = THREAD_ID_MAX_CHARS) -> str:
+    """8.2: 1 to 255 visible ASCII characters, no whitespace or control characters.
+
+    ``max_chars`` is only raised by a receiver that deliberately accepts more
+    than the specification requires (section 2).
+    """
+    if not _VISIBLE_ASCII_RE.fullmatch(value) or len(value) > max_chars:
         raise HeaderError(
             THREAD_ID_HEADER,
             "must be 1 to 255 visible ASCII characters without whitespace or control characters",

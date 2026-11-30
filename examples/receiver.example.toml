@@ -1,0 +1,25 @@
+# Configuration of the reference receiver for `ahp serve --config <this file> --tls-dir <dir>`.
+# Tokens never go into this file: each credential names an environment variable.
+# Relative paths (database, fetch_ca_file) are relative to this file.
+
+public_origin = "https://127.0.0.1:8443"   # where senders reach this receiver
+database = "../.ahp-dev/beta.sqlite3"
+deployment = "beta"
+public_discovery = false
+inspection_endpoint = false                # test-only state endpoint; never enable in production
+
+# One credential = one sender deployment acting for one user (sections 6 and 13.2).
+[[credentials]]
+id = "alpha-user-a"
+token_env = "BETA_TOKEN_FOR_ALPHA_USER_A"
+user = "user-a"
+tenant = "tenant-1"
+client_id = "alpha-agent"
+client_origin = "https://alpha.example"
+resource_origins = []                      # origins this sender may reference in remote resources
+
+# Remote resources are fetched only from origins listed here (8.6, 13.5).
+# [[resource_sources]]
+# origin = "https://files.alpha.example"
+# token_env = "BETA_TOKEN_FOR_ALPHA_FILES"   # the receiver's own credential for that origin
+# allow_internal = false                     # true only for a local test server on a private address

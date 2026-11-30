@@ -18,19 +18,19 @@ from .. import __version__
 from ..spec import SPEC_COMMIT, SPEC_STATUS, SPEC_URL
 from .catalog import INTEROP, MATRIX, OUTCOMES
 from .config import Target
-from .plugin import TestResult
+from .plugin import CaseResult
 
 
 class SecretInReport(RuntimeError):
     pass
 
 
-def summarize(results: list[TestResult]) -> dict[str, int]:
+def summarize(results: list[CaseResult]) -> dict[str, int]:
     counts = Counter(r.outcome for r in results)
     return {outcome: counts.get(outcome, 0) for outcome in OUTCOMES}
 
 
-def _coverage(results: list[TestResult]) -> tuple[dict[str, Any], dict[str, Any]]:
+def _coverage(results: list[CaseResult]) -> tuple[dict[str, Any], dict[str, Any]]:
     interop: dict[str, Any] = {}
     for number, label in INTEROP.items():
         tests = [r for r in results if number in r.meta.interop]
@@ -46,7 +46,7 @@ def _coverage(results: list[TestResult]) -> tuple[dict[str, Any], dict[str, Any]
 
 
 def build_report(
-    results: list[TestResult],
+    results: list[CaseResult],
     target: Target | None,
     started: float,
     duration: float,

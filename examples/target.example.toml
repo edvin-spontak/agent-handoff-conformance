@@ -1,27 +1,28 @@
 # Describes one AHP v1 receiver for `ahp-conformance run --config <this file>`.
 # Tokens never go into this file: each section names an environment variable.
+# Relative paths are relative to this file.
 
 [target]
 name = "Example receiver"
 discovery_origin = "https://receiver.example"
-# ca_bundle = "receiver-ca.pem"               # only for a private CA, relative to this file
+# ca_bundle = "receiver-ca.pem"               # only when the receiver uses a private CA
 # trusted_redirect_origins = ["https://receiver.example"]   # defaults to the discovery origin
 # trusted_endpoint_origins = []               # cross-origin handoff endpoints you configured (7.3)
-# inspection_url = "https://receiver.example/_ahp-test/state"   # optional test-only endpoint
+# inspection_url = "https://receiver.example/_ahp-test/state"   # optional, see docs/TESTING_A_RECEIVER.md
 timeout_seconds = 30
 
 # The sender identity the suite uses: a credential for user A plus the client ID
-# and origin that credential may assert.
+# and client origin that credential may assert.
 [client]
 client_id = "alpha-agent"
 client_origin = "https://alpha.example"
 token_env = "AHP_TOKEN_USER_A"
 
-# Optional: the same client acting for another user (isolation tests 11.2 and 14).
+# Optional: the same client acting for another user (isolation tests, 11.2 and 14).
 # [user_b]
 # token_env = "AHP_TOKEN_USER_B"
 
-# Optional: a second client deployment acting for user A (confused-deputy tests 13.2).
+# Optional: a second client deployment acting for user A (confused-deputy tests, 13.2).
 # [second_client]
 # client_id = "xray-agent"
 # client_origin = "https://xray.example"
@@ -33,8 +34,28 @@ token_env = "AHP_TOKEN_USER_A"
 
 [capabilities]
 public_discovery = false
-remote_resources = false
-rich_mcp_blocks = []        # for example ["image", "tool_use"]
+remote_resources = false    # true needs the [resources] section below
+rich_mcp_blocks = []        # block types beyond text the receiver supports, e.g. ["image", "tool_use"]
 
+# The limits your receiver documents (8.7). Three tests compare the receiver with its own numbers.
+# Without a number they cannot tell "above the limit" from "allowed" and report SKIP or NOT-OBSERVABLE.
 [limits]
-# max_request_bytes = 1048576
+# max_decoded_bytes_per_resource = 8388608   # decoded bytes of one inline resource (R-BODY-07)
+# max_remote_bytes_per_resource = 8388608    # bytes of one remote representation (R-REM-08)
+# remote_fetch_timeout_seconds = 30          # total time for fetching one remote representation (R-REM-07)
+
+# Optional: local servers for the remote-resource tests (16.3 no. 6). They run on 127.0.0.1 during
+# the test run, so the receiver must be on the same machine. Configure the receiver beforehand:
+#   - allow https://127.0.0.1:<resource_port> as a resource origin, with an exception for loopback,
+#     and with the token below as its credential for that origin;
+#   - trust <tls_dir>/ca.pem (create the directory with `ahp dev-ca <tls_dir>`);
+#   - do not allow the other three origins.
+# [resources]
+# tls_dir = "kit-tls"
+# resource_port = 9443
+# foreign_port = 9444
+# internal_port = 9445
+# plain_port = 9446
+# token_env = "AHP_RESOURCE_TOKEN"
+# alias_host = "localhost"    # optional: also allow https://localhost:<resource_port>, WITHOUT a loopback exception
+# large_mib = 64              # size of the oversized response; at least twice max_remote_bytes_per_resource

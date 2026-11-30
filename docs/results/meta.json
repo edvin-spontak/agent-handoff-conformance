@@ -1,7 +1,89 @@
 {
   "faults": [
     {
+      "fault": "accept-any-token",
+      "side": "receiver",
+      "description": "treats every request as authenticated, with or without a valid bearer token",
+      "expected": [
+        "R-ID-01",
+        "R-ID-02"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-ID-01",
+        "R-ID-02"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "no-client-binding",
+      "side": "receiver",
+      "description": "accepts any Handoff-Client-Id and Handoff-Client-Origin from a caller with a valid credential",
+      "expected": [
+        "R-ID-04",
+        "R-ID-05",
+        "R-ID-06",
+        "R-ID-07"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-ID-04",
+        "R-ID-05",
+        "R-ID-06",
+        "R-ID-07",
+        "R-ID-11[host-suffix]",
+        "R-ID-11[other-port]"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "client-id-only-binding",
+      "side": "receiver",
+      "description": "compares only Handoff-Client-Id with the credential, not the origin",
+      "expected": [
+        "R-ID-04",
+        "R-ID-07"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-ID-04",
+        "R-ID-07",
+        "R-ID-11[host-suffix]",
+        "R-ID-11[other-port]"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "prefix-origin-match",
+      "side": "receiver",
+      "description": "compares Handoff-Client-Origin with an unsafe prefix match",
+      "expected": [
+        "R-ID-11"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-ID-11[host-suffix]",
+        "R-ID-11[userinfo-trick]",
+        "R-ID-11[other-port]"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "optional-idempotency-key",
+      "side": "receiver",
+      "description": "processes a request that has no Idempotency-Key",
+      "expected": [
+        "R-HDR-04"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-HDR-04"
+      ],
+      "errored_tests": []
+    },
+    {
       "fault": "ignore-idempotency",
+      "side": "receiver",
       "description": "processes every request as new, even with a known idempotency key",
       "expected": [
         "R-IDEM-01",
@@ -9,7 +91,7 @@
         "R-IDEM-03"
       ],
       "caught": true,
-      "failing_tests": [
+      "failed_tests": [
         "R-IDEM-01",
         "R-IDEM-02",
         "R-IDEM-03",
@@ -22,10 +104,12 @@
         "R-IDEM-07[added-unknown-member]",
         "R-IDEM-07[resources-reordered]",
         "R-IDEM-07[null-member-omitted]"
-      ]
+      ],
+      "errored_tests": []
     },
     {
       "fault": "no-conflict-check",
+      "side": "receiver",
       "description": "returns the stored result for a reused key even when the request differs (no 409)",
       "expected": [
         "R-IDEM-04",
@@ -33,59 +117,52 @@
         "R-IDEM-06"
       ],
       "caught": true,
-      "failing_tests": [
+      "failed_tests": [
         "R-IDEM-04",
         "R-IDEM-05",
         "R-IDEM-06"
-      ]
+      ],
+      "errored_tests": []
     },
     {
       "fault": "unscoped-keys",
+      "side": "receiver",
       "description": "does not scope idempotency keys by user and credential",
       "expected": [
         "R-ISO-02",
         "R-ISO-03"
       ],
       "caught": true,
-      "failing_tests": [
+      "failed_tests": [
         "R-ISO-02",
         "R-ISO-03"
-      ]
+      ],
+      "errored_tests": []
     },
     {
       "fault": "shared-threads",
+      "side": "receiver",
       "description": "looks threads up without the user, so equal thread IDs of different users merge",
       "expected": [
         "R-ISO-01"
       ],
       "caught": true,
-      "failing_tests": [
+      "failed_tests": [
         "R-ISO-01",
         "R-ISO-02",
         "R-ISO-03"
-      ]
-    },
-    {
-      "fault": "client-id-only-binding",
-      "description": "compares only Handoff-Client-Id with the credential, not the origin",
-      "expected": [
-        "R-ID-04",
-        "R-ID-07"
       ],
-      "caught": true,
-      "failing_tests": [
-        "R-ID-04",
-        "R-ID-07"
-      ]
+      "errored_tests": []
     },
     {
       "fault": "http-redirect-url",
+      "side": "receiver",
       "description": "returns an http:// redirect URL",
       "expected": [
         "R-MIN-01"
       ],
       "caught": true,
-      "failing_tests": [
+      "failed_tests": [
         "R-MIN-01",
         "R-CONV-01",
         "R-CONV-02",
@@ -118,232 +195,422 @@
         "R-REM-01",
         "R-REM-03",
         "R-RT-01"
-      ]
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "lenient-base64",
+      "side": "receiver",
+      "description": "accepts inline base64 with characters outside the RFC 4648 alphabet",
+      "expected": [
+        "R-RES-03",
+        "R-RES-04"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-RES-03[non-alphabet-characters]",
+        "R-RES-03[line-break]",
+        "R-RES-03[embedded-space]",
+        "R-RES-03[data-URL-prefix]",
+        "R-RES-03[URL-safe-alphabet]",
+        "R-RES-04",
+        "R-IDEM-09"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "accept-unsupported-blocks",
+      "side": "receiver",
+      "description": "answers 200 for MCP blocks it does not support",
+      "expected": [
+        "R-MCP-01"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-MCP-01[image]",
+        "R-MCP-01[audio]",
+        "R-MCP-01[tool_use]",
+        "R-MCP-01[tool_result]"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "leaky-errors",
+      "side": "receiver",
+      "description": "repeats transferred content in error responses",
+      "expected": [
+        "R-ERR-01"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-ERR-01"
+      ],
+      "errored_tests": []
     },
     {
       "fault": "partial-resources",
+      "side": "receiver",
       "description": "drops a remote resource that cannot be fetched and stores the rest",
       "expected": [
         "R-REM-10"
       ],
       "caught": true,
-      "failing_tests": [
-        "R-REM-04",
-        "R-REM-05",
-        "R-REM-06",
+      "failed_tests": [
+        "R-REM-04[other-https-origin]",
+        "R-REM-04[plain-http]",
+        "R-REM-05[unlisted-origin]",
+        "R-REM-05[allowed-origin]",
         "R-REM-07",
         "R-REM-08",
         "R-REM-09",
         "R-REM-10"
-      ]
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "no-origin-allowlist",
+      "side": "receiver",
+      "description": "fetches remote resources from any HTTPS origin",
+      "expected": [
+        "R-REM-02"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-REM-02",
+        "R-REM-04[other-https-origin]",
+        "R-REM-04[plain-http]",
+        "R-REM-05[unlisted-origin]"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "no-internal-address-check",
+      "side": "receiver",
+      "description": "fetches from loopback and private addresses without an explicit exception",
+      "expected": [
+        "R-REM-05",
+        "R-REM-06"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-REM-05[allowed-origin]",
+        "R-REM-06"
+      ],
+      "errored_tests": []
     },
     {
       "fault": "unchecked-redirects",
+      "side": "receiver",
       "description": "follows resource redirects without re-checking origin and address",
       "expected": [
         "R-REM-04",
         "R-REM-05"
       ],
       "caught": true,
-      "failing_tests": [
-        "R-REM-04",
-        "R-REM-05"
-      ]
-    },
-    {
-      "fault": "lenient-base64",
-      "description": "accepts inline base64 that breaks RFC 4648 section 4",
-      "expected": [
-        "R-RES-03"
+      "failed_tests": [
+        "R-REM-04[other-https-origin]",
+        "R-REM-04[plain-http]",
+        "R-REM-05[unlisted-origin]"
       ],
-      "caught": true,
-      "failing_tests": [
-        "R-RES-03[non-alphabet-characters]",
-        "R-RES-03[line-break]",
-        "R-RES-03[embedded-space]",
-        "R-RES-03[data-URL-prefix]",
-        "R-RES-03[missing-padding]",
-        "R-RES-03[URL-safe-alphabet]",
-        "R-RES-04",
-        "R-IDEM-09",
-        "R-ERR-01"
-      ]
-    },
-    {
-      "fault": "accept-unsupported-blocks",
-      "description": "answers 200 for MCP blocks it does not support",
-      "expected": [
-        "R-MCP-01"
-      ],
-      "caught": true,
-      "failing_tests": [
-        "R-MCP-01[image]",
-        "R-MCP-01[audio]",
-        "R-MCP-01[tool_use]",
-        "R-MCP-01[tool_result]"
-      ]
+      "errored_tests": []
     },
     {
       "fault": "forward-sender-token",
+      "side": "receiver",
       "description": "forwards the sender's bearer token to the resource host",
       "expected": [
         "R-REM-01"
       ],
       "caught": true,
-      "failing_tests": [
+      "failed_tests": [
         "R-REM-01"
-      ]
+      ],
+      "errored_tests": []
     },
     {
       "fault": "no-size-limit",
-      "description": "reads remote resources without a size limit",
+      "side": "receiver",
+      "description": "enforces no size limit on remote or decoded inline content",
       "expected": [
-        "R-REM-08"
+        "R-REM-08",
+        "R-BODY-07"
       ],
       "caught": true,
-      "failing_tests": [
+      "failed_tests": [
+        "R-BODY-07",
         "R-REM-08"
-      ]
+      ],
+      "errored_tests": []
     },
     {
-      "fault": "leaky-errors",
-      "description": "repeats transferred content in error responses",
+      "fault": "no-total-timeout",
+      "side": "receiver",
+      "description": "applies a timeout to each read of a remote download, but no total timeout",
       "expected": [
-        "R-ERR-01"
+        "R-REM-07"
       ],
       "caught": true,
-      "failing_tests": [
-        "R-ERR-01"
-      ]
+      "failed_tests": [
+        "R-REM-07"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "trust-asserted-media-type",
+      "side": "receiver",
+      "description": "stores remote content under the media type the sender asserted, whatever the resource host answered",
+      "expected": [
+        "R-REM-09"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "R-REM-09"
+      ],
+      "errored_tests": []
     },
     {
       "fault": "sender-new-key-on-retry",
+      "side": "sender",
       "description": "uses a new idempotency key for each retry",
       "expected": [
-        "S-RETRY-01"
-      ],
-      "caught": true,
-      "failing_tests": [
         "S-RETRY-01",
         "S-RETRY-02"
-      ]
+      ],
+      "caught": true,
+      "failed_tests": [
+        "S-RETRY-01",
+        "S-RETRY-02"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "sender-reuses-key",
+      "side": "sender",
+      "description": "uses one idempotency key for every transfer",
+      "expected": [
+        "S-KEY-01"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "S-KEY-01"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "sender-omits-client-origin",
+      "side": "sender",
+      "description": "sends the handoff without the Handoff-Client-Origin header",
+      "expected": [
+        "S-POST-01"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "S-POST-01"
+      ],
+      "errored_tests": []
+    },
+    {
+      "fault": "sender-skips-url-check",
+      "side": "sender",
+      "description": "accepts a redirect URL with any scheme, with or without user information",
+      "expected": [
+        "S-RED-01"
+      ],
+      "caught": true,
+      "failed_tests": [
+        "S-RED-01[javascript]",
+        "S-RED-01[http]",
+        "S-RED-01[userinfo]",
+        "S-RED-01[untrusted-origin]"
+      ],
+      "errored_tests": []
     },
     {
       "fault": "sender-trusts-any-redirect",
+      "side": "sender",
       "description": "accepts a redirect URL on any HTTPS origin",
       "expected": [
         "S-RED-01"
       ],
       "caught": true,
-      "failing_tests": [
+      "failed_tests": [
         "S-RED-01[untrusted-origin]"
-      ]
+      ],
+      "errored_tests": []
     },
     {
       "fault": "sender-accepts-foreign-endpoint",
+      "side": "sender",
       "description": "uses a discovered endpoint on any origin",
       "expected": [
         "S-DISC-01"
       ],
       "caught": true,
-      "failing_tests": [
+      "failed_tests": [
         "S-DISC-01[foreign-endpoint]"
-      ]
+      ],
+      "errored_tests": []
     }
   ],
   "variants": [
     {
       "setting": "fingerprint_mode",
+      "finding": "F1",
       "default": "semantic",
       "alternative": "canonical-json",
       "passed": true,
+      "differs": true,
       "failing_tests": [],
       "default_behaviour": [
-        "R-IDEM-07[key-order-and-whitespace]: treated as the same request: original result returned",
-        "R-IDEM-07[content-single-instead-of-array]: treated as the same request: original result returned",
-        "R-IDEM-07[added-unknown-member]: treated as the same request: original result returned",
-        "R-IDEM-07[resources-reordered]: treated as the same request: original result returned",
-        "R-IDEM-07[null-member-omitted]: treated as the same request: original result returned"
+        "R-IDEM-07[key-order-and-whitespace]: AMBIGUOUS - treated as the same request: original result returned",
+        "R-IDEM-07[content-single-instead-of-array]: AMBIGUOUS - treated as the same request: original result returned",
+        "R-IDEM-07[added-unknown-member]: AMBIGUOUS - treated as the same request: original result returned",
+        "R-IDEM-07[resources-reordered]: AMBIGUOUS - treated as the same request: original result returned",
+        "R-IDEM-07[null-member-omitted]: AMBIGUOUS - treated as the same request: original result returned"
       ],
       "alternative_behaviour": [
-        "R-IDEM-07[key-order-and-whitespace]: treated as the same request: original result returned",
-        "R-IDEM-07[content-single-instead-of-array]: treated as a different request: 409",
-        "R-IDEM-07[added-unknown-member]: treated as a different request: 409",
-        "R-IDEM-07[resources-reordered]: treated as a different request: 409",
-        "R-IDEM-07[null-member-omitted]: treated as a different request: 409"
+        "R-IDEM-07[key-order-and-whitespace]: AMBIGUOUS - treated as the same request: original result returned",
+        "R-IDEM-07[content-single-instead-of-array]: AMBIGUOUS - treated as a different request: 409",
+        "R-IDEM-07[added-unknown-member]: AMBIGUOUS - treated as a different request: 409",
+        "R-IDEM-07[resources-reordered]: AMBIGUOUS - treated as a different request: 409",
+        "R-IDEM-07[null-member-omitted]: AMBIGUOUS - treated as a different request: 409"
       ]
     },
     {
       "setting": "key_case",
+      "finding": "F2",
       "default": "normalize",
       "alternative": "strict",
       "passed": true,
+      "differs": true,
       "failing_tests": [],
       "default_behaviour": [
-        "R-IDEM-08: uppercase UUID treated as the same key: original result returned"
+        "R-IDEM-08: AMBIGUOUS - uppercase UUID treated as the same key: original result returned"
       ],
       "alternative_behaviour": [
-        "R-IDEM-08: uppercase UUID rejected as not canonical: 400"
+        "R-IDEM-08: AMBIGUOUS - uppercase UUID rejected as not canonical: 400"
       ]
     },
     {
       "setting": "origin_spelling",
+      "finding": "F3",
       "default": "normalize",
       "alternative": "strict",
       "passed": true,
+      "differs": true,
       "failing_tests": [],
       "default_behaviour": [
-        "R-ID-10[default-port]: 'default-port' spelling normalized and accepted (200)",
-        "R-ID-10[uppercase-host]: 'uppercase-host' spelling normalized and accepted (200)"
+        "R-ID-10[default-port]: AMBIGUOUS - 'default-port' spelling normalized and accepted (200)",
+        "R-ID-10[uppercase-host]: AMBIGUOUS - 'uppercase-host' spelling normalized and accepted (200)"
       ],
       "alternative_behaviour": [
-        "R-ID-10[default-port]: 'default-port' spelling rejected as not an RFC 6454 serialization (400)",
-        "R-ID-10[uppercase-host]: 'uppercase-host' spelling rejected as not an RFC 6454 serialization (400)"
+        "R-ID-10[default-port]: AMBIGUOUS - 'default-port' spelling rejected as not an RFC 6454 serialization (400)",
+        "R-ID-10[uppercase-host]: AMBIGUOUS - 'uppercase-host' spelling rejected as not an RFC 6454 serialization (400)"
       ]
     },
     {
       "setting": "representation_failure",
+      "finding": "F4",
       "default": "reject",
       "alternative": "keep-valid",
       "passed": true,
+      "differs": true,
       "failing_tests": [],
       "default_behaviour": [
-        "R-REM-12: the whole transfer was rejected (502)"
+        "R-REM-12: AMBIGUOUS - the whole transfer was rejected (502)"
       ],
       "alternative_behaviour": [
-        "R-REM-12: the failed blob was dropped and the text representation kept (200)"
-      ]
-    },
-    {
-      "setting": "whitespace_names",
-      "default": "reject",
-      "alternative": "accept",
-      "passed": true,
-      "failing_tests": [],
-      "default_behaviour": [
-        "R-RES-09: a whitespace-only name was rejected as empty (422)"
-      ],
-      "alternative_behaviour": [
-        "R-RES-09: a whitespace-only name was accepted (it is a non-empty string)"
+        "R-REM-12: AMBIGUOUS - the failed blob was dropped and the text representation kept (200)"
       ]
     },
     {
       "setting": "foreign_thread",
+      "finding": "F5",
       "default": "separate",
       "alternative": "conflict",
       "passed": true,
+      "differs": true,
       "failing_tests": [],
       "default_behaviour": [
-        "R-ISO-04: the thread ID already used by another deployment got a separate task (200)"
+        "R-ISO-04: AMBIGUOUS - the thread ID already used by another deployment got a separate task (200)"
       ],
       "alternative_behaviour": [
-        "R-ISO-04: the thread ID already used by another deployment was refused with 409"
+        "R-ISO-04: AMBIGUOUS - the thread ID already used by another deployment was refused with 409"
+      ]
+    },
+    {
+      "setting": "whitespace_names",
+      "finding": "F6",
+      "default": "reject",
+      "alternative": "accept",
+      "passed": true,
+      "differs": true,
+      "failing_tests": [],
+      "default_behaviour": [
+        "R-RES-09: AMBIGUOUS - a whitespace-only name was rejected as empty (422)"
+      ],
+      "alternative_behaviour": [
+        "R-RES-09: AMBIGUOUS - a whitespace-only name was accepted (it is a non-empty string)"
+      ]
+    },
+    {
+      "setting": "input_leniency",
+      "finding": "F7",
+      "default": "strict",
+      "alternative": "lenient",
+      "passed": true,
+      "differs": true,
+      "failing_tests": [],
+      "default_behaviour": [
+        "R-RES-10: PASS",
+        "R-HDR-01[space]: PASS",
+        "R-HDR-01[too-long]: PASS",
+        "R-HDR-01[tab]: PASS"
+      ],
+      "alternative_behaviour": [
+        "R-RES-10: WARN - base64 without padding was accepted with 200; section 12 recommends 422 (section 2 lets a receiver accept more than the specification requires)",
+        "R-HDR-01[space]: PASS",
+        "R-HDR-01[too-long]: WARN - a thread ID that is too-long was accepted with 200; section 12 recommends 400 (section 2 lets a receiver accept more than the specification requires)",
+        "R-HDR-01[tab]: PASS"
       ]
     }
   ],
-  "faults_caught": 16,
-  "faults_total": 16,
-  "variants_passed": 6,
-  "variants_total": 6,
-  "duration_seconds": 140.2
+  "faults_caught": 27,
+  "faults_total": 27,
+  "variants_passed": 7,
+  "variants_total": 7,
+  "must_tests": 65,
+  "must_tests_targeted": 38,
+  "must_tests_side_effect_only": [
+    "R-BODY-02",
+    "R-CONV-01",
+    "R-CONV-02",
+    "R-CONV-03",
+    "R-HDR-02",
+    "R-IDEM-07",
+    "R-IDEM-08",
+    "R-IDEM-09",
+    "R-IDEM-10",
+    "R-ISO-04",
+    "R-ISO-05",
+    "R-REM-03",
+    "R-RES-01",
+    "R-RES-02",
+    "R-RES-05",
+    "R-RES-08",
+    "R-RT-01",
+    "R-THR-01"
+  ],
+  "must_tests_never_failed": [
+    "R-DISC-01",
+    "R-DISC-02",
+    "R-ID-09",
+    "R-ID-10",
+    "R-MCP-02",
+    "R-REM-12",
+    "R-REM-13",
+    "R-RES-07",
+    "R-RES-09"
+  ],
+  "duration_seconds": 264.0
 }

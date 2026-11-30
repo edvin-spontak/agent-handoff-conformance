@@ -9,7 +9,7 @@ from __future__ import annotations
 INTEROP: dict[int, str] = {
     1: "authenticated and public discovery, as supported",
     2: "minimal handoff with an empty conversation and resource list",
-    3: "multiple text messages using both single and array content forms",
+    3: "multiple text messages using both single and array `content` forms",
     4: "inline text and valid/invalid inline base64 resources",
     5: "a resource carrying both text and blob representations",
     6: "authorized remote content, disallowed origins, redirects, timeouts, and size limits",
@@ -42,5 +42,5 @@ MATRIX: dict[str, str] = {
     "M15": "Alpha → Beta → Alpha",
 }
 
-LEVELS = ("MUST", "SHOULD", "RECOMMENDED")
+LEVELS = ("MUST", "SHOULD", "RECOMMENDED", "MAY")
 OUTCOMES = ("PASS", "FAIL", "WARN", "SKIP", "NOT-OBSERVABLE", "AMBIGUOUS", "ERROR")

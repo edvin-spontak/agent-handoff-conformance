@@ -12,6 +12,9 @@
    that partner (9, 13.6); anything else is never presented to the user,
 6. map the sent transfer to the local thread, so a task the partner sends back
    resumes the same local work (14).
+
+``HandoffSender.send_back`` returns a task to the deployment it came from: it
+looks up the local thread, and from it the original partner and thread ID (14).
 """
 
 from __future__ import annotations
@@ -19,19 +22,27 @@ from __future__ import annotations
 import email.utils
 import json
 import random
+import sqlite3
 import ssl
 import time
 import uuid
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, NoReturn
 
 import httpx
 from pydantic import ValidationError
 
 from ..receiver.store import Store
 from ..receiver.threads import find_or_create_thread
-from ..wire.headers import CLIENT_ID_HEADER, CLIENT_ORIGIN_HEADER, IDEMPOTENCY_KEY_HEADER, THREAD_ID_HEADER
+from ..wire.headers import (
+    CLIENT_ID_HEADER,
+    CLIENT_ORIGIN_HEADER,
+    IDEMPOTENCY_KEY_HEADER,
+    THREAD_ID_HEADER,
+    HeaderError,
+    validate_thread_id,
+)
 from ..wire.models import HandoffRequest, HandoffResponse
 from ..wire.urls import URLRuleError, check_redirect_url, parse_origin
 from .discovery import DiscoveryError, discover_v1_endpoint
@@ -141,6 +152,10 @@ class HandoffSender:
         except ValidationError as exc:
             raise SendError("invalid-package", f"the package breaks the v1 schema ({exc.error_count()} errors)") from None
         body = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        try:  # 8.2; checked before anything is sent
+            thread_id = validate_thread_id(thread_id) if thread_id else str(uuid.uuid4())
+        except HeaderError as exc:
+            raise SendError("invalid-thread-id", exc.reason) from None
         with self._client(self.settings.discovery_timeout) as client:
             try:
                 endpoint = discover_v1_endpoint(
@@ -150,7 +165,6 @@ class HandoffSender:
                 )
             except DiscoveryError as exc:
                 raise SendError("discovery", str(exc)) from None
-        thread_id = thread_id or str(uuid.uuid4())
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json, application/problem+json",
@@ -159,12 +173,44 @@ class HandoffSender:
             CLIENT_ORIGIN_HEADER: parse_origin(self.settings.client_origin).serialize(),
             IDEMPOTENCY_KEY_HEADER: str(uuid.uuid4()),
         }
+        if "sender-reuses-key" in self.settings.faults:  # deliberate defect: one key for every transfer
+            headers[IDEMPOTENCY_KEY_HEADER] = str(uuid.uuid5(uuid.NAMESPACE_URL, self.settings.client_origin))
         entry = self.outbox.add(
             partner=partner_name, endpoint=endpoint, thread_id=thread_id,
             idempotency_key=headers[IDEMPOTENCY_KEY_HEADER], headers=headers, body=body,
             objective=objective, conversation_json=json.dumps(list(conversation), ensure_ascii=False),
         )
         return self._deliver(entry)
+
+    def send_back(
+        self,
+        continuation_id: str,
+        *,
+        objective: str,
+        conversation: Sequence[dict[str, Any]] = (),
+        resources: Sequence[dict[str, Any]] = (),
+    ) -> SendResult:
+        """Hand a local task on to the deployment on the other side of its thread (14).
+
+        The local thread (found by the ID in this application's own continuation
+        URL) records which client and deployment the task is shared with and under
+        which thread ID. The transfer goes to that partner, reuses that thread ID
+        and gets a new idempotency key.
+        """
+        with self.store.reader() as conn:
+            row = conn.execute(
+                "SELECT remote_client_id, remote_origin, thread_id FROM threads "
+                "WHERE continuation_id = ? AND tenant = ? AND user_id = ?",
+                (continuation_id, self.settings.tenant, self.settings.user),
+            ).fetchone()
+        if row is None:
+            raise SendError("unknown-thread", "no local thread with this continuation for this user")
+        for name, partner in self.partners.items():
+            if (partner.client_id == row["remote_client_id"]
+                    and parse_origin(partner.client_origin).serialize() == row["remote_origin"]):
+                return self.send(name, objective=objective, conversation=conversation, resources=resources,
+                                 thread_id=row["thread_id"])
+        raise SendError("no-return-partner", "the deployment this thread is shared with is not a configured partner")
 
     def resume_pending(self) -> list[SendResult | SendError]:
         """After a restart: resend every unfinished transfer, same bytes, same key."""
@@ -188,6 +234,8 @@ class HandoffSender:
     def _deliver(self, entry: OutboxEntry) -> SendResult:
         partner = self.partners[entry.partner]
         headers = {**entry.headers, "Authorization": f"Bearer {partner.token}"}
+        if "sender-omits-client-origin" in self.settings.faults:
+            del headers[CLIENT_ORIGIN_HEADER]  # deliberate defect
         attempt = entry.attempts
         with self._client(self.settings.transfer_timeout) as client:
             while True:
@@ -212,7 +260,7 @@ class HandoffSender:
                     self._fail(entry, "gave-up", f"no success after {attempt} attempts")
                 self._sleep(self._delay(attempt, retry_after))
 
-    def _fail(self, entry: OutboxEntry, kind: str, detail: str, status: int | None = None) -> None:
+    def _fail(self, entry: OutboxEntry, kind: str, detail: str, status: int | None = None) -> NoReturn:
         self.outbox.finish(entry.pk, error=kind)
         raise SendError(kind, detail, status=status)
 
@@ -221,28 +269,29 @@ class HandoffSender:
             redirect = HandoffResponse.model_validate(response.json()).redirect_url
         except (ValueError, ValidationError):
             self._fail(entry, "invalid-response", "the success response is not a valid HandoffResponse (9)")
-        try:
-            checked = check_redirect_url(redirect)
-        except URLRuleError as exc:
-            self._fail(entry, "unsafe-redirect", f"redirect_url rejected: {exc} (9, 13.6)")
-        trusted = partner.redirect_origins()
-        if checked.origin.serialize() not in trusted and "sender-trusts-any-redirect" not in self.settings.faults:
-            self._fail(entry, "unsafe-redirect", "redirect_url is on an origin not configured for this partner (9, 13.6)")
-        self.outbox.finish(entry.pk, redirect_url=redirect)
-        self._record_sent(entry, partner)
+        faults = self.settings.faults
+        if "sender-skips-url-check" not in faults:  # skipping it is a deliberate defect
+            try:
+                checked = check_redirect_url(redirect)
+            except URLRuleError as exc:
+                self._fail(entry, "unsafe-redirect", f"redirect_url rejected: {exc} (9, 13.6)")
+            if checked.origin.serialize() not in partner.redirect_origins() and "sender-trusts-any-redirect" not in faults:
+                self._fail(entry, "unsafe-redirect", "redirect_url is on an origin not configured for this partner (9, 13.6)")
+        with self.store.transaction() as conn:  # the outcome and the thread mapping become durable together
+            self.outbox.finish(entry.pk, redirect_url=redirect, conn=conn)
+            self._record_sent(conn, entry, partner)
         return SendResult(redirect, entry.thread_id, entry.idempotency_key, attempt)
 
-    def _record_sent(self, entry: OutboxEntry, partner: Partner) -> None:
+    def _record_sent(self, conn: sqlite3.Connection, entry: OutboxEntry, partner: Partner) -> None:
         """Map the sent transfer to the local thread (14), next to received ones."""
-        with self.store.transaction() as conn:
-            thread = find_or_create_thread(
-                conn, tenant=self.settings.tenant, user=self.settings.user,
-                remote_client_id=partner.client_id,
-                remote_origin=parse_origin(partner.client_origin).serialize(),
-                thread_id=entry.thread_id, now=time.time(),
-            )
-            conn.execute(
-                "INSERT INTO handoffs (thread_pk, direction, objective, conversation_json, created_at) "
-                "VALUES (?, 'sent', ?, ?, ?)",
-                (thread.pk, entry.objective, entry.conversation_json, time.time()),
-            )
+        thread = find_or_create_thread(
+            conn, tenant=self.settings.tenant, user=self.settings.user,
+            remote_client_id=partner.client_id,
+            remote_origin=parse_origin(partner.client_origin).serialize(),
+            thread_id=entry.thread_id, now=time.time(),
+        )
+        conn.execute(
+            "INSERT INTO handoffs (thread_pk, direction, objective, conversation_json, created_at) "
+            "VALUES (?, 'sent', ?, ?, ?)",
+            (thread.pk, entry.objective, entry.conversation_json, time.time()),
+        )

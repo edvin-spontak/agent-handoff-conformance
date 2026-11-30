@@ -3,8 +3,11 @@
 The spec text is read from the pinned commit (downloaded or from a local copy)
 and checked against the SHA-256 in SPEC_VERSION. Statements are numbered per
 section in document order, so their IDs are stable for the pinned commit. The
-mapping from statement to tests lives in coverage_map.toml and is checked:
-every statement needs an entry and every test ID must exist.
+mapping from statement to tests lives in coverage_map.toml, next to the reason
+for every statement that no test covers. It is checked against the test
+metadata in both directions: every statement needs an entry, every test ID in
+the map must exist in the suite, and every test of the suite must be listed for
+at least one statement.
 
 The document quotes only the first words of each statement and links to the
 line at the pinned commit; it does not copy the specification.
@@ -12,20 +15,16 @@ line at the pinned commit; it does not copy the specification.
 
 from __future__ import annotations
 
-import hashlib
 import re
 import tomllib
-import urllib.request
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from ..spec import SPEC_COMMIT, SPEC_REPOSITORY
+from ..spec import SPEC_COMMIT, SPEC_FILE, SPEC_URL, load_pinned
 
-SPEC_FILE = "agent_handoff_protocol_spec.md"
-SPEC_SHA256 = "1eb6a59011c073849d6e816512725a703515afc0b80f8959a7607f66e5470b66"
-RAW_URL = f"https://raw.githubusercontent.com/{SPEC_REPOSITORY.split('github.com/')[1]}/{SPEC_COMMIT}/{SPEC_FILE}"
-LINE_URL = f"{SPEC_REPOSITORY}/blob/{SPEC_COMMIT}/{SPEC_FILE}#L"
+LINE_URL = f"{SPEC_URL}#L"
 MAP_FILE = Path(__file__).with_name("coverage_map.toml")
 
 KEYWORDS = re.compile(r"\b(MUST NOT|MUST|REQUIRED|SHALL NOT|SHALL|SHOULD NOT|SHOULD|NOT RECOMMENDED|RECOMMENDED)\b")
@@ -52,11 +51,7 @@ class Statement:
 
 
 def load_spec(local: Path | None = None) -> str:
-    data = local.read_bytes() if local else urllib.request.urlopen(RAW_URL, timeout=30).read()
-    digest = hashlib.sha256(data).hexdigest()
-    if digest != SPEC_SHA256:
-        raise ValueError(f"the specification text does not match the pinned commit (sha256 {digest})")
-    return data.decode("utf-8")
+    return load_pinned(SPEC_FILE, local)
 
 
 def _blocks(text: str) -> list[tuple[int, str, str]]:
@@ -147,9 +142,21 @@ def extract_statements(text: str) -> list[Statement]:
     return statements
 
 
+EXTRA_TABLE = "tests_without_statement"
+
+
 def load_map() -> dict[str, dict[str, Any]]:
+    """Statement ID -> {status, tests, note}."""
     with open(MAP_FILE, "rb") as handle:
-        return tomllib.load(handle)
+        raw = tomllib.load(handle)
+    raw.pop(EXTRA_TABLE, None)
+    return raw
+
+
+def load_extra_tests() -> dict[str, str]:
+    """Tests that belong to no listed statement, each with the reason."""
+    with open(MAP_FILE, "rb") as handle:
+        return dict(tomllib.load(handle).get(EXTRA_TABLE, {}))
 
 
 STATUS_TEXT = {
@@ -180,12 +187,16 @@ def check_map(statements: list[Statement], mapping: dict[str, dict[str, Any]], k
             problems.append(f"{s.id}: status {entry['status']} needs tests")
     for extra in set(mapping) - ids:
         problems.append(f"coverage_map.toml has an entry for unknown statement {extra}")
+    used = {test for entry in mapping.values() for test in entry.get("tests", [])}
+    extra_tests = load_extra_tests()
+    for test in sorted(set(extra_tests) - known_tests):
+        problems.append(f"{EXTRA_TABLE}: unknown test {test}")
+    for orphan in sorted(known_tests - used - set(extra_tests)):
+        problems.append(f"test {orphan} is not listed for any statement")
     return problems
 
 
 def render(statements: list[Statement], mapping: dict[str, dict[str, Any]]) -> str:
-    from collections import Counter
-
     counts = Counter(mapping[s.id]["status"] for s in statements)
     must = [s for s in statements if s.level == "MUST"]
     must_tested = sum(1 for s in must if mapping[s.id]["status"] in ("tested", "partly"))
@@ -213,6 +224,10 @@ def render(statements: list[Statement], mapping: dict[str, dict[str, Any]]) -> s
             covered = f"{STATUS_TEXT[entry['status']]}: {covered}"
         note = entry.get("note", "")
         lines.append(f"| [{s.id}]({LINE_URL}{s.line}) | {s.level} | {s.excerpt()} | {covered} | {note} |")
+    extra_tests = load_extra_tests()
+    if extra_tests:
+        lines += ["", "## Tests that belong to no listed statement", ""]
+        lines += [f"- {test}: {reason}" for test, reason in sorted(extra_tests.items())]
     lines.append("")
     return "\n".join(lines)
 
@@ -220,7 +235,7 @@ def render(statements: list[Statement], mapping: dict[str, dict[str, Any]]) -> s
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    from .meta import ReferenceTarget  # noqa: F401  (imports the package so test IDs can be collected)
+    from .reference import ReferenceTarget
     from .runner import run_suite
 
     parser = argparse.ArgumentParser(description="Generate docs/COVERAGE.md")

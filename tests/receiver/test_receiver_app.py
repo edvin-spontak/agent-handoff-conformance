@@ -371,3 +371,62 @@ def test_continuation_page(client):
     assert "default-src 'none'" in page.headers["content-security-policy"]
     # The same user through another client may open it too: it belongs to the user.
     assert client.get(path, headers={"Authorization": f"Bearer {TOKENS['xray-a']}"}).status_code == 200
+
+
+# --- settings -------------------------------------------------------------------------------
+
+
+def test_lenient_input_accepts_two_extensions_and_nothing_else(tmp_path):
+    """input_leniency = "lenient": the other reading of section 2 (docs/FINDINGS.md, F7)."""
+    unpadded = {"name": "a.bin", "blob": {"type": "inline_blob", "mime_type": "application/octet-stream",
+                                          "data": "U3ludGhldGljIHRlc3Q"}}
+    with TestClient(create_app(make_config(tmp_path, input_leniency="lenient")), base_url=RECEIVER) as c:
+        assert post(c, body(), thread="t" * 256).status_code == 200
+        assert_problem(post(c, body(), thread="t" * 1025), 400, "invalid-header")
+        assert_problem(post(c, body(), thread="has space"), 400, "invalid-header")
+        thread = new_id()
+        assert post(c, body(resources=[unpadded]), thread=thread).status_code == 200
+        view = c.get("/_ahp-test/state", params={"thread_id": thread},
+                     headers={"Authorization": f"Bearer {TOKENS['alpha-a']}"}).json()
+        assert view["thread"]["handoffs"][0]["resources"][0]["blob_sha256"] == sha256(b"Synthetic test")
+        broken = dict(unpadded, blob=dict(unpadded["blob"], data="not base64!"))
+        assert_problem(post(c, body(resources=[broken])), 422, "invalid-request")
+
+
+def test_strict_input_is_the_default(client):
+    unpadded = {"name": "a.bin", "blob": {"type": "inline_blob", "mime_type": "application/octet-stream",
+                                          "data": "U3ludGhldGljIHRlc3Q"}}
+    assert_problem(post(client, body(resources=[unpadded])), 422, "invalid-request")
+    assert_problem(post(client, body(), thread="t" * 256), 400, "invalid-header")
+
+
+def test_defects_are_off_by_default_and_must_be_known(tmp_path, config):
+    assert config.faults == frozenset()
+    with pytest.raises(ValueError, match="unknown faults"):
+        make_config(tmp_path, faults=frozenset({"no-such-defect"}))
+
+
+def test_config_from_toml(tmp_path, monkeypatch):
+    monkeypatch.setenv("T_ALPHA", "synthetic-alpha-token")
+    monkeypatch.setenv("T_FILES", "synthetic-files-token")
+    path = tmp_path / "conf" / "receiver.toml"
+    path.parent.mkdir()
+    path.write_text(
+        'public_origin = "https://127.0.0.1:8443"\ndatabase = "data/beta.sqlite3"\nfetch_ca_file = "ca.pem"\n'
+        '[[credentials]]\nid = "alpha"\ntoken_env = "T_ALPHA"\nuser = "u"\ntenant = "t"\n'
+        'client_id = "alpha-agent"\nclient_origin = "https://alpha.example"\n'
+        'resource_origins = ["https://files.alpha.example"]\n'
+        '[[resource_sources]]\norigin = "https://files.alpha.example"\ntoken_env = "T_FILES"\n',
+        encoding="utf-8",
+    )
+    from ahp_kit.receiver import ReceiverConfig, token_digest
+
+    loaded = ReceiverConfig.from_toml(path)
+    assert loaded.database == str(path.parent / "data/beta.sqlite3")
+    assert loaded.fetch_ca_file == str(path.parent / "ca.pem")
+    assert loaded.credentials[0].token_sha256 == token_digest("synthetic-alpha-token")
+    assert loaded.resource_sources[0].token == "synthetic-files-token"
+    assert "synthetic" not in repr(loaded)
+    monkeypatch.delenv("T_FILES")
+    with pytest.raises(ValueError, match="T_FILES"):
+        ReceiverConfig.from_toml(path)

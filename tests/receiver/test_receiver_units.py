@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import ssl
 
 import httpx
 import pytest
@@ -64,9 +65,8 @@ def test_over_real_https(tmp_path):
             assert response.status_code == 200
             assert response.json()["redirect_url"].startswith(origin + "/continue/")
         # A client that does not trust the throwaway CA must fail the TLS handshake.
-        with httpx.Client(timeout=10) as untrusting:
-            with pytest.raises(httpx.ConnectError):
-                untrusting.get(origin + "/.well-known/agent-handoff-spec.json")
+        with httpx.Client(timeout=10) as untrusting, pytest.raises(httpx.ConnectError):
+            untrusting.get(origin + "/.well-known/agent-handoff-spec.json")
     finally:
         server.stop()
 
@@ -96,3 +96,21 @@ def test_internal_addresses(address, internal):
     from ahp_kit.receiver.resources import is_internal_address
 
     assert is_internal_address(ipaddress.ip_address(address)) is internal
+
+
+def test_persistent_dev_ca_is_reused(tmp_path):
+    """A second process must be able to load the same CA: `ahp dev-ca`, then `ahp serve --tls-dir`."""
+    first = DevCA(tmp_path / "tls", persistent=True)
+    ca_pem = first.ca_path.read_bytes()
+    second = DevCA(tmp_path / "tls", persistent=True)
+    assert second.ca_path.read_bytes() == ca_pem
+    cert, key = second.issue("receiver")
+    server = start_https_server(create_app(make_config(tmp_path, public_discovery=True)), cert_path=cert, key_path=key)
+    try:
+        context = ssl.create_default_context(cafile=str(first.ca_path))
+        with httpx.Client(verify=context, timeout=10) as client:
+            assert client.get(server.origin + "/.well-known/agent-handoff-spec.json").status_code == 200
+    finally:
+        server.stop()
+    throwaway = DevCA(tmp_path / "other")
+    assert not (tmp_path / "other" / "ca-key.pem").exists() and throwaway.ca_path.exists()

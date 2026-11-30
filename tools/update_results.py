@@ -6,6 +6,8 @@
 2. runs the meta-test with all deliberate defects and alternative readings (docs/results/meta.*),
 3. regenerates docs/COVERAGE.md from the pinned specification,
 4. writes the "Result at a glance" block of README.md between its markers.
+
+Nothing is written when a run does not come out as expected.
 """
 
 from __future__ import annotations
@@ -17,8 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-from ahp_kit.conformance.coverage import extract_statements, load_map, load_spec, render
-from ahp_kit.conformance.coverage import check_map
+from ahp_kit.conformance.coverage import check_map, extract_statements, load_map, load_spec, render
 from ahp_kit.conformance.meta import run_meta
 from ahp_kit.conformance.reference import ReferenceTarget
 from ahp_kit.conformance.report import write_reports
@@ -34,29 +35,38 @@ def main() -> int:
     parser.add_argument("--spec", type=Path, help="local copy of the pinned spec (default: download)")
     args = parser.parse_args()
 
+    statements = extract_statements(load_spec(args.spec))
     reference = ReferenceTarget()
     with reference as target:
         report = run_suite(target, sender=reference.sender_context)
+        summary = report["summary"]
+        if summary["FAIL"] or summary["ERROR"] or summary["WARN"]:
+            print("the reference does not pass:", summary)
+            return 1
+        mapping = load_map()
+        problems = check_map(statements, mapping, {r["id"].split("[", 1)[0] for r in report["results"]})
+        if problems:
+            print("\n".join(problems))
+            return 1
         write_reports(report, target, RESULTS)
     meta = run_meta(RESULTS)
-
-    statements = extract_statements(load_spec(args.spec))
-    mapping = load_map()
-    problems = check_map(statements, mapping, {r["id"].split("[", 1)[0] for r in report["results"]})
-    if problems:
-        print("\n".join(problems))
+    if meta["faults_caught"] != meta["faults_total"] or meta["variants_passed"] != meta["variants_total"]:
+        print("the meta-test does not pass; see docs/results/meta.md")
         return 1
     (ROOT / "docs" / "COVERAGE.md").write_text(render(statements, mapping), encoding="utf-8", newline="\n")
+
     must = [s for s in statements if s.level == "MUST"]
     must_tested = sum(1 for s in must if mapping[s.id]["status"] in ("tested", "partly"))
-
     interop = report["interop_tests_16_3"]
     interop_done = sum(1 for v in interop.values() if any(t["outcome"] != "SKIP" for t in v["tests"]))
     matrix = report["practical_matrix"]
     matrix_done = sum(1 for v in matrix.values() if any(t["outcome"] != "SKIP" for t in v["tests"]))
     tests = {r["id"].split("[", 1)[0] for r in report["results"]}
-    summary = ", ".join(f"{k} {v}" for k, v in report["summary"].items() if v)
-    findings = len(re.findall(r"^## F\d+\.", (ROOT / "docs" / "FINDINGS.md").read_text(encoding="utf-8"), re.M))
+    not_observable = sum(1 for t in tests if t.startswith("N-"))
+    outcome_text = ", ".join(f"{k} {v}" for k, v in summary.items() if v)
+    findings = len(re.findall(r"^## F\d+\.", (ROOT / "docs" / "FINDINGS.md").read_text(encoding="utf-8"), re.MULTILINE))
+    receiver_faults = sum(1 for f in meta["faults"] if f["side"] == "receiver")
+    sender_faults = meta["faults_total"] - receiver_faults
 
     block = f"""{START}
 ## Result at a glance
@@ -68,13 +78,15 @@ against the reference ({report['duration_seconds']} s) and one run of the meta-t
 | --- | --- |
 | Section 16.3 interoperability tests automated | **{interop_done} of {len(interop)}** |
 | Rows of the practical test matrix (examples, section 16) covered | **{matrix_done} of {len(matrix)}** |
-| Checks in one run against the reference | {report['total']} results from {len(tests)} test IDs ({sum(1 for t in tests if t.startswith('N-'))} of them only record duties that are not observable): {summary} |
-| Deliberate defects the suite catches | **{meta['faults_caught']} of {meta['faults_total']}** ([meta-test](docs/results/meta.md)) |
+| Checks in one run against the reference | {report['total']} results from {len(tests)} test IDs ({not_observable} of them only record duties that are not observable): {outcome_text} |
+| Deliberate defects the suites catch | **{meta['faults_caught']} of {meta['faults_total']}** ({receiver_faults} in the receiver, {sender_faults} in the sender; [meta-test](docs/results/meta.md)) |
+| Tests at MUST level that a defect is aimed at and that then fail | {meta['must_tests_targeted']} of {meta['must_tests']} ({len(meta['must_tests_side_effect_only'])} more only fail as a side effect, {len(meta['must_tests_never_failed'])} were never seen failing) |
 | MUST statements of the specification tested at least in part | {must_tested} of {len(must)} ([coverage](docs/COVERAGE.md)) |
-| Findings, each shown by two readings that both pass every MUST test | **{findings}** ([findings](docs/FINDINGS.md)), {meta['variants_passed']} of {meta['variants_total']} readings pass |
+| Findings, each shown by two readings that both pass every MUST test | **{findings}** ([findings](docs/FINDINGS.md)) |
 
 The reference passes because it was built with the suite; that alone proves little. The meta-test is
 the stronger evidence: it switches on one deliberate defect at a time and checks that the suite fails.
+It does not reach every test; the meta-test report lists the ones it says nothing about.
 Full report: [docs/results/report.md](docs/results/report.md).
 {END}"""
     readme = ROOT / "README.md"
@@ -85,11 +97,14 @@ Full report: [docs/results/report.md](docs/results/report.md).
     text = text[: text.index(START)] + block + text[text.index(END) + len(END):]
     readme.write_text(text, encoding="utf-8", newline="\n")
     print(json.dumps({"interop": f"{interop_done}/{len(interop)}", "matrix": f"{matrix_done}/{len(matrix)}",
-                      "results": report["total"], "tests": len(tests), "summary": report["summary"],
+                      "results": report["total"], "tests": len(tests), "summary": summary,
                       "faults": f"{meta['faults_caught']}/{meta['faults_total']}",
+                      "readings": f"{meta['variants_passed']}/{meta['variants_total']}",
+                      "must_tests_targeted": f"{meta['must_tests_targeted']}/{meta['must_tests']}",
+                      "must_tests_side_effect_only": len(meta["must_tests_side_effect_only"]),
+                      "must_tests_never_failed": len(meta["must_tests_never_failed"]),
                       "must_tested": f"{must_tested}/{len(must)}", "findings": findings}, indent=2))
-    ok = report["summary"]["FAIL"] == 0 and report["summary"]["ERROR"] == 0 and meta["faults_caught"] == meta["faults_total"]
-    return 0 if ok else 1
+    return 0
 
 
 if __name__ == "__main__":

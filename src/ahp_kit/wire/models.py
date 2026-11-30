@@ -84,6 +84,11 @@ def is_strict_base64(value: str) -> bool:
     return base64.b64encode(raw).decode("ascii") == value
 
 
+def pad_base64(value: str) -> str:
+    """Add the padding that RFC 4648 requires, if it is missing."""
+    return value + "=" * (-len(value) % 4)
+
+
 def format_loc(loc: tuple[Any, ...]) -> str:
     """('context', 'resources', 3, 'blob') -> 'context.resources[3].blob'."""
     out = ""
@@ -124,7 +129,7 @@ def _dispatch(value: Any, choices: dict[str, type[_Model]], what: str, context: 
         errors = exc.errors(include_url=False, include_input=False)
         first = errors[0]
         where = format_loc(first["loc"])
-        text = f"{what} ({type_value}){'.' + where if where else ''}: {_message(first)}"
+        text = f"{what} ({type_value}){'.' + where if where else ''}: {_message(dict(first))}"
         for error in errors:
             if isinstance((error.get("ctx") or {}).get("error"), LimitExceeded):
                 raise LimitExceeded(text) from None
@@ -246,8 +251,11 @@ class InlineBlobContent(_Model):
     def _data(cls, value: str, info: ValidationInfo) -> str:
         if len(value) > MAX_INLINE_DATA_CHARS:
             raise LimitExceeded("data is longer than 10,000,000 characters")
-        if isinstance(info.context, dict) and info.context.get("lenient_base64"):
+        context = info.context if isinstance(info.context, dict) else {}
+        if context.get("lenient_base64"):
             return value  # only for the reference receiver's deliberate defect "lenient-base64"
+        if context.get("accept_unpadded_base64") and is_strict_base64(pad_base64(value)):
+            return value  # a receiver extension under section 2: the padding may be left out
         if not is_strict_base64(value):
             raise ValueError(
                 "data is not standard base64 (RFC 4648 section 4) with padding and "
@@ -256,7 +264,7 @@ class InlineBlobContent(_Model):
         return value
 
     def decoded(self) -> bytes:
-        return base64.b64decode(self.data, validate=True)
+        return base64.b64decode(pad_base64(self.data), validate=True)
 
 
 class RemoteContent(_Model):

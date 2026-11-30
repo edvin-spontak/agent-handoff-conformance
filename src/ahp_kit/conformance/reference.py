@@ -17,10 +17,10 @@ import secrets
 import tempfile
 from pathlib import Path
 from types import TracebackType
+from typing import Any
 
 from ..devtls import DevCA, RunningServer, reserve_port, start_https_server
-from ..receiver import INSPECTION_PATH, Credential, ReceiverConfig, create_app, token_digest
-from ..receiver.config import ResourceSource
+from ..receiver import INSPECTION_PATH, Credential, ReceiverConfig, ResourceSource, create_app, token_digest
 from ..receiver.store import Store
 from ..sender import HandoffSender, Partner, SenderSettings
 from .config import Capabilities, Identity, Target
@@ -42,7 +42,7 @@ class ReferenceTarget:
         *,
         faults: frozenset[str] = frozenset(),
         sender_faults: frozenset[str] = frozenset(),
-        variants: dict[str, str] | None = None,
+        variants: dict[str, Any] | None = None,
     ) -> None:
         self.faults = faults
         self.sender_faults = sender_faults
@@ -64,8 +64,9 @@ class ReferenceTarget:
         resource_token = secrets.token_urlsafe(32)
         self._resources = resources = start_resource_fixture(
             ca, token=resource_token, handoff_tokens=lambda: list(tokens.values()),
-            large_bytes=16 * 1024 * 1024, directory=base,
+            large_bytes=16 * 1024 * 1024,
         )
+        assert resources.alias_origin is not None
         sources = (
             # The resource server runs on loopback, so the local test setup needs the explicit exception (8.6).
             ResourceSource(origin=resources.origin, token=resource_token, allow_internal=True),
@@ -79,6 +80,7 @@ class ReferenceTarget:
         beta_origin = f"https://127.0.0.1:{beta_sock.getsockname()[1]}"
         alpha_origin = f"https://127.0.0.1:{alpha_sock.getsockname()[1]}"
         beta_db = base / "beta.sqlite3"
+        fetch_timeout = 2.0
         beta_config = ReceiverConfig(
             public_origin=beta_origin,
             database=str(beta_db),
@@ -87,8 +89,8 @@ class ReferenceTarget:
             faults=self.faults,
             resource_sources=sources,
             fetch_ca_file=str(ca.ca_path),
-            fetch_connect_timeout=2.0,
-            fetch_total_timeout=2.0,
+            fetch_connect_timeout=fetch_timeout,
+            fetch_total_timeout=fetch_timeout,
             max_decoded_bytes_per_resource=1024 * 1024,
             **self.variants,
             credentials=(
@@ -158,7 +160,10 @@ class ReferenceTarget:
             trusted_redirect_origins=(beta_origin,),
             inspection_url=beta_origin + INSPECTION_PATH,
             capabilities=Capabilities(public_discovery=False, remote_resources=True),
-            max_request_bytes=beta_config.max_request_bytes,
+            # The limits Beta documents; the same number bounds inline and remote content.
+            max_decoded_bytes_per_resource=beta_config.max_decoded_bytes_per_resource,
+            max_remote_bytes_per_resource=beta_config.max_decoded_bytes_per_resource,
+            remote_fetch_timeout=fetch_timeout,
             verify=verify,
             resources=resources,
             round_trip=round_trip,
@@ -170,10 +175,10 @@ class ReferenceTarget:
         exc: BaseException | None,
         tb: TracebackType | None,
     ) -> None:
+        if self._resources is not None:
+            self._resources.stop()  # first: this ends resource responses that never finish
         for server in self._servers:
             server.stop()
-        if self._resources is not None:
-            self._resources.stop()
         if self._fault is not None:
             self._fault.stop()
         if self._adapter is not None:

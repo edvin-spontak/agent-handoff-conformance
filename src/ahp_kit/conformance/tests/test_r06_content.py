@@ -33,8 +33,8 @@ def test_unknown_block_type(probe, verdict):
     require_no_side_effects(probe, verdict, before, "the rejected transfer")
 
 
-@pytest.mark.ahp(id="R-MCP-03", section="8.5", level="MUST", interop=(14,),
-                 title="A richer MCP block the target declares is accepted")
+@pytest.mark.ahp(id="R-MCP-03", section="8.5", level="MAY", interop=(14,),
+                 title="A richer MCP block the target declares as supported is accepted")
 @pytest.mark.parametrize("block_type", list(p.RICH_BLOCKS))
 def test_declared_block(probe, target, block_type):
     if block_type not in target.capabilities.rich_blocks:

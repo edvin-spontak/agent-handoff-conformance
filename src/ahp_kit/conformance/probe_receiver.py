@@ -34,6 +34,10 @@ class DiscoveryFailed(Exception):
     """The target's discovery document could not be used; handoff tests cannot run."""
 
 
+class TargetUnreachable(Exception):
+    """No connection to the target could be made. The test could not run; that is not a verdict."""
+
+
 @dataclass
 class Exchange:
     method: str
@@ -98,13 +102,22 @@ class Recorder:
         return exchange
 
 
+@dataclass
+class RunState:
+    """Shared by all probes of one run: the discovered endpoint and whether the target answers at all."""
+
+    endpoint: str | None = None
+    connect_failures: int = 0  # in a row; after three the run stops trying
+    lock: threading.Lock = field(default_factory=threading.Lock)
+
+
 class Probe:
     """Sends discovery and handoff requests to one target as one of its identities."""
 
-    def __init__(self, target: Target, recorder: Recorder, endpoint_cache: dict[str, str]) -> None:
+    def __init__(self, target: Target, recorder: Recorder, state: RunState) -> None:
         self.target = target
         self.recorder = recorder
-        self._endpoint_cache = endpoint_cache
+        self._state = state
         self._client = httpx.Client(verify=target.verify, timeout=target.timeout, follow_redirects=False)
 
     def close(self) -> None:
@@ -118,11 +131,28 @@ class Probe:
             raise LookupError(role)
         return found
 
-    def _send(self, client: httpx.Client, method: str, url: str, headers: dict[str, str], content: bytes | None) -> Exchange:
+    def _send(
+        self,
+        client: httpx.Client,
+        method: str,
+        url: str,
+        headers: dict[str, str],
+        content: bytes | None,
+        timeout: float | None = None,
+    ) -> Exchange:
+        if self._state.connect_failures >= 3:
+            raise TargetUnreachable(f"no connection to {urlsplit(url).netloc} (stopped trying after three failures)")
         try:
-            response = client.request(method, url, headers=headers, content=content)
-        except httpx.HTTPError as exc:
+            response = client.request(method, url, headers=headers, content=content,
+                                      timeout=httpx.USE_CLIENT_DEFAULT if timeout is None else timeout)
+        except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+            with self._state.lock:
+                self._state.connect_failures += 1
+            self.recorder.add(Exchange(method, url, headers, None, error=type(exc).__name__))
+            raise TargetUnreachable(f"{type(exc).__name__} for {urlsplit(url).netloc}") from None
+        except httpx.HTTPError as exc:  # connected, but no usable HTTP response: the test decides what that means
             return self.recorder.add(Exchange(method, url, headers, None, error=type(exc).__name__))
+        self._state.connect_failures = 0
         return self.recorder.add(
             Exchange(method, url, headers, response.status_code, {k.lower(): v for k, v in response.headers.items()}, response.content)
         )
@@ -137,8 +167,8 @@ class Probe:
 
     def endpoint(self) -> str:
         """The validated v1 endpoint, discovered once per run (as user A)."""
-        if "v1" in self._endpoint_cache:
-            return self._endpoint_cache["v1"]
+        if self._state.endpoint is not None:
+            return self._state.endpoint
         exchange = self.discover("user_a", authenticate=not self.target.capabilities.public_discovery)
         data = exchange.json()
         if exchange.status != 200 or not isinstance(data, dict) or not isinstance(data.get("v1"), dict):
@@ -153,7 +183,7 @@ class Probe:
         allowed = (self.target.discovery_origin, *self.target.trusted_endpoint_origins)
         if checked.origin.serialize() not in allowed:
             raise DiscoveryFailed("v1.handoff_endpoint_url is on an origin that is not configured as trusted (7.3)")
-        self._endpoint_cache["v1"] = url
+        self._state.endpoint = url
         return url
 
     # --- handoff ---------------------------------------------------------------------------
@@ -192,29 +222,37 @@ class Probe:
         raw: bytes | None = None,
         headers: dict[str, str] | None = None,
         client: httpx.Client | None = None,
+        timeout: float | None = None,
         **header_args: Any,
     ) -> Exchange:
+        """POST a handoff. ``timeout`` (seconds) replaces the target's timeout for this one request."""
         content = raw if raw is not None else json.dumps(document).encode("utf-8")
         hdrs = headers if headers is not None else self.handoff_headers(**header_args)
-        return self._send(client or self._client, "POST", self.endpoint(), hdrs, content)
+        return self._send(client or self._client, "POST", self.endpoint(), hdrs, content, timeout)
 
     def concurrent_handoffs(self, count: int, document: Any, headers: dict[str, str]) -> list[Exchange]:
         """Send ``count`` identical requests at the same moment, each on its own connection."""
         barrier = threading.Barrier(count)
         results: list[Exchange | None] = [None] * count
+        errors: list[BaseException] = []
         content = json.dumps(document).encode("utf-8")
         url = self.endpoint()
 
         def worker(index: int) -> None:
-            with httpx.Client(verify=self.target.verify, timeout=self.target.timeout) as client:
-                barrier.wait()
-                results[index] = self._send(client, "POST", url, headers, content)
+            try:
+                with httpx.Client(verify=self.target.verify, timeout=self.target.timeout) as client:
+                    barrier.wait(timeout=self.target.timeout)
+                    results[index] = self._send(client, "POST", url, headers, content)
+            except BaseException as exc:  # reported in the calling thread below
+                errors.append(exc)
 
         threads = [threading.Thread(target=worker, args=(i,)) for i in range(count)]
         for t in threads:
             t.start()
         for t in threads:
             t.join()
+        if errors:
+            raise errors[0]
         return [r for r in results if r is not None]
 
     def post_and_drop(self, document: Any, headers: dict[str, str]) -> None:
@@ -233,9 +271,14 @@ class Probe:
         context = self.target.verify if isinstance(self.target.verify, ssl.SSLContext) else ssl.create_default_context()
         host = url.hostname or ""
         port = url.port or 443
-        with socket.create_connection((host, port), timeout=self.target.timeout) as raw_sock:
-            with context.wrap_socket(raw_sock, server_hostname=host) as tls:
+        try:
+            with (
+                socket.create_connection((host, port), timeout=self.target.timeout) as raw_sock,
+                context.wrap_socket(raw_sock, server_hostname=host) as tls,
+            ):
                 tls.sendall(payload)
+        except OSError as exc:
+            raise TargetUnreachable(f"{type(exc).__name__} for {url.netloc}") from None
         self.recorder.add(Exchange("POST", self.endpoint(), headers, None, error="connection closed by the test before reading the response"))
 
     # --- optional inspection endpoint -------------------------------------------------------

@@ -24,6 +24,13 @@ def token_digest(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
+def _env(name: str) -> str:
+    value = os.environ.get(name)
+    if not value:
+        raise ValueError(f"environment variable {name} is not set")
+    return value
+
+
 class Credential(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -102,6 +109,9 @@ class ReceiverConfig(BaseModel):
     representation_failure: Literal["reject", "keep-valid"] = "reject"
     whitespace_names: Literal["reject", "accept"] = "reject"
     foreign_thread: Literal["separate", "conflict"] = "separate"
+    # "lenient" accepts two inputs beyond the specification, as section 2 allows: thread IDs of up
+    # to 1,024 characters and inline base64 without padding.
+    input_leniency: Literal["strict", "lenient"] = "strict"
 
     @field_validator("faults")
     @classmethod
@@ -135,27 +145,29 @@ class ReceiverConfig(BaseModel):
 
     @classmethod
     def from_toml(cls, path: str | Path) -> ReceiverConfig:
-        """Load a TOML file. Tokens come from environment variables named by ``token_env``."""
+        """Load a TOML file (see examples/receiver.example.toml).
+
+        Tokens come from environment variables named by ``token_env``. The paths
+        ``database`` and ``fetch_ca_file`` are relative to the file's directory.
+        """
+        path = Path(path)
         with open(path, "rb") as handle:
             raw = tomllib.load(handle)
+        for key in ("database", "fetch_ca_file"):
+            if raw.get(key):
+                raw[key] = str(path.parent / raw[key])
         sources = []
-        for entry in raw.pop("resource_sources", []):
-            entry = dict(entry)
+        for item in raw.pop("resource_sources", []):
+            entry = dict(item)
             env_name = entry.pop("token_env", None)
             if env_name is not None:
-                entry["token"] = os.environ.get(env_name) or None
-                if entry["token"] is None:
-                    raise ValueError(f"environment variable {env_name} is not set")
+                entry["token"] = _env(env_name)
             sources.append(ResourceSource(**entry))
-        raw["resource_sources"] = tuple(sources)
         credentials = []
-        for entry in raw.pop("credentials", []):
-            entry = dict(entry)
+        for item in raw.pop("credentials", []):
+            entry = dict(item)
             env_name = entry.pop("token_env", None)
             if env_name is not None:
-                token = os.environ.get(env_name)
-                if not token:
-                    raise ValueError(f"environment variable {env_name} is not set")
-                entry["token_sha256"] = token_digest(token)
+                entry["token_sha256"] = token_digest(_env(env_name))
             credentials.append(Credential(**entry))
-        return cls(credentials=tuple(credentials), **raw)
+        return cls(credentials=tuple(credentials), resource_sources=tuple(sources), **raw)

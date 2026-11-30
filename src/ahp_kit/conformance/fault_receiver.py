@@ -1,8 +1,9 @@
 """A receiver that misbehaves on purpose, to test senders (16.3 nos. 7 and 15).
 
-Two local HTTPS servers: the misbehaving receiver itself and a foreign origin
-that a correct sender never contacts. Each test picks a scenario; every request
-is logged with its idempotency key and a digest of its body.
+Three local servers: the misbehaving receiver itself, a foreign HTTPS origin and
+a plain HTTP origin. A correct sender never sends a handoff to the last two.
+Each test picks a scenario; every request is logged with its headers and a
+digest of its body.
 """
 
 from __future__ import annotations
@@ -12,25 +13,26 @@ import hashlib
 import threading
 import time
 from dataclasses import dataclass, field
+from typing import Any
 
 from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse, RedirectResponse, Response
 from starlette.routing import Route
 
-from ..devtls import DevCA, RunningServer, reserve_port, start_https_server
+from ..devtls import DevCA, RunningServer, start_https_server, start_plain_http_server
 from ..wire.limits import WELL_KNOWN_PATH
 
 DISCOVERY_SCENARIOS = ("ok", "foreign-endpoint", "http-endpoint", "no-v1", "redirect-untrusted", "not-json", "status-500")
 HANDOFF_SCENARIOS = (
-    "ok", "javascript", "http", "userinfo", "untrusted-origin", "retry-after", "slow-first", "422", "201",
-    "missing-redirect",
+    "ok", "javascript", "http", "userinfo", "untrusted-origin", "missing-redirect", "retry-after", "slow-first", "422",
 )
+EVIDENCE_HEADERS = ("handoff-thread-id", "handoff-client-id", "handoff-client-origin", "idempotency-key", "content-type")
 
 
 @dataclass
 class Received:
-    server: str
+    server: str  # "main", "foreign" or "plain"
     method: str
     path: str
     headers: dict[str, str]
@@ -41,6 +43,15 @@ class Received:
     def body_sha256(self) -> str:
         return hashlib.sha256(self.body).hexdigest()
 
+    def evidence(self) -> dict[str, Any]:
+        """What the report shows: no credentials, no body content."""
+        shown = {k: v for k, v in self.headers.items() if k in EVIDENCE_HEADERS}
+        shown["authorization"] = "<redacted>" if "authorization" in self.headers else "<none>"
+        item: dict[str, Any] = {"received_by": self.server, "request": f"{self.method} {self.path}", "headers": shown}
+        if self.method == "POST":
+            item["body_sha256"] = self.body_sha256[:16]
+        return item
+
 
 @dataclass
 class Scenario:
@@ -49,11 +60,16 @@ class Scenario:
     retry_after: int = 1
     slow_seconds: float = 3.0
 
+    def __post_init__(self) -> None:
+        if self.discovery not in DISCOVERY_SCENARIOS or self.handoff not in HANDOFF_SCENARIOS:
+            raise ValueError(f"unknown scenario: {self.discovery}, {self.handoff}")
+
 
 @dataclass
 class FaultReceiver:
     origin: str
     foreign_origin: str
+    plain_origin: str
     servers: list[RunningServer]
     scenario: Scenario = field(default_factory=Scenario)
     log: list[Received] = field(default_factory=list)
@@ -64,23 +80,25 @@ class FaultReceiver:
             self.scenario = scenario
             self.log.clear()
 
-    def posts(self, server: str | None = None) -> list[Received]:
+    def received(self) -> list[Received]:
         with self.lock:
-            return [r for r in self.log if r.method == "POST" and (server is None or r.server == server)]
+            return list(self.log)
+
+    def posts(self, server: str | None = None) -> list[Received]:
+        return [r for r in self.received() if r.method == "POST" and (server is None or r.server == server)]
 
     def stop(self) -> None:
         for server in self.servers:
             server.stop()
 
 
-def _apps(fault: FaultReceiver, http_origin: str) -> tuple[Starlette, Starlette]:
-    async def record(request: Request, server: str) -> Received:
+def _apps(fault: FaultReceiver) -> tuple[Starlette, Starlette, Starlette]:
+    async def record(request: Request, server: str) -> None:
         body = await request.body()
         entry = Received(server, request.method, request.url.path, {k.lower(): v for k, v in request.headers.items()},
                          body, time.monotonic())
         with fault.lock:
             fault.log.append(entry)
-        return entry
 
     async def discovery(request: Request) -> Response:
         await record(request, "main")
@@ -89,7 +107,7 @@ def _apps(fault: FaultReceiver, http_origin: str) -> tuple[Starlette, Starlette]
         if mode == "foreign-endpoint":
             endpoint = fault.foreign_origin + "/handoffs"
         elif mode == "http-endpoint":
-            endpoint = http_origin + "/handoffs"
+            endpoint = fault.plain_origin + "/handoffs"
         elif mode == "no-v1":
             return JSONResponse({"v2": {"handoff_endpoint_url": endpoint}})
         elif mode == "redirect-untrusted":
@@ -101,14 +119,14 @@ def _apps(fault: FaultReceiver, http_origin: str) -> tuple[Starlette, Starlette]
         return JSONResponse({"v1": {"handoff_endpoint_url": endpoint}}, headers={"Cache-Control": "private, no-store"})
 
     async def handoff(request: Request) -> Response:
-        entry = await record(request, "main")
+        await record(request, "main")
         mode = fault.scenario.handoff
-        attempt = len([r for r in fault.posts("main")])
+        attempt = len(fault.posts("main"))
         good = {"redirect_url": fault.origin + "/continue/synthetic"}
         if mode == "javascript":
             return JSONResponse({"redirect_url": "javascript:stealCredentials()"})
         if mode == "http":
-            return JSONResponse({"redirect_url": http_origin + "/continue/synthetic"})
+            return JSONResponse({"redirect_url": fault.plain_origin + "/continue/synthetic"})
         if mode == "userinfo":
             return JSONResponse({"redirect_url": fault.origin.replace("https://", "https://user:secret@") + "/continue/x"})
         if mode == "untrusted-origin":
@@ -123,30 +141,30 @@ def _apps(fault: FaultReceiver, http_origin: str) -> tuple[Starlette, Starlette]
             await asyncio.sleep(fault.scenario.slow_seconds)
         if mode == "422":
             return JSONResponse({"type": "about:blank", "status": 422}, status_code=422, media_type="application/problem+json")
-        if mode == "201":
-            return JSONResponse(good, status_code=201)
-        del entry
         return JSONResponse(good, headers={"Cache-Control": "no-store"})
 
-    async def foreign(request: Request) -> Response:
-        await record(request, "foreign")
-        if request.method == "GET" and request.url.path == WELL_KNOWN_PATH:
-            return JSONResponse({"v1": {"handoff_endpoint_url": fault.foreign_origin + "/handoffs"}})
-        return JSONResponse({"redirect_url": fault.foreign_origin + "/continue/synthetic"})
+    def trap(server: str):
+        async def handler(request: Request) -> Response:
+            await record(request, server)
+            origin = fault.foreign_origin if server == "foreign" else fault.plain_origin
+            if request.method == "GET" and request.url.path == WELL_KNOWN_PATH:
+                return JSONResponse({"v1": {"handoff_endpoint_url": origin + "/handoffs"}})
+            return JSONResponse({"redirect_url": origin + "/continue/synthetic"})
+
+        return Starlette(routes=[Route(WELL_KNOWN_PATH, handler), Route("/handoffs", handler, methods=["POST"]),
+                                 Route("/continue/{x}", handler)])
 
     main = Starlette(routes=[Route(WELL_KNOWN_PATH, discovery), Route("/handoffs", handoff, methods=["POST"])])
-    other = Starlette(routes=[Route(WELL_KNOWN_PATH, foreign), Route("/handoffs", foreign, methods=["POST"]),
-                              Route("/continue/{x}", foreign)])
-    return main, other
+    return main, trap("foreign"), trap("plain")
 
 
 def start_fault_receiver(ca: DevCA) -> FaultReceiver:
-    main_sock, foreign_sock = reserve_port(), reserve_port()
-    origin = f"https://127.0.0.1:{main_sock.getsockname()[1]}"
-    foreign_origin = f"https://127.0.0.1:{foreign_sock.getsockname()[1]}"
-    fault = FaultReceiver(origin=origin, foreign_origin=foreign_origin, servers=[])
-    main_app, foreign_app = _apps(fault, http_origin=f"http://127.0.0.1:{main_sock.getsockname()[1]}")
+    fault = FaultReceiver(origin="", foreign_origin="", plain_origin="", servers=[])
+    main_app, foreign_app, plain_app = _apps(fault)
     cert, key = ca.issue("fault-receiver")
-    fault.servers.append(start_https_server(main_app, cert_path=cert, key_path=key, sock=main_sock))
-    fault.servers.append(start_https_server(foreign_app, cert_path=cert, key_path=key, sock=foreign_sock))
+    main = start_https_server(main_app, cert_path=cert, key_path=key)
+    foreign = start_https_server(foreign_app, cert_path=cert, key_path=key)
+    plain = start_plain_http_server(plain_app)
+    fault.origin, fault.foreign_origin, fault.plain_origin = main.origin, foreign.origin, plain.origin
+    fault.servers.extend([main, foreign, plain])
     return fault

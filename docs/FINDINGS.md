@@ -9,13 +9,13 @@ the DeepJudge product the specification was extracted from.
 
 The reference receiver can be switched between two readings of each rule (`receiver/faults.py`,
 `VARIANTS`). For every finding, `ahp-conformance meta` ran the complete receiver suite against
-both readings:
+both readings and checked three things:
 
-* both readings pass every MUST test (no FAIL, no ERROR);
-* the related test reports AMBIGUOUS and shows the two different results.
+* neither reading produces a FAIL or an ERROR, so both pass every MUST test;
+* the test named in the finding shows a different result for the two readings;
+* the result is recorded in `docs/results/meta.md`, which is generated.
 
-So each finding rests on a running implementation of both behaviours, not only on reading. The
-numbers come from `docs/results/meta.md`, which is generated.
+So each finding rests on a running implementation of both behaviours, not only on reading.
 
 Each finding is compared with the three open issues of the specification repository (#1 signed
 URL retry, #2 permission changes after transfer, #3 sender should keep the request body).
@@ -104,6 +104,10 @@ unsafe prefix match." An RFC 6454 serialization has a lowercase host and omits t
 * normalize to `https://alpha.example`, compare structurally, accept (default);
 * the value is not an ASCII serialization, so reject it with `400`.
 
+The part of the sentence about prefix matches is not in doubt, and it is tested at MUST level:
+an origin that only starts with the configured one, such as `https://alpha.example.attacker.example`
+or `https://alpha.example@attacker.example`, has to be rejected (test R-ID-11).
+
 **Relation to the open issues.** None.
 
 **Suggested wording.** "A receiver MUST reject a value that is not in RFC 6454 ASCII
@@ -190,12 +194,84 @@ explicitly that whitespace-only names are valid.
 
 ---
 
+## F7. Does a receiver have to reject a request that breaks a rule for a value?
+
+**Sections 2, 8 and 12.** Section 8 says what a valid request looks like, for example in 8.2:
+"The value MUST be 1 to 255 visible ASCII characters and MUST NOT contain whitespace or control
+characters." In a few places the specification also says what the receiver must do with an
+invalid request: it MUST reject an unknown `type` (5.2), a content block it cannot process (8.5)
+and a confused-deputy attempt (13.2), and it MUST answer 409 to a reused key with a different
+request (11.3). For all other rules it says nothing about the receiver. Section 2 states the
+general case: "A receiver MAY accept input beyond the requirements in this specification, but a
+sender cannot rely on such extensions without bilateral agreement." The status codes for invalid
+requests in 12 are introduced with "The following mapping is RECOMMENDED". The examples document
+is explanatory, and it expects a strict receiver: its test matrix says "Whole transfer rejected."
+for "Inline blob with invalid base64".
+
+**Smallest request.** A valid transfer whose `Handoff-Thread-Id` has 256 characters, one more
+than 8.2 allows. Or: an `inline_blob` whose base64 data lacks its `=` padding.
+
+**Two readings, both passing every MUST test** (tests R-HDR-01 and R-RES-10, setting
+`input_leniency`):
+
+* strict: reject both, with the codes the table in 12 recommends (default);
+* lenient: accept both as an extension under section 2, and decode the base64 correctly.
+
+A sender that was only tested against a lenient receiver can send requests that a strict receiver
+rejects. For an implementer the open question is which checks are mandatory.
+
+**What this kit does.** It reports the acceptance of such a request as WARN, never as FAIL. It
+uses FAIL only where rejection is required by the specification or by an RFC it references:
+
+* base64 with characters outside the alphabet (test R-RES-03), because RFC 4648 section 3.3 says
+  "Implementations MUST reject the encoded data if it contains characters outside the base
+  alphabet when interpreting base-encoded data, unless the specification referring to this
+  document explicitly states otherwise", and 8.6 does not state otherwise;
+* a request without `Idempotency-Key` (test R-HDR-04), because 5.2 says "Extensions MUST NOT
+  weaken authentication, authorization, user consent, idempotency, origin validation, or
+  resource-fetching requirements";
+* a client ID or origin that is not the configured one, however it is written (tests R-ID-09 and
+  R-ID-11), because of the binding rules in 6 and 13.2.
+
+F2, F3 and F6 are places where the rule for the value is itself unclear. F7 is about what follows
+when the rule is clear and the request breaks it.
+
+**Relation to the open issues.** None.
+
+**Suggested wording, one of:**
+
+* "A receiver MUST reject a request that violates a requirement of sections 8.2 to 8.7, unless
+  both parties have agreed on that extension."; or
+* keep the freedom of section 2 and say next to the test matrix that it describes the
+  RECOMMENDED strict behaviour.
+
+---
+
+## How AMBIGUOUS results relate to the findings
+
+A run against the reference reports 13 results as AMBIGUOUS. Eleven of them are the tests of F1
+to F6. Two record a freedom the specification gives on purpose, or a case that only arises with a
+faulty sender:
+
+| Test | Results | Why |
+| --- | ---: | --- |
+| R-IDEM-07 | 5 | F1 |
+| R-IDEM-08 | 1 | F2 |
+| R-ID-10 | 2 | F3 |
+| R-REM-12 | 1 | F4 |
+| R-ISO-04 | 1 | F5 |
+| R-RES-09 | 1 | F6 |
+| R-REM-03 | 1 | Not a finding. 8.6 allows a receiver to follow a redirect after re-checking it; refusing every redirect is stricter and also fine. |
+| R-IDEM-09 | 1 | Not a finding. See "Same key after a failed attempt" below. |
+
+The tests of F7 report PASS for a strict receiver and WARN for a lenient one.
+
 ## Checked and not reported
 
 These questions came up while building the kit. On a closer look they did not hold up as
 findings, or they are already covered elsewhere.
 
-* **"The same effective redirect URL" (9).** The reference returns byte-identical URLs. The word
+* **"the same effective redirect URL" (9).** The reference returns byte-identical URLs. The word
   "effective" seems deliberate, and no interoperability problem followed from it.
 * **Status code for remote content from a disallowed origin.** The table in 12 is only
   RECOMMENDED, and `422` ("has a resource that cannot be processed") fits. A different 4xx is
@@ -207,6 +283,12 @@ findings, or they are already covered elsewhere.
   11.5. A changed body under the same key is a sender error under 11.5, and what a receiver then
   does only matters for faulty senders. The comment on issue #1 shows this case (R-IDEM-09 records
   the behaviour).
+* **A receiver that keeps a reference to remote content (8.6).** "Before returning success, the
+  receiver MUST validate and either materialize the remote representation or create a durable,
+  authorized reference". What "validate" covers for a receiver that does not download (only the
+  URL and its origin, or also the content) is not spelled out. The reference receiver always
+  downloads, so there are no two running readings to compare, and this stays a note. The suite
+  reports NOT-OBSERVABLE where a check would need a download (see `TESTING_A_RECEIVER.md`).
 * **Request body persistence (15).** This is issue #3. The reference sender keeps the exact body
   and resends it after a restart (S-OUTBOX-01).
 * **Obligations that cannot be checked from outside.** For example: durability before `200`,

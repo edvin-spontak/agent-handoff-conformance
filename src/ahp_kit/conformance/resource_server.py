@@ -1,12 +1,14 @@
-"""Local HTTPS servers that serve remote resources to a receiver under test (16.3 no. 6).
+"""Local servers that serve remote resources to a receiver under test (16.3 no. 6).
 
-Three servers, each its own origin:
+Four servers, each its own origin:
 
 * the resource server: the origin the receiver is configured to fetch from. It
   serves valid files and misbehaves on purpose (redirects, slow and oversized
   answers, wrong media types, missing files);
-* a foreign server: an origin the receiver must never contact;
-* an internal server: stands for a private or loopback address.
+* a foreign server: an HTTPS origin the receiver must never contact;
+* an internal server: stands for a private or loopback address that is not
+  configured at the receiver;
+* a plain HTTP server: a trap for receivers that would fetch without HTTPS.
 
 Every request is logged per test marker, so a test can prove that a forbidden
 server received nothing and that the receiver sent its own resource credential,
@@ -20,16 +22,24 @@ import hmac
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from pathlib import Path
 
 from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Route
 
-from ..devtls import DevCA, RunningServer, also_on_ipv6_loopback, reserve_port, start_https_server
+from ..devtls import (
+    DevCA,
+    RunningServer,
+    also_on_ipv6_loopback,
+    reserve_port,
+    start_https_server,
+    start_plain_http_server,
+)
 
 PDF_BYTES = b"%PDF-1.4\n% synthetic remote test file, not a real document\n%%EOF\n"
+TRAPS = ("foreign", "internal", "plain")
+SLOW_TICKS = 30 * 60 * 4
 
 
 def remote_text(marker: str) -> str:
@@ -39,6 +49,7 @@ def remote_text(marker: str) -> str:
 @dataclass
 class Hit:
     server: str
+    method: str
     path: str
     host: str
     authorized: bool
@@ -50,6 +61,7 @@ class Hit:
 class ResourceLog:
     hits: list[Hit] = field(default_factory=list)
     lock: threading.Lock = field(default_factory=threading.Lock)
+    stopping: threading.Event = field(default_factory=threading.Event)  # ends responses that never finish
 
     def add(self, hit: Hit) -> Hit:
         with self.lock:
@@ -59,6 +71,10 @@ class ResourceLog:
     def for_marker(self, marker: str, server: str | None = None) -> list[Hit]:
         with self.lock:
             return [h for h in self.hits if f"/{marker}/" in h.path + "/" and (server is None or h.server == server)]
+
+    def downloads(self, marker: str) -> list[Hit]:
+        """GET requests to the resource server: the receiver asked for content of this test."""
+        return [h for h in self.for_marker(marker, "resource") if h.method == "GET"]
 
 
 def _app(
@@ -75,7 +91,7 @@ def _app(
         presented = header[7:] if header.lower().startswith("bearer ") else ""
         authorized = token is None or (bool(presented) and hmac.compare_digest(presented, token))
         forwarded = bool(presented) and any(hmac.compare_digest(presented, t) for t in handoff_tokens() if t)
-        hit = log.add(Hit(name, request.url.path, request.headers.get("host", ""), authorized, forwarded))
+        hit = log.add(Hit(name, request.method, request.url.path, request.headers.get("host", ""), authorized, forwarded))
         return hit, authorized
 
     async def resource(request: Request) -> Response:
@@ -92,15 +108,19 @@ def _app(
             return Response(b"<html><body>synthetic</body></html>", media_type="text/html; charset=utf-8")
         if kind == "redirect-same":
             return RedirectResponse(f"/r/{marker}/text", status_code=302)
-        if kind == "redirect-foreign":
-            return RedirectResponse(f"{links['foreign']}/f/{marker}/text", status_code=302)
-        if kind == "redirect-internal":
-            return RedirectResponse(f"{links['internal']}/i/{marker}/text", status_code=302)
+        if kind == "redirect-alias" and links.get("alias"):
+            return RedirectResponse(f"{links['alias']}/r/{marker}/text", status_code=302)
+        if kind.startswith("redirect-") and kind[9:] in TRAPS:
+            return RedirectResponse(f"{links[kind[9:]]}/trap/{marker}/text", status_code=302)
         if kind == "missing":
             return PlainTextResponse("not found", status_code=404)
         if kind == "slow":
             async def trickle():
-                for _ in range(240):  # at most about one minute
+                # One byte every quarter second, so a timeout per read never fires. The response ends
+                # only when the receiver gives up or the servers stop (safety net: 30 minutes).
+                for _ in range(SLOW_TICKS):
+                    if log.stopping.is_set() or await request.is_disconnected():
+                        break
                     yield b"."
                     await asyncio.sleep(0.25)
             return StreamingResponse(trickle(), media_type="text/plain; charset=utf-8")
@@ -117,22 +137,22 @@ def _app(
             return StreamingResponse(flood(), media_type="text/plain; charset=utf-8")
         return PlainTextResponse("unknown", status_code=404)
 
-    async def other(request: Request) -> Response:
+    async def trap(request: Request) -> Response:
         record(request)
         return PlainTextResponse("this server must not be contacted", media_type="text/plain; charset=utf-8")
 
-    routes = [Route("/r/{marker}/{kind}", resource)] if name == "resource" else [Route("/{prefix}/{marker}/{kind}", other)]
-    return Starlette(routes=routes)
+    if name == "resource":
+        return Starlette(routes=[Route("/r/{marker}/{kind}", resource)])
+    return Starlette(routes=[Route("/trap/{marker}/{kind}", trap)])
 
 
 @dataclass
 class ResourceFixture:
-    """The three servers and what a test needs to know about them."""
+    """The servers and what a test needs to know about them."""
 
-    origin: str  # configured at the receiver as an allowed source
-    foreign_origin: str  # never configured
-    internal_origin: str  # a loopback address, never configured
-    alias_origin: str | None  # configured, but resolves to an internal address without an exception
+    origin: str  # configured at the receiver as an allowed source (with a loopback exception)
+    alias_origin: str | None  # the same server under a host name; configured WITHOUT a loopback exception
+    trap_origins: dict[str, str]  # "foreign", "internal", "plain": never configured at the receiver
     log: ResourceLog
     large_bytes: int
     servers: list[RunningServer] = field(default_factory=list)
@@ -141,7 +161,11 @@ class ResourceFixture:
         base = self.alias_origin if alias and self.alias_origin else self.origin
         return f"{base}/r/{marker}/{kind}"
 
+    def trap_url(self, name: str, marker: str) -> str:
+        return f"{self.trap_origins[name]}/trap/{marker}/text"
+
     def stop(self) -> None:
+        self.log.stopping.set()
         for server in self.servers:
             server.stop()
 
@@ -152,26 +176,37 @@ def start_resource_fixture(
     token: str | None,
     handoff_tokens: Callable[[], list[str]],
     large_bytes: int,
-    directory: Path,
+    ports: dict[str, int] | None = None,
+    alias_host: str | None = "localhost",
 ) -> ResourceFixture:
+    """Start the servers on 127.0.0.1. ``ports`` fixes the port per server name (default: any free port)."""
+    ports = ports or {}
     log = ResourceLog()
-    socks = {name: reserve_port() for name in ("resource", "foreign", "internal")}
-    origins = {name: f"https://127.0.0.1:{s.getsockname()[1]}" for name, s in socks.items()}
-    links = {"foreign": origins["foreign"], "internal": origins["internal"]}
+    socks = {name: reserve_port(port=ports.get(name, 0)) for name in ("resource", *TRAPS)}
+    port = {name: sock.getsockname()[1] for name, sock in socks.items()}
+    links = {
+        "foreign": f"https://127.0.0.1:{port['foreign']}",
+        "internal": f"https://127.0.0.1:{port['internal']}",
+        "plain": f"http://127.0.0.1:{port['plain']}",
+    }
+    alias_origin = f"https://{alias_host}:{port['resource']}" if alias_host else None
+    if alias_origin:
+        links["alias"] = alias_origin
     cert, key = ca.issue("resources")
     servers = []
     for name, sock in socks.items():
-        extra = also_on_ipv6_loopback(sock) if name == "resource" else None
         app = _app(name, log, token=token if name == "resource" else None, handoff_tokens=handoff_tokens,
                    links=links, large_bytes=large_bytes)
+        if name == "plain":
+            servers.append(start_plain_http_server(app, sock=sock))
+            continue
+        extra = also_on_ipv6_loopback(sock) if name == "resource" else None
         servers.append(start_https_server(app, cert_path=cert, key_path=key, sock=sock,
                                           extra_sockets=[extra] if extra else None))
-    resource_port = socks["resource"].getsockname()[1]
     return ResourceFixture(
-        origin=origins["resource"],
-        foreign_origin=origins["foreign"],
-        internal_origin=origins["internal"],
-        alias_origin=f"https://localhost:{resource_port}",
+        origin=f"https://127.0.0.1:{port['resource']}",
+        alias_origin=alias_origin,
+        trap_origins={name: links[name] for name in TRAPS},
         log=log,
         large_bytes=large_bytes,
         servers=servers,

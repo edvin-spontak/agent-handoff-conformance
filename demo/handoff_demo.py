@@ -20,13 +20,13 @@ import secrets
 import sys
 import tempfile
 from pathlib import Path
-from urllib.parse import urlsplit
+from typing import Any
 
 import httpx
 
 from ahp_kit.conformance.roundtrip import thread_directions
 from ahp_kit.devtls import DevCA, reserve_port, start_https_server
-from ahp_kit.receiver import Credential, ReceiverConfig, create_app, token_digest
+from ahp_kit.receiver import Credential, ReceiverConfig, continuation_id_from_url, create_app, token_digest
 from ahp_kit.receiver.continuation import load_continuation
 from ahp_kit.receiver.store import Store
 from ahp_kit.sender import HandoffSender, LocalMessage, Partner, SenderSettings, minimise
@@ -64,10 +64,10 @@ OFFLINE = {
 class Agent:
     """Offline: fixed texts. Live: Claude through the official SDK (pip install -e .[demo])."""
 
-    def __init__(self, live: bool) -> None:
+    def __init__(self, live: bool, client: Any = None) -> None:
         self.live = live
-        self._client = None
-        if live:
+        self._client = client
+        if live and client is None:
             import anthropic  # only needed for --live
 
             self._client = anthropic.Anthropic()  # credentials from the environment or `ant auth login`
@@ -188,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
                   f"{first.attempts} attempt(s)\nBeta continuation: {first.redirect_url}")
 
             section(f"3. Beta ({beta}) opens the continuation and continues the task")
-            continuation_id = urlsplit(first.redirect_url).path.rsplit("/", 1)[-1]  # Beta reads its own URL
+            continuation_id = continuation_id_from_url(first.redirect_url)  # Beta reads its own URL
             with beta_store.reader() as conn:
                 view = load_continuation(conn, continuation_id)
             block = imported_block(view)
@@ -202,13 +202,13 @@ def main(argv: list[str] | None = None) -> int:
                 LocalMessage("assistant", draft),
                 LocalMessage("user", "Looks good. Send it back to Alpha for the partner's review."),
             ]
-            back = beta_sender.send(
-                "alpha",
+            # Beta finds the partner and the thread ID in its own record of this continuation (section 14).
+            back = beta_sender.send_back(
+                continuation_id,
                 objective="Partner review: check the client note drafted in Beta and send it to the client if approved.",
                 conversation=minimise(beta_history),
                 resources=[{"name": "client-note-draft.txt", "text": {"type": "inline_text",
                             "mime_type": "text/plain; charset=utf-8", "data": draft}}],
-                thread_id=first.thread_id,
             )
             print(f"AHP transfer 2: thread {back.thread_id}, new key {back.idempotency_key[:8]}...\n"
                   f"Alpha continuation: {back.redirect_url}")

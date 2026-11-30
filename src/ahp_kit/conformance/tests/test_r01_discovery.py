@@ -37,7 +37,7 @@ def test_endpoint_url_rules(probe):
         must(False, f"v1.handoff_endpoint_url breaks section 7.3: {exc}")
 
 
-@pytest.mark.ahp(id="R-DISC-03", section="7.2", level="MUST", interop=(1,),
+@pytest.mark.ahp(id="R-DISC-03", section="7.2", level="MAY", interop=(1,),
                  title="Public discovery works without credentials when the target declares it")
 def test_public_discovery(probe, target):
     if not target.capabilities.public_discovery:

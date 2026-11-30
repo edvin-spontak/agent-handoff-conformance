@@ -13,3 +13,5 @@ dist/
 *.sqlite3-shm
 ahp-report/
 demo/output/
+.mypy_cache/
+.ruff_cache/

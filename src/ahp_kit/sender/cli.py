@@ -1,18 +1,10 @@
-"""``ahp send``: hand a task to a configured partner from the command line.
+"""``ahp send`` and ``ahp resume``: hand a task to a configured partner from the command line.
 
-Example sender.toml (tokens come from environment variables)::
+    ahp send --config examples/sender.example.toml --to beta --objective "Review the attached note." \\
+             --text notes.txt=notes.txt
 
-    client_id = "alpha-agent"
-    client_origin = "https://alpha.example"
-    database = "alpha.sqlite3"
-    # ca_bundle = "local-ca.pem"
-
-    [partners.beta]
-    discovery_origin = "https://beta.example"
-    token_env = "ALPHA_TO_BETA_TOKEN"
-    client_id = "beta-agent"
-    client_origin = "https://beta.example"
-    trusted_redirect_origins = ["https://beta.example"]
+The sender TOML (see examples/sender.example.toml) never contains tokens; each
+partner names an environment variable. Paths in it are relative to the file.
 """
 
 from __future__ import annotations
@@ -25,6 +17,7 @@ import ssl
 import sys
 import tomllib
 from pathlib import Path
+from typing import Any
 
 from ..receiver.store import Store
 from .client import HandoffSender, Partner, SendError, SenderSettings
@@ -57,13 +50,13 @@ def load_sender(path: Path) -> HandoffSender:
     return HandoffSender(settings, partners, Store(path.parent / raw.get("database", "sender.sqlite3")))
 
 
-def _text_resource(spec: str) -> dict:
+def _text_resource(spec: str) -> dict[str, Any]:
     name, _, file = spec.partition("=")
     data = Path(file).read_text(encoding="utf-8")
     return {"name": name, "text": {"type": "inline_text", "mime_type": "text/plain; charset=utf-8", "data": data}}
 
 
-def _blob_resource(spec: str) -> dict:
+def _blob_resource(spec: str) -> dict[str, Any]:
     name, _, rest = spec.partition("=")
     file, _, mime = rest.partition(":")
     mime = mime or mimetypes.guess_type(file)[0] or "application/octet-stream"
@@ -71,25 +64,11 @@ def _blob_resource(spec: str) -> dict:
     return {"name": name, "blob": {"type": "inline_blob", "mime_type": mime, "data": data}}
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="ahp", description="Reference AHP v1 sender (unofficial)")
-    sub = parser.add_subparsers(dest="command", required=True)
-    send = sub.add_parser("send", help="hand a task to a partner")
-    send.add_argument("--config", type=Path, required=True)
-    send.add_argument("--to", required=True, help="partner name from the config")
-    send.add_argument("--objective", required=True)
-    send.add_argument("--thread", help="continue an existing thread ID")
-    send.add_argument("--text", action="append", default=[], metavar="NAME=FILE", help="attach a UTF-8 text file")
-    send.add_argument("--blob", action="append", default=[], metavar="NAME=FILE[:MIME]", help="attach a binary file")
-    resume = sub.add_parser("resume", help="resend unfinished transfers after a restart")
-    resume.add_argument("--config", type=Path, required=True)
-    args = parser.parse_args(argv)
-
+def send(args: argparse.Namespace) -> int:
     sender = load_sender(args.config)
-    if args.command == "resume":
-        for result in sender.resume_pending():
-            print(result if isinstance(result, SendError) else f"delivered: {result.redirect_url}")
-        return 0
+    if args.to not in sender.partners:
+        print(f"unknown partner '{args.to}'; configured: {', '.join(sender.partners) or 'none'}", file=sys.stderr)
+        return 2
     resources = [_text_resource(s) for s in args.text] + [_blob_resource(s) for s in args.blob]
     try:
         result = sender.send(args.to, objective=args.objective, resources=resources, thread_id=args.thread)
@@ -101,5 +80,27 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+def resume(args: argparse.Namespace) -> int:
+    failed = 0
+    for result in load_sender(args.config).resume_pending():
+        if isinstance(result, SendError):
+            failed += 1
+            print(f"handoff failed: {result}", file=sys.stderr)
+        else:
+            print(f"delivered thread {result.thread_id}: {result.redirect_url}")
+    return 1 if failed else 0
+
+
+def add_commands(sub: argparse._SubParsersAction) -> None:
+    snd = sub.add_parser("send", help="hand a task to a partner")
+    snd.add_argument("--config", type=Path, required=True, help="sender TOML, see examples/sender.example.toml")
+    snd.add_argument("--to", required=True, help="partner name from the config")
+    snd.add_argument("--objective", required=True)
+    snd.add_argument("--thread", help="continue an existing thread ID")
+    snd.add_argument("--text", action="append", default=[], metavar="NAME=FILE", help="attach a UTF-8 text file")
+    snd.add_argument("--blob", action="append", default=[], metavar="NAME=FILE[:MIME]", help="attach a binary file")
+    snd.set_defaults(handler=send)
+
+    res = sub.add_parser("resume", help="resend unfinished transfers after a restart (same bytes, same key)")
+    res.add_argument("--config", type=Path, required=True)
+    res.set_defaults(handler=resume)

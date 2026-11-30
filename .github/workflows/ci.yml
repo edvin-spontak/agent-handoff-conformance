@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     strategy:
@@ -11,6 +14,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,7 +22,13 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: python -m pip install -e .
-      - name: Unit tests, both suites and the meta-test
+      - name: Static checks
+        shell: bash
+        run: |
+          python -m pip install ruff==0.17.6 mypy==2.4.1
+          python -m ruff check .
+          python -m mypy src
+      - name: Unit tests, both suites, the separate-process run and the meta-test
         run: python -m pytest -q
       - name: Conformance run against the reference
         run: ahp-conformance run --reference --out ahp-report
@@ -27,6 +37,12 @@ jobs:
         run: |
           python -m ahp_kit.conformance.coverage --out docs/COVERAGE.md
           git diff --exit-code docs/COVERAGE.md
+      - name: Demo, offline and with the mocked API
+        shell: bash
+        run: |
+          python -m pip install -e ".[demo]"
+          python -c "import anthropic, httpx2"
+          python -m pytest -q tests/test_demo.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

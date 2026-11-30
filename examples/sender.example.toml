@@ -1,0 +1,17 @@
+# Configuration of the reference sender for `ahp send --config <this file> ...`.
+# Tokens never go into this file: each partner names an environment variable.
+# Relative paths (database, ca_bundle) are relative to this file.
+
+client_id = "alpha-agent"                  # how this deployment identifies itself to partners
+client_origin = "https://alpha.example"
+database = "../.ahp-dev/alpha.sqlite3"     # outbox and thread mapping
+ca_bundle = "../.ahp-dev/tls/ca.pem"       # only for a local test CA; remove for public certificates
+tenant = "tenant-1"
+user = "user-a"
+
+[partners.beta]
+discovery_origin = "https://127.0.0.1:8443"
+token_env = "BETA_TOKEN_FOR_ALPHA_USER_A"
+client_id = "beta-agent"                   # how the partner identifies itself when it sends to us
+client_origin = "https://127.0.0.1:8443"
+trusted_redirect_origins = ["https://127.0.0.1:8443"]

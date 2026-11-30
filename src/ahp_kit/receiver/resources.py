@@ -18,6 +18,9 @@ Remote content is fetched like this, for every URL and every redirect hop:
 
 The credential sent to the resource host is the one configured for that
 origin. The sender's credential for calling this receiver is never forwarded.
+
+Lines marked "deliberate defect" only run when a fault from faults.py is
+switched on for the meta-test.
 """
 
 from __future__ import annotations
@@ -41,7 +44,9 @@ from ..wire.urls import URLRuleError, check_remote_url
 from .config import ReceiverConfig, ResourceSource
 from .errors import Problem
 
-_INVISIBLE = re.compile(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
+# Control characters, zero-width characters, bidirectional overrides and the byte order mark.
+_INVISIBLE_RANGES = ((0x00, 0x1F), (0x7F, 0x9F), (0x200B, 0x200F), (0x202A, 0x202E), (0x2066, 0x2069), (0xFEFF, 0xFEFF))
+_INVISIBLE = re.compile("[" + "".join(f"{chr(first)}-{chr(last)}" for first, last in _INVISIBLE_RANGES) + "]")
 _REDIRECTS = {301, 302, 303, 307, 308}
 _TEXTUAL = re.compile(r"text/.+|application/(json|xml|[a-z0-9.\-]+\+(json|xml))")
 RATIO_CHECK_AFTER = 64 * 1024
@@ -88,14 +93,11 @@ def _fetch_problem(status: int, slug: str, detail: str) -> Problem:
 
 
 def check_resource_policy(
-    resources: list[HandoffResource],
-    allowed: dict[str, ResourceSource],
-    *,
-    reject_whitespace_names: bool = True,
+    resources: list[HandoffResource], allowed: dict[str, ResourceSource], config: ReceiverConfig
 ) -> None:
     """Receiver choices beyond the wire rules, checked before any network I/O (13.9)."""
     for index, resource in enumerate(resources):
-        if reject_whitespace_names and not resource.name.strip():
+        if config.whitespace_names == "reject" and not resource.name.strip():
             raise Problem(
                 422,
                 "invalid-request",
@@ -106,7 +108,7 @@ def check_resource_policy(
         for field, rep in (("blob", resource.blob), ("text", resource.text)):
             if isinstance(rep, RemoteContent):
                 origin = check_remote_url(rep.url).origin.serialize()
-                if origin not in allowed:
+                if origin not in allowed and "no-origin-allowlist" not in config.faults:
                     raise Problem(
                         422,
                         "resource-origin-not-allowed",
@@ -145,7 +147,9 @@ class Fetcher:
         self._slots = threading.BoundedSemaphore(config.fetch_concurrency)
 
     def _resolve(self, host: str, port: int, source: ResourceSource, where: str) -> str:
+        """Resolve ``host``, refuse internal addresses, and return the address to connect to."""
         literal = host[1:-1] if host.startswith("[") else host
+        addresses: list[ipaddress.IPv4Address | ipaddress.IPv6Address]
         try:
             addresses = [ipaddress.ip_address(literal)]
         except ValueError:
@@ -153,15 +157,26 @@ class Fetcher:
                 infos = socket.getaddrinfo(literal, port, type=socket.SOCK_STREAM)
             except OSError:
                 raise _fetch_problem(502, "resource-fetch-failed", f"{where}: the resource host could not be resolved") from None
-            addresses = [ipaddress.ip_address(info[4][0].split("%")[0]) for info in infos]
+            addresses = [ipaddress.ip_address(str(info[4][0]).split("%")[0]) for info in infos]
         if not addresses:
             raise _fetch_problem(502, "resource-fetch-failed", f"{where}: the resource host could not be resolved")
-        if not source.allow_internal and any(is_internal_address(a) for a in addresses):
+        internal_allowed = source.allow_internal or "no-internal-address-check" in self.config.faults
+        if not internal_allowed and any(is_internal_address(a) for a in addresses):
             raise _fetch_problem(
                 502, "resource-internal-address", f"{where}: the resource host resolves to an internal address"
             )
-        first = addresses[0]
+        first = min(addresses, key=lambda a: a.version)  # IPv4 first, so the choice does not depend on resolver order
         return f"[{first}]" if first.version == 6 else str(first)
+
+    def _source(self, origin: str, allowed: dict[str, ResourceSource], hop: int) -> ResourceSource | None:
+        source = allowed.get(origin)
+        if source is not None:
+            return source
+        faults = self.config.faults
+        if "no-origin-allowlist" in faults or ("unchecked-redirects" in faults and hop > 0):
+            # deliberate defect: treat an origin that is not configured as allowed
+            return ResourceSource(origin=origin, allow_internal=True, allow_http=True)
+        return None
 
     def fetch(
         self,
@@ -172,28 +187,28 @@ class Fetcher:
         asserted_mime: str | None,
         textual: bool,
         max_bytes: int,
-        forward_token: str | None = None,
-        unchecked_redirects: bool = False,
+        sender_token: str | None = None,
     ) -> tuple[bytes, str]:
         """Download one representation. Returns (bytes, Content-Type of the response).
 
-        ``forward_token`` and ``unchecked_redirects`` exist only for the deliberate
-        defects of the meta-test.
+        ``sender_token`` is the bearer token of the handoff request. It is only
+        ever used by the deliberate defect "forward-sender-token".
         """
         config = self.config
         deadline = time.monotonic() + config.fetch_total_timeout
+        if "no-total-timeout" in config.faults:
+            deadline = float("inf")  # deliberate defect: only the timeout per read is left
         timeout = httpx.Timeout(config.fetch_connect_timeout)
         current = url
         with self._slots, httpx.Client(verify=self._ssl, timeout=timeout, follow_redirects=False, trust_env=False) as client:
             for hop in range(config.fetch_max_redirects + 1):
+                if time.monotonic() > deadline:
+                    raise _fetch_problem(504, "resource-timeout", f"{where}: the download took too long")
                 try:
                     checked = check_remote_url(current, allow_http=True)
                 except URLRuleError:
                     raise _fetch_problem(502, "resource-redirect-rejected", f"{where}: a redirect target breaks the URL rules") from None
-                source = allowed.get(checked.origin.serialize())
-                if unchecked_redirects and hop > 0:  # deliberate defect: trust every redirect target
-                    source = ResourceSource(origin=checked.origin.serialize(), allow_internal=True, allow_http=True,
-                                            token=next(iter(allowed.values())).token if allowed else None)
+                source = self._source(checked.origin.serialize(), allowed, hop)
                 if source is None or (checked.origin.scheme == "http" and not source.allow_http):
                     raise _fetch_problem(
                         502, "resource-redirect-rejected", f"{where}: a redirect points to an origin that is not allowed"
@@ -202,7 +217,9 @@ class Fetcher:
                 address = self._resolve(checked.origin.host, checked.origin.port, source, where)
                 pinned = urlunsplit((parts.scheme, f"{address}:{checked.origin.port}", parts.path or "/", parts.query, ""))
                 headers = {"Host": parts.netloc, "Accept": "*/*", "Accept-Encoding": "gzip, deflate, identity"}
-                token = forward_token if forward_token is not None else source.token
+                token = source.token
+                if "forward-sender-token" in config.faults:
+                    token = sender_token  # deliberate defect
                 if token:
                     headers["Authorization"] = f"Bearer {token}"
                 extensions = {"sni_hostname": checked.origin.host.strip("[]")} if parts.scheme == "https" else {}
@@ -242,9 +259,11 @@ class Fetcher:
         if not media_type:
             raise _fetch_problem(502, "resource-media-type-mismatch", f"{where}: the response has no Content-Type")
         if asserted_mime is not None and _media(asserted_mime) != _media(media_type):
-            raise _fetch_problem(
-                502, "resource-media-type-mismatch", f"{where}: the response media type differs from the asserted one"
-            )
+            if "trust-asserted-media-type" not in self.config.faults:
+                raise _fetch_problem(
+                    502, "resource-media-type-mismatch", f"{where}: the response media type differs from the asserted one"
+                )
+            media_type = asserted_mime  # deliberate defect: believe the sender, not the response
         if textual and not _TEXTUAL.fullmatch(_media(media_type)):
             raise _fetch_problem(502, "resource-media-type-mismatch", f"{where}: a text representation is not textual")
         chunks: list[bytes] = []
@@ -262,9 +281,9 @@ class Fetcher:
         return b"".join(chunks), media_type
 
 
-def lenient_b64decode(data: str) -> bytes:
-    """What a careless receiver does: drop invalid characters, guess the padding."""
-    cleaned = "".join(c for c in data if c.isalnum() or c in "+/")
+def _careless_b64decode(data: str) -> bytes:
+    """Deliberate defect "lenient-base64": drop invalid characters and guess the padding."""
+    cleaned = "".join(c for c in data if c.isascii() and (c.isalnum() or c in "+/"))
     try:
         return base64.b64decode(cleaned + "=" * (-len(cleaned) % 4))
     except (binascii.Error, ValueError):
@@ -274,34 +293,30 @@ def lenient_b64decode(data: str) -> bytes:
 def materialize(
     resources: list[HandoffResource],
     *,
-    max_per_resource: int,
-    max_total: int,
+    config: ReceiverConfig,
     fetcher: Fetcher | None = None,
     allowed: dict[str, ResourceSource] | None = None,
-    keep_valid: bool = False,
-    lenient_base64: bool = False,
-    drop_failed: bool = False,
-    forward_token: str | None = None,
-    unchecked_redirects: bool = False,
-    unlimited: bool = False,
+    sender_token: str | None = None,
 ) -> list[MaterializedResource]:
     """Decode or download every representation and enforce size limits, all or nothing.
 
-    ``keep_valid`` is the alternative reading of "required remote representation"
-    (8.6): when one representation of a resource fails but the other one is fine,
-    keep the resource with the representation that worked. The remaining flags
-    are deliberate defects for the meta-test.
+    With ``representation_failure = "keep-valid"`` (the other reading of "required
+    remote representation" in 8.6) a resource survives when one of its two
+    representations fails and the other one is fine.
     """
+    faults = config.faults
+    unlimited = "no-size-limit" in faults  # deliberate defect
+    max_per_resource = (1 << 62) if unlimited else config.max_decoded_bytes_per_resource
+    max_total = (1 << 62) if unlimited else config.max_decoded_bytes_total
     out: list[MaterializedResource] = []
     total = 0
-    fetch_limit = (1 << 62) if unlimited else max_per_resource
 
     def remote(rep: RemoteContent, where: str, textual: bool) -> tuple[bytes, str]:
         if fetcher is None or allowed is None:
             raise Problem(422, "remote-resources-unsupported", "Remote resources not supported")
         return fetcher.fetch(
             rep.url, allowed=allowed, where=where, asserted_mime=rep.mime_type, textual=textual,
-            max_bytes=fetch_limit, forward_token=forward_token, unchecked_redirects=unchecked_redirects,
+            max_bytes=max_per_resource, sender_token=sender_token,
         )
 
     for index, resource in enumerate(resources):
@@ -310,8 +325,11 @@ def materialize(
         blob_mime = text_mime = None
         failures: list[Problem] = []
         if isinstance(resource.blob, InlineBlobContent):
-            blob_data = lenient_b64decode(resource.blob.data) if lenient_base64 else resource.blob.decoded()
             blob_mime = resource.blob.mime_type
+            if "lenient-base64" in faults:
+                blob_data = _careless_b64decode(resource.blob.data)
+            else:
+                blob_data = resource.blob.decoded()
         elif isinstance(resource.blob, RemoteContent):
             try:
                 blob_data, blob_mime = remote(resource.blob, f"context.resources[{index}].blob", False)
@@ -333,9 +351,9 @@ def materialize(
                 text_mime = None
                 failures.append(problem)
         if failures:
-            if keep_valid and (blob_data is not None or text_data is not None):
+            if config.representation_failure == "keep-valid" and (blob_data is not None or text_data is not None):
                 pass  # keep the representation that worked
-            elif drop_failed:
+            elif "partial-resources" in faults:
                 continue  # deliberate defect: silently store a partial resource set
             else:
                 raise failures[0]
