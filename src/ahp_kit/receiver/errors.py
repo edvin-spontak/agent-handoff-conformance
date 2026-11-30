@@ -11,7 +11,7 @@ from typing import Any
 
 from starlette.responses import JSONResponse
 
-PROBLEM_BASE = "tag:ahp-conformance-kit,2026:problem/"
+PROBLEM_BASE = "tag:agent-handoff-conformance,2026:problem/"
 
 
 class Problem(Exception):

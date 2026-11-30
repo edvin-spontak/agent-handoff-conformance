@@ -36,7 +36,7 @@ class DevCA:
         if persistent and self.ca_path.exists() and key_path.exists():
             self._ca = trustme.CA.from_pem(self.ca_path.read_bytes(), key_path.read_bytes())
             return
-        self._ca = trustme.CA(organization_name="ahp-conformance-kit throwaway test CA")
+        self._ca = trustme.CA(organization_name="agent-handoff-conformance throwaway test CA")
         self._ca.cert_pem.write_to_path(str(self.ca_path))
         if persistent:
             self._ca.private_key_pem.write_to_path(str(key_path))

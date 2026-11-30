@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ahp-conformance-kit"
+name = "agent-handoff-conformance"
 version = "0.1.0"
 description = "Unofficial conformance tests and a small reference receiver and sender for the Agent Handoff Protocol (AHP) v1."
 readme = "README.md"

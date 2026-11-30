@@ -1,6 +1,6 @@
 {
   "tool": {
-    "name": "ahp-conformance-kit",
+    "name": "agent-handoff-conformance",
     "version": "0.1.0",
     "unofficial": true
   },
@@ -11,14 +11,14 @@
   },
   "target": {
     "name": "reference receiver",
-    "discovery_origin": "https://127.0.0.1:61381",
+    "discovery_origin": "https://127.0.0.1:65390",
     "inspection_endpoint": true
   },
   "sender": {
     "name": "reference sender"
   },
-  "started_at": "2026-11-30T20:45:32Z",
-  "duration_seconds": 9.0,
+  "started_at": "2026-11-30T21:32:56Z",
+  "duration_seconds": 8.75,
   "summary": {
     "PASS": 122,
     "FAIL": 0,
@@ -701,7 +701,7 @@
           }
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.032
     },
     {
       "id": "R-DISC-02",
@@ -768,7 +768,7 @@
           }
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.015
     },
     {
       "id": "R-MIN-01",
@@ -799,10 +799,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "e63bcc22-28f3-4ad3-ba0a-d502ec81beab",
+            "Handoff-Thread-Id": "14843d96-3ed3-426b-a116-169aba14b21f",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "bb581870-6762-4941-ae80-2d718f2270d6",
+            "Idempotency-Key": "94fd5d37-c6d7-4948-b664-c8b31ff0a3ba",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -811,10 +811,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.109
+      "duration_seconds": 0.078
     },
     {
       "id": "R-MIN-02",
@@ -832,10 +832,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "f4987643-7dc0-4aa9-b4a8-9800d6ced0ba",
+            "Handoff-Thread-Id": "0799954b-468f-4ee8-8d70-933f41814d2a",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "1701617d-e77a-49a0-8813-4b7e026fb800",
+            "Idempotency-Key": "0cd4a7cc-b5b9-4020-984a-5aa7e281e2ec",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -844,10 +844,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-MIN-03",
@@ -865,10 +865,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "6c28cef7-a803-488e-bc16-58cdbacbb3e8",
+            "Handoff-Thread-Id": "b38783a2-11d8-44d5-9773-957ebce1b3b8",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "1d4a57a0-49e6-4adc-a4a8-0c34f5a9df00",
+            "Idempotency-Key": "4f34a846-b5af-45bc-88f7-8a6306c23ce2",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -877,7 +877,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.016
@@ -898,10 +898,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "86ad7899-734b-417d-ad08-f8401fdf9874",
+            "Handoff-Thread-Id": "0f50120a-ed6d-4dd5-90a4-3d77b532dfd2",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "81cb9b2f-59ca-46fb-b353-c9546060b4c3",
+            "Idempotency-Key": "0e0a24ad-ce02-46bb-8244-274e4dbc1fcd",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -910,7 +910,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.015
@@ -931,10 +931,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "ae02acd6-d911-4ad1-8848-8b60570fd761",
+            "Handoff-Thread-Id": "cb7fa670-5f88-468d-a4df-a41d98989f7c",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "7592e098-8ea8-4ebe-9946-9308e471bc18",
+            "Idempotency-Key": "31cd0f1e-d02d-4ea1-bdb3-5f651cdd8cf3",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -943,10 +943,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.0
     },
     {
       "id": "R-CONV-03",
@@ -964,10 +964,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "d6a57285-2455-4631-adc6-8e60017ceb84",
+            "Handoff-Thread-Id": "81181eb2-66c7-4f20-a218-f4e503e49f66",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "4d4da9fb-b8d3-4466-b4c2-3641406d00ba",
+            "Idempotency-Key": "d5e69356-4329-4b43-a947-b8ae68bbf118",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -976,7 +976,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.016
@@ -999,10 +999,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "ba961331-a3d5-46db-8fdf-f69ea051266d",
+            "Handoff-Thread-Id": "36847a06-d79c-41c7-be56-e5af11bb025c",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "bcebad9e-fc30-4f11-bcbf-9c6bba69b7e4",
+            "Idempotency-Key": "50cd5e2e-088d-42ca-ac21-ba1d331f8e98",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1011,10 +1011,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.031
     },
     {
       "id": "R-RES-02",
@@ -1032,10 +1032,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "4f9b2573-0e08-4392-b762-9c428eb1ecdb",
+            "Handoff-Thread-Id": "528e6302-264d-4c96-9e4c-41c0e09a8fb8",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "ba8298f9-b4f7-4af3-88e5-268cd9850886",
+            "Idempotency-Key": "e4dc9d47-519b-4666-bb1f-8b84abc4f682",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1044,7 +1044,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.016
@@ -1067,10 +1067,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "603dce12-9a87-450e-8598-12e1fdda6370",
+            "Handoff-Thread-Id": "9a549f8e-6919-4f86-ae8a-3f9be334dc9e",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "0885240f-d3db-4ca2-b5f1-179276b92124",
+            "Idempotency-Key": "e8a7bac2-eecc-4509-ac96-da0f020d41a2",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1079,10 +1079,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.0
     },
     {
       "id": "R-RES-03[line-break]",
@@ -1102,10 +1102,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "e06a444c-84a8-42d0-9ba7-716268e77dba",
+            "Handoff-Thread-Id": "a2905a04-c7f4-4f58-a869-1a13c0c5c46d",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "f073eed9-f8ac-42d7-8b8d-4aa2b802d0aa",
+            "Idempotency-Key": "b778b995-3d42-4e6b-a1e6-178d9e91d0f7",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1114,7 +1114,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.015
@@ -1137,10 +1137,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "cc55b52b-c028-4b75-9832-4df8a08ac04f",
+            "Handoff-Thread-Id": "6a83a213-9c1a-4dc5-a2fa-5429d2477572",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "9f2272e2-573b-4c8b-b63e-de97f5fb66dd",
+            "Idempotency-Key": "f659bb1f-54f7-4a86-92bc-197d5cb9b491",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1149,7 +1149,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.0
@@ -1172,10 +1172,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "b50be854-e79e-4e9d-992c-d4437d3fa968",
+            "Handoff-Thread-Id": "5c656cf9-27b1-453f-a390-13711b8a34f9",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "a52bab16-b69c-41f6-9fa9-380fe85b165b",
+            "Idempotency-Key": "d9ee021a-d573-4c46-bcf0-29a626aa3aef",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1184,7 +1184,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.016
@@ -1207,10 +1207,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "b5a88c38-4209-4e74-b678-e73ec2df8811",
+            "Handoff-Thread-Id": "d10c383e-fcba-4b5e-8ede-c2146f9c6c01",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "02ce3132-8eb9-4fd1-bf99-f1c2c7b7ccc7",
+            "Idempotency-Key": "9765f4ad-4cc7-48dd-979c-e0054e95b8e1",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1219,10 +1219,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-RES-10",
@@ -1240,10 +1240,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "15d81249-c30f-4611-8da9-309633370d28",
+            "Handoff-Thread-Id": "79cafcbc-e564-4241-ab68-8889d8861a5f",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "01a6c9e0-cbf4-451c-ba5e-3325312d78f0",
+            "Idempotency-Key": "f8328eee-0f6c-4de9-bb32-18cb93fdc0ad",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1252,10 +1252,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.0
     },
     {
       "id": "R-RES-04",
@@ -1275,10 +1275,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "a665594b-36e4-450c-8445-1c9e41f307fd",
+            "Handoff-Thread-Id": "67d50c11-0875-4206-bbcb-b0288feb9e89",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "935ac3b9-8c6c-4964-b872-eece29995229",
+            "Idempotency-Key": "1cea8f96-be6f-418b-9c1f-bcb63ea89741",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1287,10 +1287,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.015
     },
     {
       "id": "R-RES-05",
@@ -1308,10 +1308,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "aad23770-5dbc-4f6b-b169-012b269b5318",
+            "Handoff-Thread-Id": "fd497403-72f0-424c-b709-d63ea67b3028",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "55e9c2c2-2e41-41b1-9e8d-fe1050efc4ad",
+            "Idempotency-Key": "f1829044-61bb-4aa7-97ed-d2cdab4c5588",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1320,7 +1320,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.016
@@ -1339,10 +1339,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "c8b97dcc-c405-492f-8634-9b1c064ae6dd",
+            "Handoff-Thread-Id": "d15dbc45-8366-4542-a457-73a8fcc411ec",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "0e39c35c-728f-473e-ab9d-794587d5720c",
+            "Idempotency-Key": "a61b956f-aecc-4a4a-ac42-89e7c4454781",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1351,10 +1351,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-RES-07",
@@ -1370,10 +1370,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "545fe606-bb29-40a9-8fb6-b7d7b717db81",
+            "Handoff-Thread-Id": "a002c077-6856-443d-84ff-d518a40dafab",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "978eaec4-5403-46e4-af73-2cd88e8a2dfe",
+            "Idempotency-Key": "fdf11d97-2eae-41d7-b9a1-5e8102f4a739",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1382,10 +1382,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.0
     },
     {
       "id": "R-RES-08",
@@ -1401,10 +1401,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "6e45c6fc-023d-4724-9458-19c8b36cbf6a",
+            "Handoff-Thread-Id": "90e162b6-c9cc-41a9-99a9-2b8c39ddaa38",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "15515884-26de-47ba-a261-8dcade018d98",
+            "Idempotency-Key": "2d42e02f-9fc8-4b6c-a095-b30ca218112f",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1413,10 +1413,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.015
     },
     {
       "id": "R-RES-09",
@@ -1432,10 +1432,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "071cfede-827b-4830-ac28-c31219c3f942",
+            "Handoff-Thread-Id": "05aa6cd1-a099-44a9-83c8-85e7f623669f",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "95da310a-e2d4-49f1-9929-01962641fde4",
+            "Idempotency-Key": "e05abcd8-e88d-4330-b3e9-ed0361fa1cd9",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1444,10 +1444,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-IDEM-01",
@@ -1467,10 +1467,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "621372ca-d4ce-44c4-bed3-5528b1e4c5da",
+            "Handoff-Thread-Id": "5edbcd5a-b75e-4918-975c-34ad683cef9a",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "e7850eb9-0dd3-4b0f-bb9e-ea2fd7fb7092",
+            "Idempotency-Key": "4ca7cf38-57ef-49be-af1f-d63a5d444853",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1479,10 +1479,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "621372ca-d4ce-44c4-bed3-5528b1e4c5da",
+            "Handoff-Thread-Id": "5edbcd5a-b75e-4918-975c-34ad683cef9a",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "e7850eb9-0dd3-4b0f-bb9e-ea2fd7fb7092",
+            "Idempotency-Key": "4ca7cf38-57ef-49be-af1f-d63a5d444853",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1491,15 +1491,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "621372ca-d4ce-44c4-bed3-5528b1e4c5da",
+            "Handoff-Thread-Id": "5edbcd5a-b75e-4918-975c-34ad683cef9a",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "e7850eb9-0dd3-4b0f-bb9e-ea2fd7fb7092",
+            "Idempotency-Key": "4ca7cf38-57ef-49be-af1f-d63a5d444853",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1508,10 +1508,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.547
+      "duration_seconds": 0.515
     },
     {
       "id": "R-IDEM-02",
@@ -1531,10 +1531,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1543,15 +1543,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1560,15 +1560,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1577,15 +1577,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1594,15 +1594,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1611,15 +1611,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1628,15 +1628,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1645,15 +1645,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1662,15 +1662,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1679,15 +1679,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "918febf5-0749-4f0c-8e8a-50ca9344d677",
+            "Handoff-Thread-Id": "425ec4fb-b80d-4a79-b46c-3c2ca22245af",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "930ab844-7da3-4fac-ba2a-a15e4e7e3893",
+            "Idempotency-Key": "540bdfee-14d7-4256-82a7-f99ab9b8ce17",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1696,10 +1696,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.234
+      "duration_seconds": 0.063
     },
     {
       "id": "R-IDEM-03",
@@ -1719,10 +1719,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "a2ae4082-747f-444d-aa66-2ff29de09e12",
+            "Handoff-Thread-Id": "d02e6ff1-c1dd-4dc4-b2b8-fc8c2aea19b6",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "ee1cb182-8fb7-4570-876c-5ef3fd57bde1",
+            "Idempotency-Key": "efbba387-b4c1-45df-84d2-cb1999d110ad",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1731,15 +1731,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "a2ae4082-747f-444d-aa66-2ff29de09e12",
+            "Handoff-Thread-Id": "d02e6ff1-c1dd-4dc4-b2b8-fc8c2aea19b6",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "ee1cb182-8fb7-4570-876c-5ef3fd57bde1",
+            "Idempotency-Key": "efbba387-b4c1-45df-84d2-cb1999d110ad",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1748,10 +1748,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.031
     },
     {
       "id": "R-IDEM-10",
@@ -1769,10 +1769,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "d5cc1b02-2978-40fe-9e7d-c33c669c3c5a",
+            "Handoff-Thread-Id": "1f370f84-dffe-4e9f-b07b-859ba31d8b23",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "4d60c022-2ef5-4729-aca1-48cd2c2049d4",
+            "Idempotency-Key": "558a1a3a-5ee9-4ea1-8c88-940ec60c8fac",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1781,15 +1781,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "d5cc1b02-2978-40fe-9e7d-c33c669c3c5a",
+            "Handoff-Thread-Id": "1f370f84-dffe-4e9f-b07b-859ba31d8b23",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "4d60c022-2ef5-4729-aca1-48cd2c2049d4",
+            "Idempotency-Key": "558a1a3a-5ee9-4ea1-8c88-940ec60c8fac",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1798,10 +1798,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.016
     },
     {
       "id": "R-IDEM-04",
@@ -1821,10 +1821,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "c41050ad-3d55-4080-b160-6a4547d77982",
+            "Handoff-Thread-Id": "45d48359-b9a1-4096-a1c7-ad722a9233be",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "965dd60a-a0d9-476e-9684-d23ec2bbc0b5",
+            "Idempotency-Key": "bed82870-0e6f-4f97-b26a-e77b92295a12",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1833,15 +1833,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "c41050ad-3d55-4080-b160-6a4547d77982",
+            "Handoff-Thread-Id": "45d48359-b9a1-4096-a1c7-ad722a9233be",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "965dd60a-a0d9-476e-9684-d23ec2bbc0b5",
+            "Idempotency-Key": "bed82870-0e6f-4f97-b26a-e77b92295a12",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1850,10 +1850,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/idempotency-key-reused"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/idempotency-key-reused"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.015
     },
     {
       "id": "R-IDEM-05",
@@ -1871,10 +1871,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "224d3f79-d5c0-40e6-9d86-e94803548629",
+            "Handoff-Thread-Id": "283ea9d3-50d5-45ee-97c7-1ae0bc487ab9",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "0b3273e7-8bd8-426b-b850-2751af81bbd4",
+            "Idempotency-Key": "81078a4e-f301-4495-bdea-bb585809837d",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1883,15 +1883,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "224d3f79-d5c0-40e6-9d86-e94803548629",
+            "Handoff-Thread-Id": "283ea9d3-50d5-45ee-97c7-1ae0bc487ab9",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "0b3273e7-8bd8-426b-b850-2751af81bbd4",
+            "Idempotency-Key": "81078a4e-f301-4495-bdea-bb585809837d",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1900,10 +1900,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/idempotency-key-reused"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/idempotency-key-reused"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.032
     },
     {
       "id": "R-IDEM-06",
@@ -1921,10 +1921,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "092aa60b-8cf5-4003-842d-c618c1460620",
+            "Handoff-Thread-Id": "99e0710e-66d2-47bf-a993-7a685645f90b",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "0b95446c-05a0-4963-87fa-024d16bac71e",
+            "Idempotency-Key": "beaf331b-c2e4-4ac6-a5d5-e24f1af1cebe",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1933,15 +1933,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "38f50677-40d3-42b3-a7c7-3bd7f70e79a7",
+            "Handoff-Thread-Id": "2f566f82-acfe-43dd-a31e-37315f87c364",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "0b95446c-05a0-4963-87fa-024d16bac71e",
+            "Idempotency-Key": "beaf331b-c2e4-4ac6-a5d5-e24f1af1cebe",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1950,10 +1950,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/idempotency-key-reused"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/idempotency-key-reused"
         }
       ],
-      "duration_seconds": 0.032
+      "duration_seconds": 0.015
     },
     {
       "id": "R-IDEM-07[key-order-and-whitespace]",
@@ -1971,10 +1971,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "ab6712f6-c079-4cae-9aa3-618ec8082990",
+            "Handoff-Thread-Id": "db43afcd-50f3-4aa8-9c9f-b2174ce72d28",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "336dfa25-1cf2-4a61-8ce1-4a91e3ad310e",
+            "Idempotency-Key": "f6e35e8e-229b-493b-a690-bb5f5bfa0730",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -1983,15 +1983,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "ab6712f6-c079-4cae-9aa3-618ec8082990",
+            "Handoff-Thread-Id": "db43afcd-50f3-4aa8-9c9f-b2174ce72d28",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "336dfa25-1cf2-4a61-8ce1-4a91e3ad310e",
+            "Idempotency-Key": "f6e35e8e-229b-493b-a690-bb5f5bfa0730",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2000,10 +2000,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.032
     },
     {
       "id": "R-IDEM-07[content-single-instead-of-array]",
@@ -2021,10 +2021,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "d908b4cd-4cc8-4ad6-8100-85050fe73c24",
+            "Handoff-Thread-Id": "59a9ad85-fdec-4120-be00-88030e2e950c",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "09eaeecc-9a60-4144-84ac-30b739b91b94",
+            "Idempotency-Key": "52bbe86c-c8de-428b-bb3b-97ff3c8575f8",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2033,15 +2033,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "d908b4cd-4cc8-4ad6-8100-85050fe73c24",
+            "Handoff-Thread-Id": "59a9ad85-fdec-4120-be00-88030e2e950c",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "09eaeecc-9a60-4144-84ac-30b739b91b94",
+            "Idempotency-Key": "52bbe86c-c8de-428b-bb3b-97ff3c8575f8",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2050,10 +2050,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.015
     },
     {
       "id": "R-IDEM-07[added-unknown-member]",
@@ -2071,10 +2071,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "0871cfd3-10cf-4cc1-94b2-a201b343951c",
+            "Handoff-Thread-Id": "383971d9-d191-4369-a74a-de0e46ed344c",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "15a8377e-2b68-4eb1-aa70-9e18e9de03c0",
+            "Idempotency-Key": "1cc66645-559e-42fe-9419-a4795f0159e4",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2083,15 +2083,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "0871cfd3-10cf-4cc1-94b2-a201b343951c",
+            "Handoff-Thread-Id": "383971d9-d191-4369-a74a-de0e46ed344c",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "15a8377e-2b68-4eb1-aa70-9e18e9de03c0",
+            "Idempotency-Key": "1cc66645-559e-42fe-9419-a4795f0159e4",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2100,7 +2100,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.016
@@ -2121,10 +2121,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "bf67c7ca-2cb6-4500-ba46-1b6ebb5fd9f4",
+            "Handoff-Thread-Id": "54623884-3f8b-4661-846a-c56fb2f29a0b",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "ee52bb16-0251-4c47-8ba6-06a0d3470637",
+            "Idempotency-Key": "75501def-40b1-4944-b243-8e2bcaf53574",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2133,15 +2133,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "bf67c7ca-2cb6-4500-ba46-1b6ebb5fd9f4",
+            "Handoff-Thread-Id": "54623884-3f8b-4661-846a-c56fb2f29a0b",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "ee52bb16-0251-4c47-8ba6-06a0d3470637",
+            "Idempotency-Key": "75501def-40b1-4944-b243-8e2bcaf53574",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2150,10 +2150,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.016
     },
     {
       "id": "R-IDEM-07[null-member-omitted]",
@@ -2171,10 +2171,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "6f9cc41c-92bc-49e4-8324-d0d8b685e636",
+            "Handoff-Thread-Id": "a59ec056-bbea-4b14-8c51-b4d41bd19eef",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "d9334fa7-856f-4597-b87b-abad72b9c45e",
+            "Idempotency-Key": "1425344f-30e9-4ffa-8b32-aaabb808e366",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2183,15 +2183,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "6f9cc41c-92bc-49e4-8324-d0d8b685e636",
+            "Handoff-Thread-Id": "a59ec056-bbea-4b14-8c51-b4d41bd19eef",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "d9334fa7-856f-4597-b87b-abad72b9c45e",
+            "Idempotency-Key": "1425344f-30e9-4ffa-8b32-aaabb808e366",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2200,10 +2200,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.031
     },
     {
       "id": "R-IDEM-08",
@@ -2221,10 +2221,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "5cc4e5b8-0237-42e9-a23a-c4bf03fd7741",
+            "Handoff-Thread-Id": "d9876cb6-19cb-4fcd-a946-0ddb4bca91a0",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "a412afa5-14fd-4356-bdf5-b4fa53c41c5b",
+            "Idempotency-Key": "2aa43b89-6940-4603-95b2-c1afc710f1cb",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2233,15 +2233,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "5cc4e5b8-0237-42e9-a23a-c4bf03fd7741",
+            "Handoff-Thread-Id": "d9876cb6-19cb-4fcd-a946-0ddb4bca91a0",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "A412AFA5-14FD-4356-BDF5-B4FA53C41C5B",
+            "Idempotency-Key": "2AA43B89-6940-4603-95B2-C1AFC710F1CB",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2250,7 +2250,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.016
@@ -2269,10 +2269,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "901acccb-88db-436b-990c-afef509c38ac",
+            "Handoff-Thread-Id": "0a814917-8c3d-4d3c-ae6b-52a283d8fc0e",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "3d8d7e8f-1be4-43ce-8666-56b68e91c072",
+            "Idempotency-Key": "2aebe85f-93ca-49f4-8e3c-419ec6f7bb45",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2281,15 +2281,15 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "901acccb-88db-436b-990c-afef509c38ac",
+            "Handoff-Thread-Id": "0a814917-8c3d-4d3c-ae6b-52a283d8fc0e",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "3d8d7e8f-1be4-43ce-8666-56b68e91c072",
+            "Idempotency-Key": "2aebe85f-93ca-49f4-8e3c-419ec6f7bb45",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2298,10 +2298,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.016
     },
     {
       "id": "R-THR-01",
@@ -2321,10 +2321,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "38da329f-e275-4391-97aa-f180d88fe0a1",
+            "Handoff-Thread-Id": "1c04a779-8c5c-4e62-8ef2-0e31d260bbf9",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "657fb60b-9255-493c-95b0-e679fd9da861",
+            "Idempotency-Key": "e08e1242-eed5-4a54-9130-4070cf39c63d",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2333,15 +2333,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "38da329f-e275-4391-97aa-f180d88fe0a1",
+            "Handoff-Thread-Id": "1c04a779-8c5c-4e62-8ef2-0e31d260bbf9",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "60ff2257-7237-45c6-9301-3766a2b931a6",
+            "Idempotency-Key": "7398e413-0735-4a88-9efd-f3decc550cfd",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2350,7 +2350,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.031
@@ -2373,10 +2373,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "af43a61a-ae20-47b3-b89a-98a343437fb3",
+            "Handoff-Thread-Id": "565b4e43-ab76-4076-8230-5e4e0972f3e2",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "15f6694a-7340-4258-9098-4b8aede67d20",
+            "Idempotency-Key": "373a470c-0bd6-4636-afe6-2eef81220259",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2385,15 +2385,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "af43a61a-ae20-47b3-b89a-98a343437fb3",
+            "Handoff-Thread-Id": "565b4e43-ab76-4076-8230-5e4e0972f3e2",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "201748af-4371-46d6-945f-a646e5e487f1",
+            "Idempotency-Key": "0f099fb7-d2d4-4e3c-aad2-2d6130074f1e",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2402,10 +2402,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.032
+      "duration_seconds": 0.031
     },
     {
       "id": "R-ISO-02",
@@ -2423,10 +2423,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "2fbd312e-6f41-4b04-ae42-a5a876a7f548",
+            "Handoff-Thread-Id": "77336a48-ecf0-4b3e-acca-4812017f3060",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "a845cf8d-33e0-45d5-b28e-79e30925e1b4",
+            "Idempotency-Key": "c207d8b7-9f63-49d7-b800-fdbab178ccda",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2435,15 +2435,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "2fbd312e-6f41-4b04-ae42-a5a876a7f548",
+            "Handoff-Thread-Id": "77336a48-ecf0-4b3e-acca-4812017f3060",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "a845cf8d-33e0-45d5-b28e-79e30925e1b4",
+            "Idempotency-Key": "c207d8b7-9f63-49d7-b800-fdbab178ccda",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2452,7 +2452,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.031
@@ -2473,10 +2473,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "9d747526-d53a-4c94-a1d7-f9041c32441a",
+            "Handoff-Thread-Id": "4e8b1771-ba6e-4afa-ab65-50cee22c1c31",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "9233c391-d681-4352-b316-2b9baffe66ad",
+            "Idempotency-Key": "054d9ec7-dc8e-4046-b803-81e662fb145b",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2485,15 +2485,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "9d747526-d53a-4c94-a1d7-f9041c32441a",
+            "Handoff-Thread-Id": "4e8b1771-ba6e-4afa-ab65-50cee22c1c31",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "9233c391-d681-4352-b316-2b9baffe66ad",
+            "Idempotency-Key": "054d9ec7-dc8e-4046-b803-81e662fb145b",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2502,10 +2502,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.032
     },
     {
       "id": "R-ISO-04",
@@ -2523,10 +2523,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "0ef6b291-8213-4a33-86a4-24508165f8c8",
+            "Handoff-Thread-Id": "9dd96d29-7bfb-476b-9981-17ea56c93c04",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "471a0b00-16d9-4040-93e9-eaab4c869f6f",
+            "Idempotency-Key": "687ee239-f81b-4c04-938f-14b60e09f34b",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2535,15 +2535,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "0ef6b291-8213-4a33-86a4-24508165f8c8",
+            "Handoff-Thread-Id": "9dd96d29-7bfb-476b-9981-17ea56c93c04",
             "Handoff-Client-Id": "xray-agent",
             "Handoff-Client-Origin": "https://xray.example",
-            "Idempotency-Key": "ed85b4fa-280c-495c-b664-30470ce352b8",
+            "Idempotency-Key": "3c588e46-4989-4326-90db-3446cb79808a",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2552,7 +2552,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.031
@@ -2573,10 +2573,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "250dc089-6c0f-4906-81d1-612012b1f35d",
+            "Handoff-Thread-Id": "df4c87d7-a36e-43a9-86e8-fbe754f544c6",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "2140fe4a-acbb-4a39-8c8b-ef361f2c3201",
+            "Idempotency-Key": "32c450c4-ff93-4004-af8d-f2f04d66b011",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2585,15 +2585,15 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         },
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "9148a8c8-dd4e-42a8-a781-474554c05317",
+            "Handoff-Thread-Id": "efb82092-621b-46a2-8fb2-7ba0e2f6ff79",
             "Handoff-Client-Id": "xray-agent",
             "Handoff-Client-Origin": "https://xray.example",
-            "Idempotency-Key": "2140fe4a-acbb-4a39-8c8b-ef361f2c3201",
+            "Idempotency-Key": "32c450c4-ff93-4004-af8d-f2f04d66b011",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2602,10 +2602,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.032
+      "duration_seconds": 0.031
     },
     {
       "id": "R-ID-01",
@@ -2621,10 +2621,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "21d578e6-7676-474d-bb43-e81aee18f19c",
+            "Handoff-Thread-Id": "5f1ae87a-4d89-4a17-8b8d-c4c9591c6523",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "55fa9b08-fc64-4b7b-9733-58d5a63d269b",
+            "Idempotency-Key": "a51b83cc-46f7-46e4-84ce-33f1d4a0b70a",
             "Content-Type": "application/json",
             "Authorization": "<none>"
           },
@@ -2634,7 +2634,7 @@
             "www-authenticate": "Bearer realm=\"ahp\"",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unauthenticated"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unauthenticated"
         }
       ],
       "duration_seconds": 0.0
@@ -2657,10 +2657,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "07c58687-795f-4f0d-a05e-8326a29be455",
+            "Handoff-Thread-Id": "60163443-6698-4568-8fff-b20bef5cad09",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "c1e19c84-d2fd-4561-a641-7989fd229f52",
+            "Idempotency-Key": "af0e787d-3bc7-44fb-9451-afda745b3988",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2670,10 +2670,10 @@
             "www-authenticate": "Bearer realm=\"ahp\", error=\"invalid_token\"",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unauthenticated"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unauthenticated"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.016
     },
     {
       "id": "R-ID-03",
@@ -2689,10 +2689,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "cc71cd60-29b9-44e5-96e6-2e9719387b3a",
+            "Handoff-Thread-Id": "895ba6ab-e415-4696-b9d2-514a55fc4b7d",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "044264f2-e870-47d8-9d7c-28f90d0d6df9",
+            "Idempotency-Key": "fb56f5bb-4bb6-4378-95de-e36e2783f856",
             "Content-Type": "application/json",
             "Authorization": "<none>"
           },
@@ -2702,7 +2702,7 @@
             "www-authenticate": "Bearer realm=\"ahp\"",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unauthenticated"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unauthenticated"
         }
       ],
       "duration_seconds": 0.0
@@ -2725,10 +2725,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "00365c43-c38e-4e08-ad3a-038567930cc1",
+            "Handoff-Thread-Id": "d73b1100-bfb7-4642-9acc-3d8430cf07aa",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://attacker.example",
-            "Idempotency-Key": "12ebece2-65db-4c1f-91fc-23b72179afe6",
+            "Idempotency-Key": "062f422b-a26e-4cef-8525-630d75119ace",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2737,10 +2737,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unknown-client"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unknown-client"
         }
       ],
-      "duration_seconds": 0.032
+      "duration_seconds": 0.0
     },
     {
       "id": "R-ID-05",
@@ -2758,10 +2758,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "e4aebbbd-55d5-4d05-aef1-e6b7baa75b4b",
+            "Handoff-Thread-Id": "8545e982-3e03-407b-824f-126e420981d5",
             "Handoff-Client-Id": "synthetic-unknown-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "b7a9f2b1-e13f-4c20-8d98-cd2adcef44af",
+            "Idempotency-Key": "b74ddf48-8e57-4bef-bbb7-ea72c8b81c23",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2770,10 +2770,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unknown-client"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unknown-client"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.015
     },
     {
       "id": "R-ID-06",
@@ -2791,10 +2791,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "51f02250-d06f-4f9b-b728-64a01b76824b",
+            "Handoff-Thread-Id": "633e30c0-00d5-46e7-ae50-6a754264a170",
             "Handoff-Client-Id": "xray-agent",
             "Handoff-Client-Origin": "https://xray.example",
-            "Idempotency-Key": "a232db13-315e-4f0a-8e54-a6d20dabe051",
+            "Idempotency-Key": "caabc7c8-b430-4023-a1a6-9ee80394ef0e",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2803,10 +2803,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/client-binding-forbidden"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/client-binding-forbidden"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.016
     },
     {
       "id": "R-ID-07",
@@ -2824,10 +2824,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "af552bf1-d2b4-4ed2-a1f8-d6c9d0793754",
+            "Handoff-Thread-Id": "90c0d312-56a8-41a2-a00b-d2b82d4e2710",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://xray.example",
-            "Idempotency-Key": "92dd55ea-4462-4ebe-9745-fe05f8ef5952",
+            "Idempotency-Key": "0c2f1a24-5d32-4818-a167-c354db663471",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2836,10 +2836,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/client-binding-forbidden"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/client-binding-forbidden"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.0
     },
     {
       "id": "R-ID-11[http-scheme]",
@@ -2857,10 +2857,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "262382b8-59f3-4e39-a889-6c5d8eeb350e",
+            "Handoff-Thread-Id": "a16d136c-68cd-4855-a8d4-1ae6e1d0a3e4",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "http://alpha.example",
-            "Idempotency-Key": "ffc6750a-3325-4e64-8344-b0b17d1137c9",
+            "Idempotency-Key": "93e369ce-40ab-40a6-b7a6-114784861573",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2869,10 +2869,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-ID-11[host-suffix]",
@@ -2890,10 +2890,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "ecf7e1b7-99ec-4bbc-b507-c896715f174c",
+            "Handoff-Thread-Id": "488eda77-8afc-4e57-ab70-bb0ecdf7a9bc",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example.attacker.example",
-            "Idempotency-Key": "8b31506e-4f71-4235-a7de-6fe20b5b8d1e",
+            "Idempotency-Key": "d6f65992-9c25-4a11-b471-537fa481fa6c",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2902,7 +2902,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unknown-client"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unknown-client"
         }
       ],
       "duration_seconds": 0.015
@@ -2923,10 +2923,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "7370f388-e444-49db-ab01-24759f1d4137",
+            "Handoff-Thread-Id": "2e11df2c-8020-45cd-aa73-898286455a02",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example@attacker.example",
-            "Idempotency-Key": "2725eda2-92b4-44b2-9f4c-703a8859f61f",
+            "Idempotency-Key": "8e81e62a-23de-4e9d-a5e1-16add86a8a1a",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2935,7 +2935,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
       "duration_seconds": 0.0
@@ -2956,10 +2956,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "94ce2364-8911-4304-861c-b42a44ec6f40",
+            "Handoff-Thread-Id": "9be8ff99-b4cd-4b11-a39f-6b9154282d94",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example:8443",
-            "Idempotency-Key": "9cd4ce48-c3ae-44dd-9d09-07dbc24f87c8",
+            "Idempotency-Key": "25e394c1-0cf2-4d66-ba00-1ebcdbba1d97",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -2968,7 +2968,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unknown-client"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unknown-client"
         }
       ],
       "duration_seconds": 0.016
@@ -2989,10 +2989,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "c625f573-c282-4694-ac60-d46cb51eecf7",
+            "Handoff-Thread-Id": "cd8c2333-c9f6-499f-84f5-bdb9cf5916bd",
             "Handoff-Client-Id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "4513c1fa-b61a-40d4-a977-3d3a595f11b4",
+            "Idempotency-Key": "fdb293ee-b387-48de-b58b-7a1137a5db30",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3001,7 +3001,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
       "duration_seconds": 0.0
@@ -3022,10 +3022,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "fc03c5e4-c03a-4201-9034-92d5a22f79a3",
+            "Handoff-Thread-Id": "65549fca-4cfb-4e51-801c-11f9a7c048ef",
             "Handoff-Client-Id": "alpha agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "285b3a64-8235-4d56-afc3-95622840bbe3",
+            "Idempotency-Key": "8373f7e8-4b67-4a0d-b5d1-42677ceba692",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3034,10 +3034,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.015
     },
     {
       "id": "R-ID-09[slash]",
@@ -3055,10 +3055,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "56cebce1-4850-4e13-a032-7b2e4a7e3fde",
+            "Handoff-Thread-Id": "565f9e8f-a6b9-4f11-8258-1e4848380be3",
             "Handoff-Client-Id": "alpha/agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "c7e700e4-7f90-4c01-b543-4877393631d3",
+            "Idempotency-Key": "b0129416-8865-4b84-9c0d-895a678f65b4",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3067,10 +3067,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.0
     },
     {
       "id": "R-ID-09[empty]",
@@ -3088,10 +3088,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "bdc69456-daa2-44ff-a03c-c766b6d5d2eb",
+            "Handoff-Thread-Id": "37493b78-1dd9-4796-8740-d3aedd2f1f43",
             "Handoff-Client-Id": "",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "a199a812-feee-4d42-8d6a-8bd7de53cfaf",
+            "Idempotency-Key": "5c0dddd3-5afa-4ae2-b902-c09ad109a770",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3100,7 +3100,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
       "duration_seconds": 0.016
@@ -3121,10 +3121,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "1c43234e-f607-4f81-b998-690d1dc9a1f3",
+            "Handoff-Thread-Id": "1bc7b5e8-2c20-4f3c-bc69-8c0421041257",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example/",
-            "Idempotency-Key": "533a03b5-d06a-4f7b-8cba-45c21a5fe5a7",
+            "Idempotency-Key": "26137f76-50ec-4b2b-b149-ba63b5eb4ec2",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3133,7 +3133,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
       "duration_seconds": 0.016
@@ -3154,10 +3154,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "4b5a5ca2-4981-4cc0-aa4f-7498e5d1c938",
+            "Handoff-Thread-Id": "0e75aa5e-89ea-4bd6-b58e-7f9b84f4bc4f",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example/app",
-            "Idempotency-Key": "6ea7373b-8a3f-47cc-8005-c011700d1c4d",
+            "Idempotency-Key": "127af146-4a89-493c-b73a-6f95058df320",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3166,10 +3166,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.0
     },
     {
       "id": "R-ID-08[query]",
@@ -3187,10 +3187,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "3621aaf9-7215-4378-a828-e3593b900e96",
+            "Handoff-Thread-Id": "93c48575-ab24-46d7-b8f2-03f25d103534",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example?x=1",
-            "Idempotency-Key": "2f327975-e338-40bc-960b-2481288f0a92",
+            "Idempotency-Key": "7d94f276-01df-47f7-b36f-3e0a55566724",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3199,10 +3199,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.015
     },
     {
       "id": "R-ID-08[user-information]",
@@ -3220,10 +3220,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "7e9e20e1-cab0-49b9-b767-b98eabe06afb",
+            "Handoff-Thread-Id": "1920a5e2-6440-49a2-a0c1-261f153aa7a8",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://user@alpha.example",
-            "Idempotency-Key": "20f1b13f-82f4-4af1-958e-77d9b7fdf74f",
+            "Idempotency-Key": "d6483979-9746-48e0-a29d-b89db9332d1a",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3232,7 +3232,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
       "duration_seconds": 0.0
@@ -3253,10 +3253,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "71848abd-77d8-4aba-b4b6-2685bfc0a687",
+            "Handoff-Thread-Id": "6a42af0d-5089-45f1-a586-9d666155f30d",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example:443",
-            "Idempotency-Key": "6e3f8bb3-5950-456e-8100-4a97f4cbcebf",
+            "Idempotency-Key": "487a1784-fadd-4e15-8a52-cc678abbd0b0",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3265,10 +3265,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.016
     },
     {
       "id": "R-ID-10[uppercase-host]",
@@ -3286,10 +3286,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "4549b74e-5af8-4f5e-910d-f80bab28aa63",
+            "Handoff-Thread-Id": "cb848a96-ee4e-4acb-82c6-19f83fccff22",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://ALPHA.EXAMPLE",
-            "Idempotency-Key": "2b2b83d9-2a21-4f0c-9059-dfd27a96525b",
+            "Idempotency-Key": "0fa0f582-ae99-4bcd-9439-627a42439930",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3298,7 +3298,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.016
@@ -3321,10 +3321,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "35a2710b-92f0-4ca3-b8e8-afa6e20fe26e",
+            "Handoff-Thread-Id": "a6ee248e-4483-4ccd-888d-50dfc3d34258",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "b5ba8632-636c-412d-ab25-12a7f392d950",
+            "Idempotency-Key": "a5dd6e5a-e8bb-4f01-a683-ef87041207cb",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3333,7 +3333,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unsupported-content-block"
         }
       ],
       "duration_seconds": 0.015
@@ -3356,10 +3356,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "c697aeac-f756-45ab-b0b6-d8a722b956ab",
+            "Handoff-Thread-Id": "7c7cfb2b-8b06-438e-943c-ae31fa83a03a",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "6d75b802-1ded-463f-bc72-2ca22c825265",
+            "Idempotency-Key": "333d18ba-f8f1-457b-a12d-94e64e311c16",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3368,7 +3368,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unsupported-content-block"
         }
       ],
       "duration_seconds": 0.0
@@ -3391,10 +3391,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "c3e0621b-3f63-461d-b6df-abcd2f71c22d",
+            "Handoff-Thread-Id": "2d4e6878-07f7-4075-901c-998d10d0cf52",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "aa57a1ea-eff5-476b-ae6f-e879e4fe4aea",
+            "Idempotency-Key": "4e7474a0-91a0-4de4-9af3-9912950dce81",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3403,7 +3403,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unsupported-content-block"
         }
       ],
       "duration_seconds": 0.016
@@ -3426,10 +3426,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "9c64d8f6-20eb-4add-95dc-eb77efdbc73a",
+            "Handoff-Thread-Id": "590190c1-14fa-4f0b-a7d3-be5737a659c2",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "f9f4d51b-c41d-4e90-ab53-a74e01ad312a",
+            "Idempotency-Key": "3e8e2c7d-bca7-47b5-8ccc-52df5de2a337",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3438,10 +3438,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unsupported-content-block"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.015
     },
     {
       "id": "R-MCP-02",
@@ -3461,10 +3461,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "e40a689b-e15f-477b-9c33-530d3ad493af",
+            "Handoff-Thread-Id": "47354462-54ff-4136-bb3a-f2fd2e5541eb",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "bd0fad6b-666b-4ac8-9de7-2fa8069a88e6",
+            "Idempotency-Key": "dadc8def-5c37-4779-9175-1fa35464cc67",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3473,10 +3473,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-content-block"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unsupported-content-block"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.0
     },
     {
       "id": "R-MCP-03[image]",
@@ -3555,7 +3555,7 @@
             "Handoff-Thread-Id": "synthetic thread",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "df0f9ee9-6e06-4b73-b414-24e02e04e2c7",
+            "Idempotency-Key": "1742704d-e942-4e3c-ab7c-fab1e24a169d",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3564,10 +3564,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.016
     },
     {
       "id": "R-HDR-01[too-long]",
@@ -3586,7 +3586,7 @@
             "Handoff-Thread-Id": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "ca2fbab9-debe-4d9e-9477-579ca7221a7c",
+            "Idempotency-Key": "53277ecb-5d6f-4fee-93d9-ac8d40e7ae5a",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3595,10 +3595,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.016
     },
     {
       "id": "R-HDR-01[tab]",
@@ -3617,7 +3617,7 @@
             "Handoff-Thread-Id": "synthetic\tthread",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "67b44aae-de2c-41f1-9775-029ee0064d48",
+            "Idempotency-Key": "29bc4363-694d-40a3-9f31-34d785228553",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3626,10 +3626,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.015
     },
     {
       "id": "R-HDR-02",
@@ -3648,7 +3648,7 @@
             "Handoff-Thread-Id": "!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~!#$%&'*+-.^_`|~",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "f913ca2d-3ede-4b87-b736-14a24f765052",
+            "Idempotency-Key": "b90a2ab1-e3c2-40ee-a092-f7aeb1efa960",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3657,7 +3657,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.016
@@ -3676,7 +3676,7 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "e097adf1-1c58-42a1-b5fe-9b1460db358d",
+            "Handoff-Thread-Id": "6c741bd9-77d1-4230-816d-ffa97ac975e8",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
             "Idempotency-Key": "synthetic-key-1",
@@ -3688,7 +3688,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
       "duration_seconds": 0.0
@@ -3707,7 +3707,7 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "c0882f5f-e60b-4427-b444-405087331a85",
+            "Handoff-Thread-Id": "24ba932c-a360-4838-a8f1-82815af0f638",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
             "Idempotency-Key": "\"2e6e1ec5-3f55-4e16-a4de-ef8d54154cce\"",
@@ -3719,10 +3719,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.016
     },
     {
       "id": "R-HDR-03[braces]",
@@ -3738,7 +3738,7 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "bd1076b0-5c77-42f9-a2cb-bb9f193c1527",
+            "Handoff-Thread-Id": "ea61d81d-1378-4966-b2b5-7c1e41f3081c",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
             "Idempotency-Key": "{2e6e1ec5-3f55-4e16-a4de-ef8d54154cce}",
@@ -3750,10 +3750,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.015
     },
     {
       "id": "R-HDR-04",
@@ -3769,7 +3769,7 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "921f9214-ea68-4a94-a0f5-3406b9862870",
+            "Handoff-Thread-Id": "fda517fa-ac13-4cd4-acb5-fe0a3e0dfca4",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
             "Content-Type": "application/json",
@@ -3780,10 +3780,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.0
     },
     {
       "id": "R-HDR-05[thread-id]",
@@ -3801,7 +3801,7 @@
           "request_headers": {
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "8329e9f4-fac1-440e-9ddd-ef07deac903a",
+            "Idempotency-Key": "f2224e28-2d1f-41bb-9f58-92f3047ebf09",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3810,10 +3810,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.031
     },
     {
       "id": "R-HDR-05[client-id]",
@@ -3829,9 +3829,9 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "ad5bb8cf-f970-491c-bac0-15c3974d3d3e",
+            "Handoff-Thread-Id": "d469a6f1-e905-4af2-9100-3956525a60d8",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "23b5f93e-6543-4477-9939-61dd87398d6e",
+            "Idempotency-Key": "3a2f5415-2989-44e5-a69d-ae475dddcb30",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3840,10 +3840,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.0
     },
     {
       "id": "R-HDR-05[client-origin]",
@@ -3859,9 +3859,9 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "9b58d3fc-a7ab-4484-9dad-155e7d45983a",
+            "Handoff-Thread-Id": "9f945051-1dfe-492b-9076-79561351f9ea",
             "Handoff-Client-Id": "alpha-agent",
-            "Idempotency-Key": "7128e004-4798-499f-8a83-dc1147e15169",
+            "Idempotency-Key": "579547c2-b9a3-475e-a18e-0db178b18492",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3870,10 +3870,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-header"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-header"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-BODY-01[missing-context]",
@@ -3889,10 +3889,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "073a84dc-c658-4adc-8b04-811d33972aa7",
+            "Handoff-Thread-Id": "e45caca7-85e7-407c-b7bb-db3bce66234b",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "6f185bfe-a6cc-4862-a4da-c875bfd0d66b",
+            "Idempotency-Key": "fdedf489-5a07-4283-b34f-65a3cb37e94b",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3901,7 +3901,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.016
@@ -3920,10 +3920,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "68cdf7d8-c7ba-4384-8d7a-c0c3bffd7c9f",
+            "Handoff-Thread-Id": "d96b7c4b-bee5-41ab-b2ea-2d1c5c34d5d1",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "75521f3c-a656-4d7d-9edb-87d3a4279261",
+            "Idempotency-Key": "89a8b1bf-c235-4940-9cc6-485a69da8854",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3932,7 +3932,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.015
@@ -3951,10 +3951,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "0e23ea6d-8456-4aaa-b7ee-c9bd5367d586",
+            "Handoff-Thread-Id": "16509bd5-d71b-46e0-a606-52fb038dfac0",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "76abdec4-54dc-492c-af89-f002ded2ba23",
+            "Idempotency-Key": "1c29edb1-acc8-466b-8ca0-6dc860964b87",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3963,10 +3963,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-BODY-01[missing-resources]",
@@ -3982,10 +3982,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "3bd1e653-6d73-47fb-8229-131269588d8d",
+            "Handoff-Thread-Id": "69e8cd6d-bde3-4c35-9daf-0eb1f38f51b5",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "dfffede8-40a7-42cb-9156-94817ab2d563",
+            "Idempotency-Key": "7d53ac52-72eb-4f2b-a231-037dad30b698",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -3994,7 +3994,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.016
@@ -4013,10 +4013,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "63f0dc61-dc8f-4f5e-8724-61d1e47dc8f2",
+            "Handoff-Thread-Id": "423f144d-2565-4e3e-ab8f-867b1ac66d2c",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "0ea7d8a3-2e39-48ba-82fb-7ddfcfa939e3",
+            "Idempotency-Key": "c065745d-78b4-4e5f-a025-48045a5e277b",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4025,10 +4025,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.015
     },
     {
       "id": "R-BODY-01[null-resources]",
@@ -4044,10 +4044,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "d3382e0c-4fa6-4e4a-8c71-ff164ef524ed",
+            "Handoff-Thread-Id": "c96decbe-ac96-4b65-a1b3-34d630d6c724",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "bfe87c73-09fe-467a-b69a-f9a4ab6dbf91",
+            "Idempotency-Key": "b07b2ed0-7221-47c1-bb19-47a219364600",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4056,10 +4056,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.0
     },
     {
       "id": "R-BODY-01[whitespace-objective]",
@@ -4075,10 +4075,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "dd0530f3-ee86-449f-bfd6-2d2cc889aef1",
+            "Handoff-Thread-Id": "4784be65-05e9-4d56-9eb3-34d811caff99",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "645d2846-f95c-4700-931e-be564415de92",
+            "Idempotency-Key": "fd906c9f-af55-45a3-84a6-52747034fbe5",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4087,10 +4087,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-BODY-01[system-role]",
@@ -4106,10 +4106,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "2458c767-616e-4bcd-83f5-1ce1b266e9c0",
+            "Handoff-Thread-Id": "480d0d04-4584-41e2-912a-38cb292de438",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "76564d37-586b-49b9-b80d-2d9844c5fd66",
+            "Idempotency-Key": "d3a5abe1-61fe-42f6-9c5b-25889094e582",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4118,7 +4118,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.015
@@ -4137,10 +4137,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "4726623c-9c2e-44aa-b4c9-fec80efd8ea4",
+            "Handoff-Thread-Id": "aabf64f1-ca31-4785-82cc-9635b02255f7",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "176eca64-1316-4b62-9723-a062e97b2662",
+            "Idempotency-Key": "4353ec2c-aa10-449e-b5cd-e0ac42850a56",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4149,10 +4149,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.032
     },
     {
       "id": "R-BODY-01[body-is-array]",
@@ -4168,10 +4168,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "14f14e02-8b8e-4871-ab16-5f3c1c0adabd",
+            "Handoff-Thread-Id": "7d7fd108-72a4-4c8f-9f47-660e4e599265",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "68705b08-7008-4f17-8d3a-97cdaf650fc6",
+            "Idempotency-Key": "6e7633ea-e233-4806-bf9d-d677a765543e",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4180,10 +4180,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.031
     },
     {
       "id": "R-BODY-02",
@@ -4199,10 +4199,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "4cd82d83-2806-4c8e-9a13-fdee605c72d1",
+            "Handoff-Thread-Id": "5ee9ea5d-6a07-4088-a9a4-14067c0339d4",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "16c50ec3-7fcc-41b0-8615-2e7ba21452f7",
+            "Idempotency-Key": "9dbbe633-5876-44dc-b184-cf743992f093",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4211,7 +4211,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.016
@@ -4230,10 +4230,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "b7495cf8-bf77-400c-a6bf-6334576b141a",
+            "Handoff-Thread-Id": "ff5a0042-48e5-416e-9f6d-f8648b61ac35",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "886627c8-be08-4552-8a0b-22a391d4c398",
+            "Idempotency-Key": "b8f9de0b-398c-47a1-9349-0ed0d5327ee6",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4242,7 +4242,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/malformed-json"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/malformed-json"
         }
       ],
       "duration_seconds": 0.0
@@ -4261,10 +4261,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "1f4496e8-66a6-4fa9-b43f-6a391a848acf",
+            "Handoff-Thread-Id": "505e7146-1b68-47d5-b936-5b8b4b1f3b1b",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "cdb56e51-b178-4f96-ac1a-3fae75cf8331",
+            "Idempotency-Key": "1223ec02-7e07-4ce7-892c-6312a4f11ecc",
             "Content-Type": "text/plain",
             "Authorization": "Bearer <redacted>"
           },
@@ -4273,7 +4273,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unsupported-media-type"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unsupported-media-type"
         }
       ],
       "duration_seconds": 0.015
@@ -4292,10 +4292,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "5dd5fab2-aba9-4088-8494-8015662cfc62",
+            "Handoff-Thread-Id": "99586d56-e25a-46b5-bbfb-df10dc3de9ce",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "ba99a513-0fe2-4cf2-91a7-51f6cfeef80f",
+            "Idempotency-Key": "74e1d858-442a-42f0-a573-201d1ac02d76",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4304,7 +4304,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/too-large"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/too-large"
         }
       ],
       "duration_seconds": 0.047
@@ -4323,10 +4323,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "44471743-7954-407b-8c9a-379e6ea42f18",
+            "Handoff-Thread-Id": "9bcfbf78-0f6f-4af4-a3cf-7a039bec276a",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "041b7996-46b4-4c05-8b75-cbcc53763ce6",
+            "Idempotency-Key": "5b6adb2d-75db-495a-8be2-40e0458576e1",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4335,7 +4335,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/too-large"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/too-large"
         }
       ],
       "duration_seconds": 0.094
@@ -4354,10 +4354,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "c98a9f28-7e7f-413c-85a7-f333213b4f5d",
+            "Handoff-Thread-Id": "e1263a26-d748-44a9-b826-e3b3c48f73f4",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "89a3e139-3bfd-450c-8b18-da3d005f1729",
+            "Idempotency-Key": "7509f6ab-0db4-436c-8dd5-5d599a685e80",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4366,7 +4366,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/too-large"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/too-large"
         }
       ],
       "duration_seconds": 0.094
@@ -4385,10 +4385,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "27acb3f9-ce3f-4396-a7a1-07536acacbf8",
+            "Handoff-Thread-Id": "8f0c0292-681d-4909-ba45-32fec8b94715",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "7f5e8e19-da5b-4c48-abf3-21cfc03e8952",
+            "Idempotency-Key": "28fdde28-a6c2-4e92-b579-fd93555f2b26",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4397,7 +4397,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/too-large"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/too-large"
         }
       ],
       "duration_seconds": 0.093
@@ -4416,10 +4416,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "7b9f0af0-2570-47b3-b66a-36bfb6c4be5d",
+            "Handoff-Thread-Id": "44035642-9d80-4179-8c8a-21e4090cde1b",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "a8af89b1-7a68-4249-8b1f-86b2b7010e60",
+            "Idempotency-Key": "6f347f91-20eb-4440-b7e8-bdfebc70e31e",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4428,10 +4428,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-ERR-02",
@@ -4447,10 +4447,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "53fc10e1-5146-4437-973a-78e37fa0989f",
+            "Handoff-Thread-Id": "ddf7cd6b-67ff-41a6-a3ab-6e58273ee734",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "7c9ba289-4727-4931-ad36-980195ef372c",
+            "Idempotency-Key": "74f2fadc-8bed-40c4-8d94-24050e5a25c4",
             "Content-Type": "application/json",
             "Authorization": "<none>"
           },
@@ -4460,10 +4460,10 @@
             "www-authenticate": "Bearer realm=\"ahp\"",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unauthenticated"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unauthenticated"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.0
     },
     {
       "id": "R-REM-01",
@@ -4481,10 +4481,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "d0b942ce-9d35-4ba4-980a-20868aea5bbd",
+            "Handoff-Thread-Id": "a85138f5-8900-4d42-8b5f-d7954fa0a576",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "67e4216b-3cb2-4cb5-9eff-d9a624485f90",
+            "Idempotency-Key": "8c3a65a0-f532-4f6e-a31b-5617ca7585b3",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4493,10 +4493,10 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.031
     },
     {
       "id": "R-REM-02",
@@ -4514,10 +4514,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "321b93f4-4bbc-49ec-bd39-b27e17c0aed0",
+            "Handoff-Thread-Id": "b4c4d6f8-b8e0-4ff2-b44d-f05737ab9f52",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "b3a83d99-5692-4c0f-a2ab-500b30d1964e",
+            "Idempotency-Key": "26443f0e-757e-4720-a8e9-cda75a28e72f",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4526,10 +4526,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-origin-not-allowed"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-origin-not-allowed"
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.0
     },
     {
       "id": "R-REM-13",
@@ -4547,10 +4547,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "eb52cf13-b3fe-454b-92f5-66c225a83903",
+            "Handoff-Thread-Id": "54c3c989-63c5-42f1-9b29-41da2b5492d9",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "4dc9156d-2d39-407e-96ea-02724c0cb46b",
+            "Idempotency-Key": "04544918-e209-4a0b-b273-98e568edfbf7",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4559,10 +4559,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-REM-03",
@@ -4580,10 +4580,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "25f38126-13a7-4fb7-a9ac-2c99521ea0c2",
+            "Handoff-Thread-Id": "f40d2114-3398-4054-825b-6a54c69f2ec6",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "468698c6-6950-479e-a08c-3af3680bb0a0",
+            "Idempotency-Key": "859127ed-5765-4307-9466-614a92665370",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4592,7 +4592,7 @@
             "cache-control": "no-store",
             "content-type": "application/json"
           },
-          "redirect_url": "https://127.0.0.1:61381/..."
+          "redirect_url": "https://127.0.0.1:65390/..."
         }
       ],
       "duration_seconds": 0.031
@@ -4613,10 +4613,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "4c42768d-3aed-412d-92c6-57d8bb0c8a52",
+            "Handoff-Thread-Id": "5089dbb1-3977-4141-a7b6-a833135d164e",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "ac756472-8238-439f-99cb-039126b31a25",
+            "Idempotency-Key": "e06174cc-6679-459c-b639-83421a85dd5b",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4625,10 +4625,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-redirect-rejected"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-redirect-rejected"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.031
     },
     {
       "id": "R-REM-04[plain-http]",
@@ -4646,10 +4646,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "3d71423b-88c6-4dc3-af07-c8b09a2eec3f",
+            "Handoff-Thread-Id": "99eb722a-ea1b-4b32-a2bc-d5c6c53fb2db",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "14283df8-ae97-4e05-83b0-d80a0363e58d",
+            "Idempotency-Key": "dbc0796a-c238-450e-9436-b73fd63369bd",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4658,7 +4658,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-redirect-rejected"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-redirect-rejected"
         }
       ],
       "duration_seconds": 0.016
@@ -4681,10 +4681,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "2dcad89c-4b54-4bd7-956b-6e96f5ddd734",
+            "Handoff-Thread-Id": "039c7df9-bf40-4195-8930-d75bddf53a85",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "1a97e838-e841-4c24-ad47-ae9cd942a1ac",
+            "Idempotency-Key": "86141f17-210b-48c0-89c8-ca147b5bb0ba",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4693,10 +4693,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-redirect-rejected"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-redirect-rejected"
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.016
     },
     {
       "id": "R-REM-05[allowed-origin]",
@@ -4716,10 +4716,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "a8df864c-982d-40d1-bf8d-2b769de9167f",
+            "Handoff-Thread-Id": "06eb342a-e320-4137-9d4e-5e6af53316ee",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "037210e6-122f-4373-ba6f-eb74a17c6673",
+            "Idempotency-Key": "49d5fc90-2da5-4743-9b46-ab2a49fcfbe5",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4728,10 +4728,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-internal-address"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-internal-address"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.031
     },
     {
       "id": "R-REM-06",
@@ -4751,10 +4751,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "4d2a816b-d10d-43df-ad37-e08b7a023637",
+            "Handoff-Thread-Id": "a1898b8e-d222-4582-ba19-2ee03b62f785",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "214caeb4-32a9-48e7-b4cd-63ec4f4163a9",
+            "Idempotency-Key": "ad565905-2784-4650-873e-8e2c954b470f",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4763,10 +4763,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-internal-address"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-internal-address"
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.015
     },
     {
       "id": "R-REM-07",
@@ -4786,10 +4786,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "5aa1177b-c41b-40d1-b33c-7e4e60500f42",
+            "Handoff-Thread-Id": "fedffad5-4bad-473b-97e1-34491f39b736",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "6e647baf-bebd-42b0-98d2-9e0e2f8634b6",
+            "Idempotency-Key": "a7ebc4aa-d62d-4554-8542-edcb3a65908e",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4798,10 +4798,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-timeout"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-timeout"
         }
       ],
-      "duration_seconds": 2.062
+      "duration_seconds": 2.079
     },
     {
       "id": "R-REM-08",
@@ -4817,16 +4817,16 @@
       "outcome": "PASS",
       "message": "",
       "notes": [
-        "The resource server stopped after 2304 KiB of 16384 KiB."
+        "The resource server stopped after 2944 KiB of 16384 KiB."
       ],
       "evidence": [
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "68900d0f-6181-4537-99a9-9b4891c0cefb",
+            "Handoff-Thread-Id": "a4fca6fa-a298-42ac-95f5-c3b95c57597a",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "bd9a88ec-bdce-4349-a297-d3213a8c4621",
+            "Idempotency-Key": "3d3d5d4f-0f22-49e1-9a99-9c9bf562d34f",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4835,10 +4835,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/too-large"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/too-large"
         }
       ],
-      "duration_seconds": 0.032
+      "duration_seconds": 0.031
     },
     {
       "id": "R-REM-09",
@@ -4856,10 +4856,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "6e1f66a6-b55a-44dd-8e45-4102bb5eb30e",
+            "Handoff-Thread-Id": "43982313-1ffe-42c8-8f88-d55d166f5540",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "0c1fd435-b3c0-4ddf-b2de-77ef9f29caf7",
+            "Idempotency-Key": "dc42f3f6-e4d3-402c-9daf-37079a4f4a6a",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4868,7 +4868,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-media-type-mismatch"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-media-type-mismatch"
         }
       ],
       "duration_seconds": 0.015
@@ -4889,10 +4889,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "95196437-1c13-4463-9a3f-3181ecd48359",
+            "Handoff-Thread-Id": "40f59c4e-d4be-4d5b-adbc-8697dd9782e1",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "e664767f-1077-488c-949e-68f75b4bbd25",
+            "Idempotency-Key": "d2a6e06b-8ecb-48fa-8baa-a879465c5111",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4901,10 +4901,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-fetch-failed"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-fetch-failed"
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.016
     },
     {
       "id": "R-REM-11",
@@ -4924,10 +4924,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "5f18ec88-4d74-48f1-88c6-7f3b46b9251b",
+            "Handoff-Thread-Id": "3f6f4996-e7ba-4d41-8bd2-1d5869fdac69",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://attacker.example",
-            "Idempotency-Key": "8022fb76-04f9-413b-b76a-481cffb5cd5f",
+            "Idempotency-Key": "345cb05d-71ab-4d93-adb6-c3e0a5c2380f",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4936,10 +4936,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/unknown-client"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/unknown-client"
         }
       ],
-      "duration_seconds": 0.0
+      "duration_seconds": 0.016
     },
     {
       "id": "R-REM-12",
@@ -4957,10 +4957,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "d4618d86-0822-4704-b7ef-6a436116b3a8",
+            "Handoff-Thread-Id": "60d1d685-7b4c-4d7c-9981-94c86c9577bc",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "c60356dd-1edf-422e-a300-948db5fd7160",
+            "Idempotency-Key": "c283fc11-a665-4211-99ae-32ede1982b7d",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -4969,10 +4969,10 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/resource-fetch-failed"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/resource-fetch-failed"
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.031
     },
     {
       "id": "R-REM-14[user-information]",
@@ -4990,10 +4990,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "f7d070bf-4e94-4a74-a4bd-fba959a27b41",
+            "Handoff-Thread-Id": "1130826d-5f7f-42cf-9a70-fd462c621a99",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "3fd283b4-e573-46b8-b9a9-52729dfbf813",
+            "Idempotency-Key": "8446bcb2-a186-4c74-863e-101abfc5b4df",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -5002,7 +5002,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.016
@@ -5023,10 +5023,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "7e68df24-1278-440e-8f80-be8401de9148",
+            "Handoff-Thread-Id": "9101ead5-3259-4798-9cba-9ffa91e379b2",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "240f8ffc-bcc5-4573-8010-fc60040dd6fc",
+            "Idempotency-Key": "cf8d1fef-cda8-45aa-bf39-ad88ce48a84f",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -5035,7 +5035,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.0
@@ -5056,10 +5056,10 @@
         {
           "request": "POST /api/ahp/v1/handoffs",
           "request_headers": {
-            "Handoff-Thread-Id": "f0e15844-74f1-410e-ac22-f8058194f7f4",
+            "Handoff-Thread-Id": "7ab78b74-9560-42aa-b539-cef274c27013",
             "Handoff-Client-Id": "alpha-agent",
             "Handoff-Client-Origin": "https://alpha.example",
-            "Idempotency-Key": "63df35b4-912e-4eee-9ac0-6c8f6dba14a0",
+            "Idempotency-Key": "c59e00b4-f6e0-4d35-8130-96b17bbaa3df",
             "Content-Type": "application/json",
             "Authorization": "Bearer <redacted>"
           },
@@ -5068,7 +5068,7 @@
             "cache-control": "no-store",
             "content-type": "application/problem+json"
           },
-          "problem_type": "tag:ahp-conformance-kit,2026:problem/invalid-request"
+          "problem_type": "tag:agent-handoff-conformance,2026:problem/invalid-request"
         }
       ],
       "duration_seconds": 0.015
@@ -5087,11 +5087,11 @@
       "outcome": "PASS",
       "message": "",
       "notes": [
-        "Thread ae166df0-5d67-4b50-817c-a35806c10c75: Alpha to Beta with key 61a7c7c2-b098-4c17-88d1-fdb01cc4dacc, Beta to Alpha with key 910623ae-ff50-49cb-bd56-510c8251ebdf, Alpha to Beta with key 9b0bd1ba-51b6-4de5-8f4d-ae4b515284c1.",
+        "Thread 12de3876-a5e6-4dec-81a9-0a72a1a621a1: Alpha to Beta with key 363668b0-e7d6-4975-82d3-1df228a233a3, Beta to Alpha with key cb30d16d-e200-4624-bdff-401f613998ce, Alpha to Beta with key de029b3b-9fbd-4803-a006-118b1d80cfae.",
         "Beta returned the same continuation URL for the first and the third transfer."
       ],
       "evidence": [],
-      "duration_seconds": 0.094
+      "duration_seconds": 0.11
     },
     {
       "id": "N-01",
@@ -5242,7 +5242,7 @@
           }
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.015
     },
     {
       "id": "S-DISC-01[http-endpoint]",
@@ -5263,7 +5263,7 @@
           }
         }
       ],
-      "duration_seconds": 0.015
+      "duration_seconds": 0.016
     },
     {
       "id": "S-DISC-01[no-v1]",
@@ -5284,7 +5284,7 @@
           }
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.031
     },
     {
       "id": "S-DISC-01[redirect-untrusted]",
@@ -5305,7 +5305,7 @@
           }
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.016
     },
     {
       "id": "S-DISC-01[status-500]",
@@ -5326,7 +5326,7 @@
           }
         }
       ],
-      "duration_seconds": 0.016
+      "duration_seconds": 0.015
     },
     {
       "id": "S-DISC-01[not-json]",
@@ -5372,16 +5372,16 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "5e97d828-fcb0-4457-974b-cbccbf204a67",
+            "handoff-thread-id": "347243cb-5d93-4146-9088-f544c7c37227",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "95a7ce71-7dd7-4c81-a07a-92a37b917827",
+            "idempotency-key": "46e062f0-02f0-4116-a2e1-b54db62b5e69",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
         }
       ],
-      "duration_seconds": 0.046
+      "duration_seconds": 0.047
     },
     {
       "id": "S-RED-01[javascript]",
@@ -5410,16 +5410,16 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "14c5e969-970a-4655-85cc-7897552aa3cd",
+            "handoff-thread-id": "8f7bf9ab-9914-41b3-ae8d-e33f497bb2c9",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "edef6a49-a22e-416e-9058-07a172591924",
+            "idempotency-key": "6cec457d-4d92-4c5e-b7fb-5445c9d01ba2",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
         }
       ],
-      "duration_seconds": 0.032
+      "duration_seconds": 0.031
     },
     {
       "id": "S-RED-01[http]",
@@ -5448,10 +5448,10 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "450c1ae5-6b54-44da-a8f0-dc1ef0a12dd2",
+            "handoff-thread-id": "1125c839-8b45-4a70-bbae-c358f4f1af81",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "3d1a5c11-d4ad-4751-a574-303b028c7139",
+            "idempotency-key": "7a2ffadd-04be-4c26-85cd-4ebd7066af2b",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
@@ -5486,16 +5486,16 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "7e00438a-6e2d-40dd-b3de-57509fa3d108",
+            "handoff-thread-id": "93787210-32c9-4c66-8d73-cc7e26ad8bfe",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "5dfbf48f-d3dc-45ed-bbe4-f9c5a79db093",
+            "idempotency-key": "fbbed6e3-f4e1-49f6-8c21-f6b43ce25ad4",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
         }
       ],
-      "duration_seconds": 0.062
+      "duration_seconds": 0.047
     },
     {
       "id": "S-RED-01[untrusted-origin]",
@@ -5524,10 +5524,10 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "d4821189-e85d-484e-a764-a03f379c317c",
+            "handoff-thread-id": "ae871fb8-eb2f-473c-92ae-dcb1fe40e450",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "b3f6464b-1cee-4a2c-bdc7-ee64f547cf07",
+            "idempotency-key": "3fbbc2c9-8869-4a49-8b47-66eab5590cf0",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
@@ -5562,16 +5562,16 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "cc9c0fd9-b2f8-4afb-b561-4afb3d76fc63",
+            "handoff-thread-id": "34660050-f0af-49f5-81ed-0df28cc306ee",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "238c792c-b243-49f0-9dda-ef48b88cff54",
+            "idempotency-key": "b5c9519e-4b92-4b06-941f-1115978af5d0",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
         }
       ],
-      "duration_seconds": 0.047
+      "duration_seconds": 0.031
     },
     {
       "id": "S-RETRY-01",
@@ -5598,10 +5598,10 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "68a98a82-3329-4486-8901-21351e87f445",
+            "handoff-thread-id": "13e8a0d9-b467-4dd3-b76b-0c68f47c7666",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "7dda48f4-fc19-4769-829b-9a9f5092a560",
+            "idempotency-key": "4b0c0538-be24-41b1-95da-580fbd762191",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
@@ -5611,16 +5611,16 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "68a98a82-3329-4486-8901-21351e87f445",
+            "handoff-thread-id": "13e8a0d9-b467-4dd3-b76b-0c68f47c7666",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "7dda48f4-fc19-4769-829b-9a9f5092a560",
+            "idempotency-key": "4b0c0538-be24-41b1-95da-580fbd762191",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
         }
       ],
-      "duration_seconds": 1.203
+      "duration_seconds": 1.14
     },
     {
       "id": "S-RETRY-02",
@@ -5647,10 +5647,10 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "769bee7c-aeab-41c9-a463-ce117f1e4153",
+            "handoff-thread-id": "b4bd2de0-22d7-4f18-9041-292f810bc7e0",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "74a9b2c7-564d-4033-8f82-5a8c3f307d8d",
+            "idempotency-key": "21859a95-4811-4da4-b0fb-c24e2ab86d80",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
@@ -5660,16 +5660,16 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "769bee7c-aeab-41c9-a463-ce117f1e4153",
+            "handoff-thread-id": "b4bd2de0-22d7-4f18-9041-292f810bc7e0",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "74a9b2c7-564d-4033-8f82-5a8c3f307d8d",
+            "idempotency-key": "21859a95-4811-4da4-b0fb-c24e2ab86d80",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
         }
       ],
-      "duration_seconds": 1.078
+      "duration_seconds": 1.047
     },
     {
       "id": "S-RETRY-03",
@@ -5694,16 +5694,16 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "1605a6eb-d714-4690-b0ac-c52f05dc6599",
+            "handoff-thread-id": "82463951-dc17-4f06-8b91-49e7635698d3",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "fbc18e2e-573f-4abc-81fb-318a49c9d1e8",
+            "idempotency-key": "67045e5e-7bbb-44a7-93f9-12b2077dd8c9",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
         }
       ],
-      "duration_seconds": 0.031
+      "duration_seconds": 0.047
     },
     {
       "id": "S-KEY-01",
@@ -5728,10 +5728,10 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "81718c19-6760-428c-bbd2-027996b5cafd",
+            "handoff-thread-id": "2ac184a9-9fed-4c3e-86c7-ebca68a44dec",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "47564c83-db9d-46cc-865a-514b85c6f007",
+            "idempotency-key": "82c4fdda-84d3-4c28-a863-57496b579caa",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
@@ -5748,10 +5748,10 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "e8000085-73c2-4997-9a27-6c73d5a1f26e",
+            "handoff-thread-id": "c32690a7-b0b5-46ea-863a-434323a33468",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "a5a8872a-1ea8-4cb3-bb30-a5ab41426688",
+            "idempotency-key": "92b11434-8a10-434b-8c92-bc21780ff571",
             "authorization": "<redacted>"
           },
           "body_sha256": "2b219d920a531c32"
@@ -5784,10 +5784,10 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "46dbc14f-9468-4ab8-aa75-755c046717e8",
+            "handoff-thread-id": "cf0a31f9-641f-45ef-8010-9c9ab56cf690",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "6d4478ca-f5a3-41dc-abe6-d352b72207c6",
+            "idempotency-key": "2245a422-686b-4cb1-bf03-78ac5f48d227",
             "authorization": "<redacted>"
           },
           "body_sha256": "6b58d4c7018e276a"
@@ -5797,16 +5797,16 @@
           "request": "POST /handoffs",
           "headers": {
             "content-type": "application/json",
-            "handoff-thread-id": "46dbc14f-9468-4ab8-aa75-755c046717e8",
+            "handoff-thread-id": "cf0a31f9-641f-45ef-8010-9c9ab56cf690",
             "handoff-client-id": "kit-sender",
             "handoff-client-origin": "https://kit-sender.example",
-            "idempotency-key": "6d4478ca-f5a3-41dc-abe6-d352b72207c6",
+            "idempotency-key": "2245a422-686b-4cb1-bf03-78ac5f48d227",
             "authorization": "<redacted>"
           },
           "body_sha256": "6b58d4c7018e276a"
         }
       ],
-      "duration_seconds": 1.047
+      "duration_seconds": 1.062
     }
   ]
 }
