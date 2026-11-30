@@ -169,8 +169,8 @@ def write_reports(report: dict[str, Any], target: Target, out_dir: Path) -> tupl
     out_dir.mkdir(parents=True, exist_ok=True)
     json_path = out_dir / "report.json"
     md_path = out_dir / "report.md"
-    json_path.write_text(as_json + "\n", encoding="utf-8")
-    md_path.write_text(as_markdown, encoding="utf-8")
+    json_path.write_text(as_json + "\n", encoding="utf-8", newline="\n")
+    md_path.write_text(as_markdown, encoding="utf-8", newline="\n")
     return json_path, md_path
 
 
