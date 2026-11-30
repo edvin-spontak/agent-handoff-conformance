@@ -1,0 +1,27 @@
+SYNTHETIC TEST DOCUMENT. This is not a real court decision. It stands in for a public
+judgment until a real one is chosen; all names and facts are invented.
+
+Decision 4X_000/2026 (synthetic)
+
+Parties: A. AG (supplier, appellant) against B. GmbH (buyer, respondent)
+
+Subject: termination of a long-term supply contract for cause
+
+Facts
+1. A. AG and B. GmbH concluded a supply contract for five years. Clause 12 allows each
+   party to terminate for cause "if continuation can no longer reasonably be expected".
+2. After three late deliveries within four months, B. GmbH terminated with immediate
+   effect. A. AG claimed damages for the remaining term.
+
+Reasoning
+3. Termination for cause is the last resort. It requires circumstances so serious that
+   the terminating party cannot reasonably be expected to continue the contract until the
+   next ordinary termination date.
+4. Repeated delays can justify termination for cause, but as a rule only after a warning
+   that names the breach and makes clear that a further breach will end the contract.
+5. B. GmbH did not issue such a warning. The delays were short and did not stop its
+   production. Continuation could therefore reasonably be expected.
+
+Result
+6. The termination for cause was not justified. The appeal is upheld, and the case is
+   sent back to determine the damages.

@@ -71,6 +71,22 @@ authority, runs both suites and writes `ahp-report/report.json` and `ahp-report/
 `ahp-conformance meta` runs the meta-test (about two minutes). `pytest` runs the unit tests,
 the suites and the meta-test together.
 
+## Demo: a real handoff between two agents
+
+```
+.venv/bin/python demo/handoff_demo.py
+```
+
+Two instances of the reference application run locally. The user works with agent Alpha on a court
+decision, then hands the task to Beta to draft a client note. Beta sends the result back to Alpha
+on the same thread. The output shows what the sender's data minimization keeps (3 of 7 local
+history entries), both transfers (one thread ID, two keys), and that each side keeps the task in
+one local thread. The two continuation pages are saved to `demo/output/`.
+
+Offline by default, with fixed agent texts and no API key. `--live` makes both agents Claude
+(`pip install -e .[demo]`, needs Anthropic credentials and costs a few cents). The bundled document
+is a clearly marked **synthetic** decision, not a real judgment.
+
 ## Test your own receiver
 
 1. Copy `examples/target.example.toml` and fill in your receiver's discovery origin, the client ID
@@ -182,8 +198,8 @@ included building in deliberate defects, to see whether the tests really fail.
 
 The work took one afternoon on 30 November 2026. The brief was ready at 17:10 CET, and the first
 working receiver with 130 unit tests was committed at 17:41. The suite and its first report were
-committed at 17:54, the remote resources, sender and round trip at 18:15. The meta-test, coverage,
-findings and this README followed after that. The git history has the exact times.
+committed at 17:54, the remote resources, sender and round trip at 18:15, the meta-test, coverage,
+findings and this README at 18:39, and the demo at 18:44. The git history has the exact times.
 
 Things that went wrong and were fixed on the way:
 
