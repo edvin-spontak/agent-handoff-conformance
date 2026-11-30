@@ -20,6 +20,9 @@ dependencies = [
     "trustme>=1.1",
 ]
 
+[project.scripts]
+ahp-conformance = "ahp_kit.conformance.runner:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/ahp_kit"]
 

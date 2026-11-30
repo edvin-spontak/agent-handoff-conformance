@@ -1,0 +1,40 @@
+# Describes one AHP v1 receiver for `ahp-conformance run --config <this file>`.
+# Tokens never go into this file: each section names an environment variable.
+
+[target]
+name = "Example receiver"
+discovery_origin = "https://receiver.example"
+# ca_bundle = "receiver-ca.pem"               # only for a private CA, relative to this file
+# trusted_redirect_origins = ["https://receiver.example"]   # defaults to the discovery origin
+# trusted_endpoint_origins = []               # cross-origin handoff endpoints you configured (7.3)
+# inspection_url = "https://receiver.example/_ahp-test/state"   # optional test-only endpoint
+timeout_seconds = 30
+
+# The sender identity the suite uses: a credential for user A plus the client ID
+# and origin that credential may assert.
+[client]
+client_id = "alpha-agent"
+client_origin = "https://alpha.example"
+token_env = "AHP_TOKEN_USER_A"
+
+# Optional: the same client acting for another user (isolation tests 11.2 and 14).
+# [user_b]
+# token_env = "AHP_TOKEN_USER_B"
+
+# Optional: a second client deployment acting for user A (confused-deputy tests 13.2).
+# [second_client]
+# client_id = "xray-agent"
+# client_origin = "https://xray.example"
+# token_env = "AHP_TOKEN_SECOND_CLIENT"
+
+# Optional: a credential that has expired (matrix row "Expired credential").
+# [expired_credential]
+# token_env = "AHP_TOKEN_EXPIRED"
+
+[capabilities]
+public_discovery = false
+remote_resources = false
+rich_mcp_blocks = []        # for example ["image", "tool_use"]
+
+[limits]
+# max_request_bytes = 1048576
