@@ -116,6 +116,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--document", type=Path, default=HERE / "data" / "synthetic-decision.txt")
     parser.add_argument("--out", type=Path, default=HERE / "output", help="where to save both continuation pages")
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Claude's answers may contain any character
     agent = Agent(args.live)
     document = args.document.read_text(encoding="utf-8")
 

@@ -178,9 +178,9 @@ the same bytes and the same key. In PowerShell set the variable with
 * **Not covered yet.** Rate limits, several tenants, the redirect count and decompression-ratio
   limits, and some sender duties that happen before the wire (data minimization is unit-tested
   only). `docs/COVERAGE.md` lists every statement.
-* **The live demo has not been run against the real API.** Its request is checked against the
-  Anthropic SDK with a mocked transport, which shows that the call is well-formed, not that the
-  API accepts it.
+* **The live demo ran once by hand.** On 1 December 2026 both agents answered through the real
+  API and both transfers succeeded (12 s). It is not part of CI: there the request is only checked
+  against the Anthropic SDK with a mocked transport.
 * **Draft specification.** Everything refers to commit `9c53aa5`. Findings may be outdated by
   later changes.
 * **Platforms.** Checked locally on Windows 11 (Python 3.12) and on Ubuntu under WSL
