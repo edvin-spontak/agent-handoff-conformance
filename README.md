@@ -258,6 +258,10 @@ in source files, line endings differed between files written on Windows, a test 
 counted bytes it had generated instead of bytes it had sent, and one isolation test treated an
 allowed `409` as a failure. The git history has the exact times.
 
+**Time.** My own time was about one hour: writing the brief, reading the reports at the stops,
+and deciding. Claude Code worked for about five and a half hours, from 17:10 to 22:40 CET on
+30 November 2026.
+
 ## License
 
 Apache-2.0, see `LICENSE`. The AHP specification is © DeepJudge AG, also Apache-2.0. This
